@@ -1,0 +1,52 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{booktabs,longtable,array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,backgrounds}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{hypertexnames=false}
+\makeatletter
+\renewcommand{\theHpart}{part.\arabic{part}}
+\makeatother
+\setlength{\emergencystretch}{3em}
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheoremstyle{named}{6pt}{6pt}{\itshape}{}{\bfseries}{.}{.5em}{\thmnote{#3}}
+\newtheoremstyle{namedremark}{6pt}{6pt}{}{}{\bfseries}{.}{.5em}{\thmnote{#3}}
+\theoremstyle{named}
+\newtheorem*{theorem*}{Theorem}
+\newtheorem*{proposition*}{Proposition}
+\newtheorem*{lemma*}{Lemma}
+\newtheorem*{corollary*}{Corollary}
+\theoremstyle{namedremark}
+\newtheorem*{definition*}{Definition}
+\newtheorem*{remark*}{Remark}
+\title{Optimal One-Sided Distinct Distances for Dense Subsets of Rank-Two Lattices}
+\author{Leon Thanh Le\thanks{Independent Researcher.}}
+\date{}
+\begin{document}
+\maketitle
+\input{intro}
+\input{part_a}
+\input{part_b}
+\input{part_c}
+\section*{Acknowledgments}
+Generative AI language models were used to assist with proof exploration, adversarial verification, exposition, and LaTeX preparation, alongside Python and SymPy scripts for checking exponent balances and bibliographic metadata. The author assumes full responsibility for all mathematical statements, proofs, and references.
+\bibliographystyle{amsplain}
+\bibliography{references}
+\end{document}
+\typeout{get arXiv to do 4 passes: Label(s) may have changed. Rerun}

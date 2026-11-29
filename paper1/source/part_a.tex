@@ -1,0 +1,1086 @@
+\begingroup
+\renewcommand{\thepart}{I}
+\part{The Polylogarithmic Weighted Engine}
+\endgroup
+
+\begin{center}
+\textbf{Erd\H{o}s \#661 in imaginary quadratic orders: large-sieve weights, the \(Q_0\)-split, and rectangles}
+\end{center}
+
+\noindent\textit{Abstract.} This part develops the polylogarithmic weighted engine for the Erd\H{o}s distinct-distance problem in imaginary quadratic orders. It proves the density thresholds \(-1+\delta\), \(-2+\delta\), and \(-4+\delta\), the imaginary-quadratic rectangle theorem for \(1\le\rho\le(\ln n)^3\), and the Riemann-sum collision bound used in the one-sided and rank-two parts. The Hecke--Siegel--Walfisz thresholds are ineffective; the middle band and the general problem remain open.
+
+\section{Introduction and main results}\label{sec:I-1}
+
+\subsection{Setting and the distance set}\label{sec:I-1.1}
+
+Let \(\Delta_0>0\) be a fundamental discriminant, let \(K=\mathbb Q(\sqrt{-\Delta_0})\), and let
+\[
+\mathcal O_0:=\mathcal O_{\Delta_0}
+\]
+be the maximal order. For \(f\ge1\), put
+\[
+\mathcal O_\Delta:=\mathbb Z+f\mathcal O_0,\qquad \Delta:=f^2\Delta_0,
+\]
+and let
+\[
+h:=h(\Delta_0)=|\operatorname{Cl}(\mathcal O_0)|,\qquad
+w:=w_{\Delta_0}=|\mathcal O_0^\times|.
+\]
+
+Let \(R\subset\mathbb R^2\) be a lattice parallelogram with side lengths \(L_1\le L_2\). Set
+\begin{equation}
+n:=L_1L_2,\qquad \rho:=\frac{L_2}{L_1},\qquad 1\le\rho\le(\ln n)^3.
+\tag{I.1.1}\label{eq:I-1-1}
+\end{equation}
+The box contains \((c_{\Delta_0,f}+o(1))n\) points of \(\mathcal O_\Delta\), where
+\[
+\operatorname{covol}(\mathcal O_\Delta)
+=f\operatorname{covol}(\mathcal O_{\Delta_0})
+=f\frac{\sqrt{|\Delta_0|}}{2}
+=\frac{\sqrt{|\Delta|}}{2},
+\qquad
+c_{\Delta_0,f}:=\frac{4}{\operatorname{covol}(\mathcal O_\Delta)};
+\]
+the fixed factor \(c_{\Delta_0,f}\) is absorbed into all constants. For \(A,B\subset R\cap\mathcal O_\Delta\) with
+\begin{equation}
+|A|=\alpha n,\qquad |B|=\beta n,\qquad \alpha,\beta\in(0,1],
+\tag{I.1.2}\label{eq:I-1-2}
+\end{equation}
+define the \textbf{squared-distance set}
+\begin{equation}
+D(A,B):=\bigl\{\|a-b\|_2^2:\ a\in A,\ b\in B\bigr\}.
+\tag{I.1.3}\label{eq:I-1-3}
+\end{equation}
+Thus \(D(A,B)\) is a set of non-negative real numbers; it is not the difference set \(A-B\). If \(A\cap B\ne\varnothing\), then \(0\in D(A,B)\). All lower bounds below concern the cardinality of this distance set.
+
+\subsection{The four theorems}\label{sec:I-1.2}
+
+\begingroup
+\renewcommand{\thetheorem}{I.1}
+\begin{theorem}[Gaussian square, density \(-1+\delta\)]\label{thm:I.1}
+Let \(\mathcal O_\Delta=\mathbb Z[i]\), \(R=[0,L)^2\cap\mathbb Z[i]\), and \(n=L^2\). Let \(\delta,\varepsilon\in(0,1)\). For \(L\ge L_0(\delta,\varepsilon)\) and
+\begin{equation}
+\alpha\beta\ge(\ln n)^{-1+\delta},
+\tag{I.1.4}\label{eq:I-1-4}
+\end{equation}
+one has
+\begin{equation}
+|D(A,B)|\ge c_{\delta,\varepsilon}\max(|A|,|B|)(\ln n)^{-1/2-\varepsilon+o(1)}.
+\tag{I.1.5}\label{eq:I-1-5}
+\end{equation}
+
+\end{theorem}\endgroup
+\begingroup
+\renewcommand{\thetheorem}{I.2}
+\begin{theorem}[Gaussian square, density \(-2+\delta\)]\label{thm:I.2}
+In the setting of Theorem I.1, assume instead
+\begin{equation}
+\alpha\beta\ge(\ln n)^{-2+\delta}.
+\tag{I.1.6}\label{eq:I-1-6}
+\end{equation}
+Then
+\begin{equation}
+|D(A,B)|\ge c_{\delta,\varepsilon}\max(|A|,|B|)(\ln n)^{-1/2-\varepsilon+o(1)}.
+\tag{I.1.7}\label{eq:I-1-7}
+\end{equation}
+
+\end{theorem}\endgroup
+\begingroup
+\renewcommand{\thetheorem}{I.3}
+\begin{theorem}[maximal-order parallelogram, density \(-4+\delta\)]\label{thm:I.3}
+Let \(\mathcal O_0\) be a maximal order and let \(R\subset\mathbb R^2\) be a lattice parallelogram with side lengths \(L_1\le L_2\), \(n=L_1L_2\), and \(1\le\rho\le(\ln n)^3\). Let \(A,B\subset R\cap\mathcal O_0\) satisfy \eqref{eq:I-1-2} and
+\begin{equation}
+\alpha\beta\ge(\ln n)^{-4+\delta}.
+\tag{I.1.8}\label{eq:I-1-8}
+\end{equation}
+Then
+\begin{equation}
+|D(A,B)|\ge c_{\delta,\varepsilon,\Delta_0}\max(|A|,|B|)(\ln n)^{-1/2-\varepsilon+o(1)}.
+\tag{I.1.9}\label{eq:I-1-9}
+\end{equation}
+The Gaussian square is the special case \(\Delta_0=4\), \(h=1\).
+
+\end{theorem}\endgroup
+\begingroup
+\renewcommand{\thetheorem}{I.4}
+\begin{theorem}[general imaginary quadratic orders and rectangles]\label{thm:I.4}
+Let \(\mathcal O_\Delta=\mathbb Z+f\mathcal O_0\), let \(R\) be a lattice parallelogram with \(L_1\le L_2\) and \(1\le\rho\le(\ln n)^3\), and let \(n=L_1L_2\). For every fixed \(\Delta_0,f,\delta,\varepsilon\), every \(n\ge n_0(\Delta_0,f,\delta,\varepsilon)\), and every \(A,B\subset R\cap\mathcal O_\Delta\) satisfying \eqref{eq:I-1-8}, one has
+\begin{equation}
+|D(A,B)|\ge c_{\delta,\varepsilon,\Delta_0,f}\max(|A|,|B|)(\ln n)^{-1/2-\varepsilon+o(1)}.
+\tag{I.1.10}\label{eq:I-1-10}
+\end{equation}
+The constant is independent of \(L_1,L_2,n\). In particular, the two-sided theorem has no aspect-ratio loss for \(1\le\rho\le(\ln n)^3\).
+
+\end{theorem}\endgroup
+\begingroup
+\renewcommand{\thecorollary}{I.1.1}
+\begin{corollary}[positive density]\label{cor:I-1.1}
+Let \(\alpha,\beta\in(0,1]\) be fixed, let \(A,B\subset R\cap\mathcal O_\Delta\) satisfy \(|A|=(\alpha+o(1))n\) and \(|B|=(\beta+o(1))n\), and let \(1\le\rho\le(\ln n)^3\). Then, for every \(\varepsilon>0\) and all sufficiently large \(n\),
+\begin{equation}
+|D(A,B)|\ge c(\alpha,\beta,\varepsilon,\Delta_0,f)\,n\,(\ln n)^{-1/2-\varepsilon}.
+\tag{I.1.11}\label{eq:I-1-11}
+\end{equation}
+This is the two-sided rectangle statement used by the one-sided and rank-two parts of this paper.
+
+\end{corollary}\endgroup
+\subsection{Parameters and conventions}\label{sec:I-1.3}
+
+In the square case write \(L=L_1=L_2\). The anisotropic torus is
+\begin{equation}
+P_{\mathrm{tor},1}:=8L_1,\qquad P_{\mathrm{tor},2}:=8L_2,
+\qquad P_{\mathrm{tor},1}P_{\mathrm{tor},2}=64n;
+\tag{I.1.12}\label{eq:I-1-12}
+\end{equation}
+in the square case this is the usual \(P=8L\) torus. The remaining parameters are
+\begin{equation}
+P_1:=(\ln L_2)^{32},\qquad P_1':=Y:=(\ln L_2)^{33},\qquad
+P_2:=L_2^{1/10.3},
+\tag{I.1.13}\label{eq:I-1-13}
+\end{equation}
+\begin{equation}
+\eta:=(\ln L_2)^{-4},\qquad \eta_0:=\frac{P_1'}{L_2},\qquad
+A_0:=200,\qquad K:=400.
+\tag{I.1.14}\label{eq:I-1-14}
+\end{equation}
+For the \(Q_0\)-split of Theorem I.3 put
+\begin{equation}
+\varepsilon_D:=\frac{\delta}{4},\qquad Q_0:=(\ln L_2)^{1-\varepsilon_D}.
+\tag{I.1.15}\label{eq:I-1-15}
+\end{equation}
+The symbol \(A_0\) denotes the error exponent and is not the point set \(A\). All constants may depend on \(\delta,\varepsilon,\Delta_0,f\), the fixed bump, and the class representatives, but never on \(L_1,L_2,n\).
+
+\subsection{Effectivity and scope}\label{sec:I-1.4}
+
+The threshold \(n_0\) is ineffective: it comes from Hecke-Siegel-Walfisz for Hecke \(L\)-functions and from a possible Siegel zero. The class-group equidistribution and the Buchstab/Selberg-Delange inputs are standard but external; they are listed in Section~\ref{sec:I-9}. No uniformity in \(\Delta_0\) is claimed. The theorems are two-sided: both \(\alpha\) and \(\beta\) are positive. The one-sided application with arbitrary \(B\), \(|B|=n\), is not a theorem of this part; its interface is stated in Section~\ref{sec:I-8.5}. The classical distinct-distance problem \cite{Erdos1946}, its incidence-geometric resolution \cite{GuthKatz2015}, the bipartite benchmarks \cite{Mathialagan2021}, and the Landau-Ramanujan optimality count \cite{Landau1908} form the background; none of them is reproved here.
+
+\section{Arithmetic setup}\label{sec:I-2}
+
+\subsection{Conductor elimination and the dual index}\label{sec:I-2.1}
+
+\begingroup
+\renewcommand{\thelemma}{I.2.1}
+\begin{lemma}[box transfer]\label{lem:I-2.1}
+Let \(P\subset R\) be an \(\mathcal O_\Delta\)-lattice parallelogram. There are an \(\mathcal O_0\)-lattice parallelogram \(P'\) and a \(\mathbb Z\)-linear bijection
+\begin{equation}
+P\cap\mathcal O_\Delta\longrightarrow P'\cap\mathcal O_0
+\tag{I.2.1}\label{eq:I-2-1}
+\end{equation}
+that preserves Euclidean distances and satisfies
+\begin{equation}
+|P'|\le9f|P|.
+\tag{I.2.2}\label{eq:I-2-2}
+\end{equation}
+Consequently, if \(A',B'\) are the images of \(A,B\), then
+\begin{equation}
+|A'|=|A|,\qquad |B'|=|B|,\qquad
+\alpha'=\frac{\alpha}{9f},\qquad \beta'=\frac{\beta}{9f}.
+\tag{I.2.3}\label{eq:I-2-3}
+\end{equation}
+
+\end{lemma}\endgroup
+\begin{proof} Choose a \(\mathbb Z\)-basis \((v_1,v_2)\) of \(\mathcal O_\Delta\) in \(\mathcal O_0\). After a unimodular change and a swap of the axes, write
+\begin{equation}
+v_2=d_2w_2,\qquad v_1=d_1w_1+rw_2,\qquad d_1d_2=f,\qquad 0\le r<d_2,
+\tag{I.2.4}\label{eq:I-2-4}
+\end{equation}
+where \((w_1,w_2)\) is a \(\mathbb Z\)-basis of \(\mathcal O_0\). For \(xv_1+yv_2\in P\) with \(|x|\le L_1\), \(|y|\le L_2\),
+\begin{equation}
+xv_1+yv_2=(d_1x)w_1+(rx+d_2y)w_2,
+\tag{I.2.5}\label{eq:I-2-5}
+\end{equation}
+so
+\begin{equation}
+|d_1x|\le d_1L_1,\qquad
+|rx+d_2y|\le rL_1+d_2L_2\le2d_2L_2.
+\tag{I.2.6}\label{eq:I-2-6}
+\end{equation}
+The image lies in a \(w\)-box \(P'\) with sides at most \(2d_1L_1+1\) and \(4d_2L_2+1\). Hence
+\begin{equation}
+|P'|\le(2d_1L_1+1)(4d_2L_2+1)\le9d_1d_2L_1L_2=9f|P|.
+\tag{I.2.7}\label{eq:I-2-7}
+\end{equation}
+There is no \(\rho=L_2/L_1\) loss: the shear is along the long vector \(w_2\), not along the short vector \(w_1\). The map is linear and bijective, so distances are preserved. A fixed basis change of \(\mathcal O_0\) changes the aspect ratio only by \(O_{\Delta_0}(1)\).
+\end{proof}
+
+\begingroup
+\renewcommand{\thelemma}{I.2.2}
+\begin{lemma}[dual index]\label{lem:I-2.2}
+With respect to the trace form \(\langle z,w\rangle=\operatorname{Tr}_{K/\mathbb Q}(z\bar w)\),
+\begin{equation}
+\mathcal O_\Delta^*\subset\frac1f\mathcal O_0^*,\qquad
+[\mathcal O_\Delta^*:\mathcal O_0^*]=f,\qquad
+[\mathcal O_0:\mathcal O_\Delta]=f.
+\tag{I.2.8}\label{eq:I-2-8}
+\end{equation}
+The quotient \(\frac1f\mathcal O_0^*/\mathcal O_\Delta^*\) has order \(f\), not \(f^2\); the order \(f^2\) belongs to \(\frac1f\mathcal O_0^*/\mathcal O_0^*\).
+
+\end{lemma}\endgroup
+\begin{proof} Dualizing the index-\(f\) inclusion \(\mathcal O_\Delta\subset\mathcal O_0\) reverses the inclusion and preserves the index:
+\begin{equation}
+[\mathcal O_\Delta^*:\mathcal O_0^*]
+=\frac{\operatorname{covol}(\mathcal O_0^*)}{\operatorname{covol}(\mathcal O_\Delta^*)}
+=\frac{\operatorname{covol}(\mathcal O_\Delta)}{\operatorname{covol}(\mathcal O_0)}
+=f.
+\tag{I.2.9}\label{eq:I-2-9}
+\end{equation}
+The inclusion \(\mathcal O_\Delta^*\subset\frac1f\mathcal O_0^*\) follows from the definition; its quotient has order \(f\).
+\end{proof}
+
+\textbf{Example 2.3.} For \(\mathcal O_\Delta=\mathbb Z+2i\mathbb Z\) (\(f=2\)) in the trace form, \(\mathcal O_0^*=\frac12\mathbb Z[i]\), so \(\frac1f\mathcal O_0^*=\frac14\mathbb Z[i]\), and
+\[
+\mathcal O_\Delta^*=\frac12\mathbb Z+\frac i4\mathbb Z\subset\frac14\mathbb Z[i].
+\]
+The index over \(\mathcal O_0^*\) is \(2=f\), and the quotient has order \(2=f\), not \(4=f^2\). For \(f=5\),
+\[
+\mathcal O_\Delta^*=\frac12\mathbb Z+\frac i{10}\mathbb Z\subset\frac1{10}\mathbb Z[i]=\frac1f\mathcal O_0^*,
+\]
+with quotient of order \(5=f\).
+
+\textbf{Consequence 2.4.} For the proof of Theorem I.4 it suffices to treat \(f=1\), \(\mathcal O_\Delta=\mathcal O_0\) a Dedekind domain, with \(\delta\) replaced by some \(\delta'<\delta\), because
+\begin{equation}
+\alpha'\beta'=\frac{\alpha\beta}{81f^2}\ge(\ln n)^{-4+\delta'}
+\tag{I.2.10}\label{eq:I-2-10}
+\end{equation}
+for fixed \(f\) and large \(n\). All prime-ideal factorizations, divisor functions, \(w_{\mathrm{big}}^*\)-weights, M\"obius cancellations, and gcd reductions are performed in \(\mathcal O_0\). Non-invertible ideals of \(\mathcal O_\Delta\) do not occur.
+
+\subsection{Ideals, the class group, and the class dictionary}\label{sec:I-2.2}
+
+Let \(\operatorname{Cl}(\mathcal O_0)=\{C_1,\dots,C_h\}\). Choose fixed integral ideals
+\begin{equation}
+\mathfrak b_1,\dots,\mathfrak b_h,\qquad [\mathfrak b_C]=C^{-1},\qquad
+\gcd(N(\mathfrak b_C),\Delta_0)=1.
+\tag{I.2.11}\label{eq:I-2-11}
+\end{equation}
+For an ideal \(\mathfrak a\) of class \(C\), there is \(\alpha\in\mathcal O_0\), unique up to units, such that
+\begin{equation}
+\mathfrak a\mathfrak b_C=(\alpha).
+\tag{I.2.12}\label{eq:I-2-12}
+\end{equation}
+Then
+\begin{equation}
+N(\mathfrak a)=\frac{N(\alpha)}{N(\mathfrak b_C)},\qquad
+w_{\mathrm{big}}(\mathfrak a)=w_{\mathrm{big}}(\alpha\mathfrak b_C^{-1}).
+\tag{I.2.13}\label{eq:I-2-13}
+\end{equation}
+
+\begingroup
+\renewcommand{\thelemma}{I.2.5}
+\begin{lemma}[class dictionary]\label{lem:I-2.5}
+Let \(\Lambda_C:=\mathfrak b_C^{-1}\) as a lattice in \(K\). The ideals \(\mathfrak a\in C\) correspond bijectively, up to units, to the elements \(\alpha\in\Lambda_C\). For every smooth test function \(F\),
+\begin{equation}
+\sum_{\mathfrak a\in C}F(\mathfrak a)
+=\frac1w\sum_{\alpha\in\Lambda_C}F(\alpha\mathfrak b_C^{-1})+O(\text{boundary}).
+\tag{I.2.14}\label{eq:I-2-14}
+\end{equation}
+Hecke--Siegel--Walfisz in the ideal class \(C\) transfers to the element sum over \(\Lambda_C\).
+
+\end{lemma}\endgroup
+\begin{proof} This is the standard dictionary between ideals in a fixed class and elements of the inverse representative lattice; the unit factor is \(w\), and the boundary term is \(O_{\Delta_0}(1)\).
+\end{proof}
+
+The number of classes is \(h=O_{\Delta_0}(1)\). Each class sum contributes a factor \(1/h\) to the principal-ideal density and costs at most a factor \(h\) in the error.
+
+\subsection{The weight \texorpdfstring{\(w_{\mathrm{big}}\)}{wbig}}\label{sec:I-2.3}
+
+For an ideal \(\mathfrak a\subset\mathcal O_0\), \(\mathfrak a\ne0\), define, with the Kronecker symbol \(\chi=\chi_{-\Delta_0}\),
+\begin{equation}
+w_{\mathrm{big}}(\mathfrak a)
+=\prod_{\substack{p>Y\\ \chi(p)=+1}}
+\frac1{v_p(N(\mathfrak a))+1}\cdot
+\mathbf 1_{\{\forall p>Y,\ \chi(p)=-1:\ 2\mid v_p(N(\mathfrak a))\}}.
+\tag{I.2.15}\label{eq:I-2-15}
+\end{equation}
+The Gaussian residue-class conditions are special to \(K=\mathbb Q(i)\) and are not used for a general \(K\). Ramified primes \(p\mid\Delta_0\) are absorbed into a constant \(C_{\Delta_0}\). For principal ideals \((z)\), this agrees with the element weight in the Gaussian case. Set
+\begin{equation}
+w_{\mathrm{big}}^*(\mathfrak a):=w_{\mathrm{big}}(\mathfrak a)
+\mathbf 1_{\{\exists\mathfrak p\mid\mathfrak a:\ N(\mathfrak p)\in(Y,P_2]\}},\qquad
+w_{\mathrm{comp}}:=w_{\mathrm{big}}-w_{\mathrm{big}}^*.
+\tag{I.2.16}\label{eq:I-2-16}
+\end{equation}
+
+\subsection{Rectangles, the anisotropic torus, and the Fourier normalization}\label{sec:I-2.4}
+
+Fix a bump \(\psi\in C_c^\infty(\mathbb R^2)\), independent of \(L_1,L_2\), with
+\begin{equation}
+\psi\equiv1\text{ on }[-1,1]^2,\qquad \operatorname{supp}\psi\subset(-2,2)^2.
+\tag{I.2.17}\label{eq:I-2-17}
+\end{equation}
+For \(z=(z_1,z_2)\), write \(w=(z_1/L_1,z_2/L_2)\) and set
+\begin{equation}
+w_{\mathrm{ann}}(z):=w_{\mathrm{big}}((z))\psi(z_1/L_1,z_2/L_2).
+\tag{I.2.18}\label{eq:I-2-18}
+\end{equation}
+On the anisotropic torus \((P_{\mathrm{tor},1}\mathbb Z)\times(P_{\mathrm{tor},2}\mathbb Z)\) one has the exact identity
+\begin{equation}
+W:=(P_{\mathrm{tor},1}P_{\mathrm{tor},2})^{-1}
+\sum_\xi\hat w_P(\xi)\overline{\hat{\mathbf 1}_A(\xi)}\hat{\mathbf 1}_B(\xi)
+=\sum_{a,b}w_{\mathrm{big}}((a-b))\psi((a-b)_1/L_1,(a-b)_2/L_2),
+\tag{I.2.19}\label{eq:I-2-19}
+\end{equation}
+because the dual lattice is \((P_{\mathrm{tor},1}^{-1}\mathbb Z)\times(P_{\mathrm{tor},2}^{-1}\mathbb Z)\) and
+\[
+|a-b|_1<2L_1<4L_1=P_{\mathrm{tor},1}/2,\qquad
+|a-b|_2<2L_2<4L_2=P_{\mathrm{tor},2}/2.
+\]
+There is no wrap-around. The anisotropic torus is essential: an isotropic torus \(8L_2\) would lose a factor \(\rho\) in the short direction. The main term is
+\begin{equation}
+W_{\mathrm{main}}:=D_{\mathrm{big}}|A||B|,
+\tag{I.2.20}\label{eq:I-2-20}
+\end{equation}
+where \(D_{\mathrm{big}}\) is the mean density defined in Section~\ref{sec:I-3}.
+
+The frequency split is:
+\begin{itemize}
+\item the \(q=1\) arc \(|\xi|\le\eta_0\);
+\item the major arcs \(1<N(q)\le P_1'\);
+\item the minor arcs, everything else.
+\end{itemize}
+
+\section{The weight and its mean value}\label{sec:I-3}
+
+\subsection{Local factors and the complement}\label{sec:I-3.1}
+
+For a split prime \(p>Y\), the two prime ideals over \(p\) each carry weight \(1/2\), so the local factor of \(w_{\mathrm{big}}\) is
+\begin{equation}
+1+2\cdot\frac{1/2}{p}+O(p^{-2})=1+\frac1p+O(p^{-2}).
+\tag{I.3.1}\label{eq:I-3-1}
+\end{equation}
+The leading complement factor is therefore
+\begin{equation}
+1-\frac1p+O(p^{-2}).
+\tag{I.3.2}\label{eq:I-3-2}
+\end{equation}
+Hence
+\begin{equation}
+\frac{D_{\mathrm{comp}}}{D_{\mathrm{big}}}
+=\prod_{\substack{p>Y\\ \chi(p)=+1}}
+\Bigl(1-\frac1p+O(p^{-2})\Bigr)(1+o(1))
+=\Bigl(\frac{\ln Y}{\ln P_2}\Bigr)^{1/2+o(1)}
+=O\Bigl(\sqrt{\frac{\ln\ln n}{\ln n}}\Bigr).
+\tag{I.3.3}\label{eq:I-3-3}
+\end{equation}
+
+\subsection{Mean value}\label{sec:I-3.2}
+
+The Dirichlet series of \(w_{\mathrm{big}}\) is \(L_{\mathbb Z[i]}(s,\chi_0)^{1/2}G(s)\) in the square case, with \(G\) holomorphic and slowly varying near \(s=1\). In the maximal order, class-group equidistribution gives the factor \(1/h\). Hence
+\begin{equation}
+D_{\mathrm{big}}(n)
+=\frac1n\sum_{z\in R\cap\mathcal O_0}w_{\mathrm{big}}((z))
+=\Bigl(\frac{w}{h}c_K+o(1)\Bigr)
+\sqrt{\frac{\ln Y}{\ln n}},
+\tag{I.3.4}\label{eq:I-3-4}
+\end{equation}
+where \(c_K>0\) is the class-number constant. Also
+\begin{equation}
+D_{\mathrm{big}}^*(n):=D_{\mathrm{big}}(n)-D_{\mathrm{comp}}(n)
+=(1-o(1))D_{\mathrm{big}}(n).
+\tag{I.3.5}\label{eq:I-3-5}
+\end{equation}
+
+\subsection{Pointwise bound}\label{sec:I-3.3}
+
+Let
+\begin{equation}
+r_2^{\mathrm{small}}(m):=w\prod_{\substack{p\le Y\\ \chi(p)=+1}}(v_p(m)+1)\,C_{\Delta_0}.
+\tag{I.3.6}\label{eq:I-3-6}
+\end{equation}
+For good pairs,
+\begin{equation}
+r_{\mathcal O_0}(N(z))\,w_{\mathrm{big}}^*((z))
+\le r_2^{\mathrm{small}}(N(z))\le(\ln n)^\varepsilon.
+\tag{I.3.7}\label{eq:I-3-7}
+\end{equation}
+The first inequality is the local cancellation of the split-prime factors; the second is the definition of a good pair.
+
+\subsection{Landreau moments}\label{sec:I-3.4}
+
+\begingroup
+\renewcommand{\thelemma}{I.3.1}
+\begin{lemma}[unshifted moment]\label{lem:I-3.1}
+For every fixed \(t\ge1\),
+\begin{equation}
+\sum_{z\in[-L,L]^2\cap\mathcal O_0}
+\bigl(r_2^{\mathrm{small}}(N(z))\bigr)^t
+\ll_t L^2(\ln\ln L)^{O_t(1)}.
+\tag{I.3.8}\label{eq:I-3-8}
+\end{equation}
+
+\end{lemma}\endgroup
+\begin{proof} Write \(Y=(\ln L)^{33}\) and \(r_2^{\mathrm{small}}\le C_{\Delta_0}\tau^{(Y)}(z)\), where \(\tau^{(Y)}(z)\) counts the \(Y\)-smooth ideal divisors of \((z)\) in \(\mathcal O_0\) (inert primes are overcounted, which is harmless). Put \(B=L^{1/4}\). For every \(z\),
+\begin{equation}
+\bigl(\tau^{(Y)}(z)\bigr)^t
+\le\sum_{\substack{d\mid z\\ d\ Y\text{-smooth}\\ N(d)\le B}}\tau(d)^{18t}.
+\tag{I.3.9}\label{eq:I-3-9}
+\end{equation}
+For \(Y\)-smooth \(d\) with \(N(d)\le B\), the number of \(z\in[-L,L]^2\) with \(d\mid z\) is
+\begin{equation}
+\frac{4L^2}{N(d)}+O\Bigl(\frac{L}{\sqrt{N(d)}}+1\Bigr).
+\tag{I.3.10}\label{eq:I-3-10}
+\end{equation}
+Thus
+\begin{equation}
+\sum_z\bigl(r_2^{\mathrm{small}}(N(z))\bigr)^t
+\ll_t L^2\sum_{\substack{d\ Y\text{-smooth}\\ N(d)\le B}}
+\frac{\tau(d)^{18t}}{N(d)}
++O\bigl(LB^{1/2}B^{o(1)}+B^{1+o(1)}\bigr).
+\tag{I.3.11}\label{eq:I-3-11}
+\end{equation}
+The \(d\)-sum is bounded by the sum over all \(Y\)-smooth \(d\):
+\begin{equation}
+\sum_{d\ Y\text{-smooth}}\frac{\tau(d)^{18t}}{N(d)}
+\le\prod_{N(\pi)\le Y}\Bigl(1+\frac{O_t(1)}{N(\pi)}\Bigr)
+\le C_t(\ln Y)^{O_t(1)}=(\ln\ln L)^{O_t(1)}.
+\tag{I.3.12}\label{eq:I-3-12}
+\end{equation}
+The lattice error is
+\[
+LB^{1/2}B^{o(1)}+B^{1+o(1)}
+=O(L^{9/8+o(1)})=o(L^2),
+\]
+because \(B=L^{1/4}\). This proves \eqref{eq:I-3-8}.
+\end{proof}
+
+\begingroup
+\renewcommand{\thelemma}{I.3.2}
+\begin{lemma}[shifted Landreau moment]\label{lem:I-3.2}
+For every fixed \(t\ge1\), every \(q\) with \(N(q)<\ln n\), and every \(R_0\in\mathcal O_0\),
+\begin{equation}
+\sum_{z\in[-L_1,L_1]\times[-L_2,L_2]\cap\mathcal O_0}
+\bigl(r_2^{\mathrm{small}}(N(qz-R_0))\bigr)^t
+\le C_t\,n\,\tau_{\mathcal O_0}(q\mathcal O_0)^{18t+1}(\ln\ln n)^{O_t(1)},
+\tag{I.3.13}\label{eq:I-3-13}
+\end{equation}
+and hence
+\begin{equation}
+\le C_t\,n\,\tau_{\mathbb Z}(N(q))^{36t+2}(\ln\ln n)^{O_t(1)}.
+\tag{I.3.14}\label{eq:I-3-14}
+\end{equation}
+
+\end{lemma}\endgroup
+\begin{proof} This is the shifted Landreau packing. Write \(u=qz-R_0\). For \(Y\)-smooth \(d\), put \(g=\gcd(d,q\mathcal O_0)\) and \(d'=d/g\). The congruence \(qz\equiv R_0\pmod d\) is solvable only if \(g\mid R_0\); after division by \(g\), the solutions lie in one residue class modulo \(d'\). The count in the box is
+\begin{equation}
+O\Bigl(\frac{n}{N(d')}+\frac{L_2}{\sqrt{N(d')}}+1\Bigr).
+\tag{I.3.15}\label{eq:I-3-15}
+\end{equation}
+Summing over \(Y\)-smooth \(d\) gives the factor \(\tau_{\mathcal O_0}(q\mathcal O_0)^{18t+1}\). The Euler product \eqref{eq:I-3-12}, with \(N(d)\) in place of \(d\), gives only \((\ln\ln n)^{O_t(1)}\), with no additional loss. Finally, \(\tau_{\mathcal O_0}(q\mathcal O_0)\le\tau_{\mathbb Z}(N(q))^2\), which yields \eqref{eq:I-3-14}.
+\end{proof}
+
+\section{Fourier apparatus}\label{sec:I-4}
+
+\subsection{The fixed bump and the exact torus identity}\label{sec:I-4.1}
+
+Because \(\psi\) is fixed and \(C_c^\infty\),
+\begin{equation}
+|\hat\psi(u)|\le C_M(1+|u|)^{-M}
+\tag{I.4.1}\label{eq:I-4-1}
+\end{equation}
+for every \(M\ge1\). Thus the tail \(|u|>(\ln L)^5\) is \(O_M((\ln L)^{-5(M-2)})\), which for \(M=22\) is \(\ll(\ln L)^{-100}\).
+
+The periodization
+\[
+\psi_{P_{\mathrm{tor}}}(z)=\sum_{m\in P_{\mathrm{tor},1}\mathbb Z\times P_{\mathrm{tor},2}\mathbb Z}\psi(z+m)
+\]
+satisfies \(\psi_{P_{\mathrm{tor}}}(z_1/L_1,z_2/L_2)=\psi(z_1/L_1,z_2/L_2)\) for \(|z_1|\le2L_1\) and \(|z_2|\le2L_2\). The identity \eqref{eq:I-2-19} is exact. Since all differences \(a-b\) with \(a,b\in R\) lie in \((-L_1,L_1)\times(-L_2,L_2)\), the fixed bump is equal to \(1\) on every difference; no pair is lost.
+
+\subsection{Littlewood--Paley profiles}\label{sec:I-4.2}
+
+Let
+\begin{equation}
+C_\psi:=\int_{\mathbb R^2}\psi(w)\,dw,\qquad
+\Phi_0(w):=\frac{\psi(w)}{C_\psi}.
+\tag{I.4.2}\label{eq:I-4-2}
+\end{equation}
+Then \(\hat\Phi_0(0)=1\), and \(\Phi_0=1/C_\psi\) on \([-1,1]^2\).
+
+For the higher profiles, let
+\begin{equation}
+\psi_j(w):=\psi(w)\Bigl(\ln\frac{|w|}{3}\Bigr)^j,\qquad
+\Phi_j:=\psi_j/C_\psi,
+\tag{I.4.3}\label{eq:I-4-3}
+\end{equation}
+with the logarithmic singularity at \(w=0\) removed by a fixed smooth cutoff, or by using the annulus version below. The following standard lemma is used.
+
+\begingroup
+\renewcommand{\thelemma}{I.4.1}
+\begin{lemma}[Littlewood--Paley]\label{lem:I-4.1}
+For \(0\le j\le K\),
+\begin{equation}
+\|\hat\Phi_j\|_{L^1(\mathbb R^2)}\ll_j(\ln\ln L)^{j+1},
+\tag{I.4.4}\label{eq:I-4-4}
+\end{equation}
+\begin{equation}
+\sum_{k\in\mathbb Z^2}|\hat\Phi_j(k/8)|\ll_j(\ln\ln L)^{j+1},
+\tag{I.4.5}\label{eq:I-4-5}
+\end{equation}
+and
+\begin{equation}
+|\hat\Phi_j(u)|\le C_M(\ln L)^{-22M}\quad\text{for }|u|\ge(\ln L)^{32}.
+\tag{I.4.6}\label{eq:I-4-6}
+\end{equation}
+
+\end{lemma}\endgroup
+\begin{proof} Decompose dyadically in \(w\), use the binomial expansion of \((\ln(|w|/3))^j\), the scale invariance of the 2D \(L^1\) norm, the 2D Sobolev grid bound, and integration by parts for the tail. The details are those of the standard annulus profile lemma.
+\end{proof}
+
+\subsection{Off-center profiles}\label{sec:I-4.3}
+
+For a shift \(w_0\in\mathbb R^2\) with \(|w_0|\le2(\ln L)^{1/2}\), define
+\begin{equation}
+\psi_{0,Q}(w):=\psi(w)\bigl(1-\psi_{\mathrm{inner}}((\ln L)^{10}(w-w_0))\bigr),
+\tag{I.4.7}\label{eq:I-4-7}
+\end{equation}
+\begin{equation}
+\psi_{j,Q}(w):=\psi_{0,Q}(w)
+\Bigl(\ln\frac{|w-w_0|}{|w_0|+3}\Bigr)^j,\qquad
+\Phi_{j,Q}:=\psi_{j,Q}/C_{\psi,Q},
+\tag{I.4.8}\label{eq:I-4-8}
+\end{equation}
+where \(C_{\psi,Q}=\int\psi_{0,Q}\). The hole is at \(w_0\), not at \(0\). The logarithm is not singular at \(w=w_0\) because \(\psi_{0,Q}\) vanishes in a neighborhood of \(w_0\).
+
+\begingroup
+\renewcommand{\thelemma}{I.4.2}
+\begin{lemma}[off-center Littlewood--Paley]\label{lem:I-4.2}
+For \(0\le j\le K\),
+\begin{equation}
+\|\hat\Phi_{j,Q}\|_{L^1}\ll_j(\ln\ln L)^{j+1},\qquad
+\sum_{k\in\mathbb Z^2}|\hat\Phi_{j,Q}(k/8)|\ll_j(\ln\ln L)^{j+1},
+\tag{I.4.9}\label{eq:I-4-9}
+\end{equation}
+and the tails are \(O_M((\ln L)^{-22M})\) for \(|u|\ge(\ln L)^{32}\). Moreover
+\begin{equation}
+C_{\psi,Q}=C_\psi(1+O((\ln L)^{-20}))\quad(|w_0|\le3),\qquad
+C_{\psi,Q}=C_\psi\quad(|w_0|>3).
+\tag{I.4.10}\label{eq:I-4-10}
+\end{equation}
+
+\end{lemma}\endgroup
+\begin{proof} Translate the hole to the origin, \(y=w-w_0\). The fixed cutoff \(\psi(y+w_0)\) is a harmless multiplier, the logarithm differs from \(\ln(|y|/3)\) by the additive constant \(-\ln((|w_0|+3)/3)=O(\ln\ln L)\), and the dyadic decomposition is centered at \(y=0\). Lemma~\ref{lem:I-4.1} applies.
+\end{proof}
+
+\subsection{The \texorpdfstring{\(q=1\)}{q=1} arc}\label{sec:I-4.4}
+
+\begingroup
+\renewcommand{\thelemma}{I.4.3}
+\begin{lemma}[\(q=1\) profile]\label{lem:I-4.3}
+For \(|\beta|\le\eta_0\),
+\begin{equation}
+\hat w_{\mathrm{ann}}(\beta)
+=D_{\mathrm{big}}n\,C_\psi\hat\Phi_0(L_1\beta_1,L_2\beta_2)
++O\bigl(D_{\mathrm{big}}n(\ln\ln n)/\ln n\bigr)
++O_A(n(\ln n)^{-A}),
+\tag{I.4.11}\label{eq:I-4-11}
+\end{equation}
+and
+\begin{equation}
+W_{q=1}=W_{\mathrm{main}}\bigl(1+O(\ln\ln n/\ln n)\bigr)
++O_A((\ln L_2)^{66-A}|A||B|).
+\tag{I.4.12}\label{eq:I-4-12}
+\end{equation}
+
+\end{lemma}\endgroup
+\begin{proof} The Selberg--Delange/Perron expansion of \(w_{\mathrm{big}}\) on the rotated square gives the main profile; the radial variation of \(D_{\mathrm{big}}\) over \(|z|\asymp L\) is \(O((\ln\ln n)/\ln n)\). Poisson summation on the anisotropic torus gives
+\begin{equation}
+\sum_{k\in\mathbb Z^2}\hat\Phi_0(k/8)e(-k\cdot h/P)
+=64\sum_{m\in\mathbb Z^2}\Phi_0(-8h/P+8m).
+\tag{I.4.13}\label{eq:I-4-13}
+\end{equation}
+Since \(\operatorname{supp}\Phi_0\subset(-2,2)^2\) and \(|8h/P|\le2\), all aliases with \(m\ne0\) vanish. The main term is \(W_{\mathrm{main}}\), and the small-ball error is \(O((\ln n)^{-16-\delta})\); the \(E\)-term is \(O_A((\ln L_2)^{66-A}|A||B|)\).
+\end{proof}
+
+\subsection{The complement \texorpdfstring{\(w_{\mathrm{comp}}\)}{wcomp}}\label{sec:I-4.5}
+
+\begingroup
+\renewcommand{\thelemma}{I.4.4}
+\begin{lemma}[\(w_{\mathrm{comp}}\) major arcs]\label{lem:I-4.4}
+Let \(1<N(\mathfrak q)\le P_1\), \(\gcd_{\mathcal O_0}(\mathfrak a,\mathfrak q)=1\), and \(|\beta|\le\eta_0\). Then
+\begin{equation}
+|\hat w_{\mathrm{comp}}(\mathfrak a/\mathfrak q+\beta)|
+\le C\hat w_{\mathrm{comp}}(0)\tau(\mathfrak q)(\ln\ln n)^{O(1)}
+\frac{\ln N(\mathfrak q)}{N(\mathfrak q)\ln n}
++O\bigl(n e^{-c\ln n/\ln\ln n}\bigr).
+\tag{I.4.14}\label{eq:I-4-14}
+\end{equation}
+
+\end{lemma}\endgroup
+\begin{proof} Write \(z=\mathfrak s\mathfrak r\), where \(\mathfrak s\) is \(Y\)-smooth and \(\mathfrak r\) is \(P_2\)-rough; \(w_{\mathrm{big}}(z)=w_{\mathrm{big}}(\mathfrak r)\). The Rankin tail \(|s|>L^{0.01}\) is \(O(n e^{-c\ln n/\ln\ln n})\). For the remaining part, \(k\le20\) because \(N(z)\le9L^2\) and \(N(\pi_j)>P_2=L^{1/10.3}\). The prime ideals are split into \(O(1)\) fixed angular sectors plus a thin radial column. Let \(d=\gcd(\mathfrak s,\mathfrak q)\); if \(d\nmid b\), the congruence is unsolvable, and if \(d\mid b\), division by \(d\) makes the coefficient invertible modulo \(\mathfrak q'=\mathfrak q/d\). For fixed \(d\mid\mathfrak q\), the factor \(1/\varphi(\mathfrak q')\) may be pulled in front of the \(s\)-sum; the residue sum is the Ramanujan sum \(\mu(\mathfrak q')\), and the M\"obius difference supplies the scale shift. The Dimension-\(1/2\) Buchstab function \(\phi\) satisfies
+\begin{equation}
+\phi(u)=\frac1{2u}\quad(1\le u\le2),\qquad
+(u\phi(u))'=\frac12\phi(u-1)\quad(u>2),
+\tag{I.4.15}\label{eq:I-4-15}
+\end{equation}
+with \(\tilde\omega(u):=u^{1/2}\phi(u)\), \(\tilde\omega(u)=\frac12u^{-1/2}\) on \([1,2]\), and \(\sqrt u\,\phi(u)\to e^{-\gamma/2}/\sqrt{\pi}\). Here \(u=\ln(N(z)/N(z_0))/\ln P_2\in(20.394,20.600)\), so there is no knot. The phase is handled by partial summation, with derivative \(O((\ln L)^{33}/|\pi_k|)\) and total variation \(O((\ln L)^{33})\). This gives \eqref{eq:I-4-14}.
+\end{proof}
+
+\subsection{Minor arcs and the annulus majorant}\label{sec:I-4.6}
+
+\begingroup
+\renewcommand{\theproposition}{I.5}
+\begin{proposition}[Riemann-sum collision bound and minor arcs]\label{prop:I.5}
+For \(\xi\) in the minor arcs,
+\begin{equation}
+S_j\ll n(\ln L)^{-13},\qquad
+S_{\mathrm{coll}}\ll\frac{n\eta}{\ln P_1}
+=\frac{n}{(\ln L)^4\ln\ln L},
+\tag{I.4.16}\label{eq:I-4-16}
+\end{equation}
+and therefore
+\begin{equation}
+\sup|\hat w_{\mathrm{big}}^*|\ll n(\ln L)^{-4+o(1)}.
+\tag{I.4.17}\label{eq:I-4-17}
+\end{equation}
+
+\end{proposition}\endgroup
+\begin{proof} The \(S_j\) bound is the annulus majorant: the outer cutoff is integrated out, the phase \(e(v\cdot R_0/(qL))\) is outside the \(m,\pi\) sum, and the annulus area costs \(|R_0|/(qL)\le2(\ln L)^{1/2}\). This yields exponent \(-13\), which is stronger than \(-10\). The \(S_{\mathrm{coll}}\) bound is the B1 Riemann sum:
+\begin{equation}
+\sum_j\Bigl(\frac{\eta}{\ln P_j}\Bigr)^2=\frac{\eta}{\ln P_1}(1+o(1)),
+\tag{I.4.18}\label{eq:I-4-18}
+\end{equation}
+with \(\eta=(\ln L)^{-4}\) and \(P_1=(\ln L)^{32}\).
+\end{proof}
+
+\subsection{The off-center box lemma}\label{sec:I-4.7}
+
+Let
+\begin{equation}
+Q=-R_0+(-qL_1,qL_1)\times(-qL_2,qL_2),\qquad
+w_0=\Bigl(\frac{R_{0,1}}{qL_1},\frac{R_{0,2}}{qL_2}\Bigr),
+\tag{I.4.19}\label{eq:I-4-19}
+\end{equation}
+with \(|R_0|\le2qL_2(\ln n)^{1/2}\) and \(N(q)<\ln n\). The area of \(Q\) is \(4q^2n\); the fixed factor \(4\) is absorbed into constants. Define
+\begin{equation}
+\psi_{\mathrm{ann},Q}(u):=\psi\Bigl(\frac{u_1+R_{0,1}}{qL_1},
+\frac{u_2+R_{0,2}}{qL_2}\Bigr)
+\bigl(1-\psi_{\mathrm{inner}}((\ln L)^{10}u_1/(qL_1),
+(\ln L)^{10}u_2/(qL_2))\bigr),
+\tag{I.4.20}\label{eq:I-4-20}
+\end{equation}
+\begin{equation}
+w_Q(u):=w^*(u)\psi_{\mathrm{ann},Q}(u),\qquad u\in Q,
+\tag{I.4.21}\label{eq:I-4-21}
+\end{equation}
+where \(w^*:=w_{\mathrm{big}}^*\).
+For \(F(z):=w_Q(qz-R_0)\), the Fourier transform and the coset decomposition are as follows.
+
+\begingroup
+\renewcommand{\thelemma}{I.4.6}
+\begin{lemma}[off-center box]\label{lem:I-4.6}
+The following hold.
+
+\textbf{(I) Major arcs.} For \(2\le N(q'')\le P_1'\) and \(|\beta|\le\eta_0\),
+\begin{equation}
+\hat w_Q(a/q''+\beta/q)
+=e(-\beta\cdot R_0/q)\sum_{j=0}^Kc_j(q'')
+\hat\Phi_{j,Q}(L_1\beta_1,L_2\beta_2)
++O_A(q^2n(\ln n)^{-A}),
+\tag{I.4.22}\label{eq:I-4-22}
+\end{equation}
+with
+\begin{equation}
+|c_j(q'')|\ll_jD_{\mathrm{big}}^*q^2n\,\tau(q'')
+\frac{\ln N(q'')}{N(q'')(\ln n)^{j+1}}.
+\tag{I.4.23}\label{eq:I-4-23}
+\end{equation}
+
+\textbf{(II) Minor arcs.}
+\begin{equation}
+S_j\ll q^2n(\ln n)^{-13},\qquad
+S_{\mathrm{coll}}\ll\frac{q^2n\eta}{\ln P_1}
+=\frac{q^2n}{(\ln n)^4\ln\ln n}.
+\tag{I.4.24}\label{eq:I-4-24}
+\end{equation}
+
+\textbf{(III) Coset formula.} For \(F(z)=w_Q(qz-R_0)\),
+\begin{equation}
+\hat F(\xi)=\frac{e(\xi\cdot R_0/q)}{q^2}
+\sum_{c\bmod q}e(c\cdot R_0/q)\hat w_Q((\xi+c)/q).
+\tag{I.4.25}\label{eq:I-4-25}
+\end{equation}
+
+\textbf{(IV) \(q=1\) profile.} For \(|\beta|\le\eta_0\),
+\begin{equation}
+\hat w_Q(\beta/q)=e(-\beta\cdot R_0/q)\sum_{j=0}^Kc_j(1)
+\hat\Phi_{j,Q}(L_1\beta_1,L_2\beta_2)+O_A(q^2n(\ln n)^{-A}),
+\tag{I.4.26}\label{eq:I-4-26}
+\end{equation}
+with \(c_0(1)=D_{\mathrm{big}}q^2nC_{\psi,Q}(1+o(1))\).
+
+\end{lemma}\endgroup
+\begin{proof} Change variables \(u=qz-R_0\) and \(w=(z_1/L_1,z_2/L_2)\); the profile becomes \(\psi_{0,Q}(w)\) with the hole at \(w_0\). The major-arc expansion is the profile expansion of Section~\ref{sec:I-4.3}, with the explicit phase and the \(q^2\)-scaling of the area of \(Q\). The minor-arc bound is Proposition~\ref{prop:I.5} with the same \(q^2\)-scaling. The coset formula follows from the residue-class decomposition of \(F\). The \(q=1\) case is Lemma~\ref{lem:I-4.3}.
+\end{proof}
+
+\section{Proof of Theorem I.1}\label{sec:I-5}
+
+\subsection{Major arcs}\label{sec:I-5.1}
+
+For \(1<N(q)\le Q_{\mathrm{SW}}:=(\ln L)^{30}\) and \(|\beta|\le\eta_0\), the Hecke--Siegel--Walfisz estimate with \(\varepsilon_S=1/100\) gives
+\begin{equation}
+|\hat w_{\mathrm{big}}(a/q+\beta)|
+\le C\hat w_{\mathrm{big}}(0)\tau(q)\frac{\ln N(q)}{N(q)\ln L}
++O_A(n(\ln L)^{-A}).
+\tag{I.5.1}\label{eq:I-5-1}
+\end{equation}
+The Siegel-zero contribution is
+\begin{equation}
+L^{2(\beta_1-1)}\le e^{-2c(\varepsilon_S)(\ln L)^{0.7}}
+=O_A((\ln L)^{-A}),
+\tag{I.5.2}\label{eq:I-5-2}
+\end{equation}
+since \(N(q)\le(\ln L)^{30}\) and \(1-30/100=0.7\). The same estimate extends to \(N(q)\le P_1=(\ln L)^{32}\) with exponent \(1-32/100=0.68\). For \(w_{\mathrm{big}}\), the Ramanujan coefficient \(c_q\) vanishes for \(1<N(q)\le Q_{\mathrm{SW}}<Y\); instead of a pointwise \(E_q\), use the profile factorization
+\begin{equation}
+\hat w_{\mathrm{ann}}(a/q+\eta)
+=\frac{\hat w_{\mathrm{big}}(a/q)}{L^2}\,L^2C_\psi\hat\Phi_0(L\eta)
++O_A(L^2(\ln L)^{-A}).
+\tag{I.5.3}\label{eq:I-5-3}
+\end{equation}
+The profile \(\hat\Phi_0(L\eta)\) is localized at \(|\eta|\lesssim1/L\) and supplies the \(\ell^1\)-decay in \(\eta\). Over the \(64(\ln L)^{66}\) frequencies, the \(O_A\)-error costs only \(O_A((\ln L)^{66-A}|A||B|)\). The classical 2D large sieve (Bombieri--Iwaniec; Montgomery--Vaughan) on the anisotropic torus gives
+\begin{equation}
+\sum_{R<N(q)\le2R}\sum_a|\hat{\mathbf 1}_A||\hat{\mathbf 1}_B|
+\le C|A||B|/\sqrt{\alpha\beta},\qquad R\le Q_{\mathrm{SW}}.
+\tag{I.5.4}\label{eq:I-5-4}
+\end{equation}
+With \(1/N(q)\le1/R\), \(\sum_{R=2^k\le Q_{\mathrm{SW}}}1/R=O(1)\), and \(1/\sqrt{\alpha\beta}\le(\ln L)^{1/2-\delta/2}\), the major-arc error is
+\begin{equation}
+\frac{|W_{\mathrm{maj}}|}{W_{\mathrm{main}}}
+\le C(\ln\ln L)^{2+o(1)}(\ln L)^{-1/2-\delta/2+o(1)}\to0.
+\tag{I.5.5}\label{eq:I-5-5}
+\end{equation}
+The \(q=1\) arc is Lemma~\ref{lem:I-4.3}.
+
+\subsection{Minor arcs}\label{sec:I-5.2}
+
+The minor-arc decomposition is
+\begin{equation}
+w_{\mathrm{big}}=\sum_jS_j+S_{\mathrm{sieve}}+S_{\mathrm{coll}}.
+\tag{I.5.6}\label{eq:I-5-6}
+\end{equation}
+Here
+\begin{equation}
+S_{\mathrm{sieve}}\ll L^2\frac{\ln Y}{\ln P_2}
+\ll L^2\frac{\ln\ln L}{\ln L},
+\tag{I.5.7}\label{eq:I-5-7}
+\end{equation}
+\begin{equation}
+S_{\mathrm{coll}}\ll\frac{L^2}{(\ln L)^4\ln\ln L},
+\tag{I.5.8}\label{eq:I-5-8}
+\end{equation}
+and
+\begin{equation}
+\sum_jS_j\ll L^2(\ln L)^{-10}.
+\tag{I.5.9}\label{eq:I-5-9}
+\end{equation}
+Thus
+\begin{equation}
+\sup_{\xi\in m(P_1)}|\hat w_{\mathrm{big}}(\xi)|
+\ll L^2\frac{\ln\ln L}{\ln L},
+\tag{I.5.10}\label{eq:I-5-10}
+\end{equation}
+and relative to \(W_0=D_{\mathrm{big}}L^2\),
+\begin{equation}
+\frac{\sup|\hat w_{\mathrm{big}}|}{W_0}
+\ll\Bigl(\frac{\ln\ln L}{\ln L}\Bigr)^{1/2}.
+\tag{I.5.11}\label{eq:I-5-11}
+\end{equation}
+With \(1/\sqrt{\alpha\beta}\le(\ln L)^{1/2-\delta/2}\), the minor-arc error is
+\begin{equation}
+\frac{|W_m|}{W_{\mathrm{main}}}
+\ll(\ln\ln L)^{1/2}(\ln L)^{-\delta/2}\to0.
+\tag{I.5.12}\label{eq:I-5-12}
+\end{equation}
+
+\subsection{Distance count}\label{sec:I-5.3}
+
+For good pairs, \(r_2^{\mathrm{small}}(N(a-b))\le(\ln L)^\varepsilon\). Markov with \(T_0=(\ln L)^\varepsilon\) and \(t=\lceil10/\varepsilon\rceil\) gives
+\begin{equation}
+\#\{(a,b):r_2^{\mathrm{small}}(N(a-b))>T_0\}
+\le|A|L^2(\ln L)^{-10+o(1)}
+\le|A||B|(\ln L)^{-9-\delta+o(1)}.
+\tag{I.5.13}\label{eq:I-5-13}
+\end{equation}
+Hence \(W_{\mathrm{good}}=(1-o(1))W_{\mathrm{main}}\), and
+\begin{equation}
+|D(A,B)|\ge c_\varepsilon|A|D_{\mathrm{big}}/(\ln L)^\varepsilon
+=c_\varepsilon|A|(\ln L)^{-1/2-\varepsilon+o(1)}.
+\tag{I.5.14}\label{eq:I-5-14}
+\end{equation}
+Symmetry gives \(\max(|A|,|B|)\). This proves Theorem I.1.
+
+\section{Proof of Theorem I.2}\label{sec:I-6}
+
+\subsection{The \texorpdfstring{\(w_{\mathrm{big}}\)}{wbig} part}\label{sec:I-6.1}
+
+The estimates of Theorem I.1 apply to \(w_{\mathrm{big}}\). For \(1<N(q)\le P_1\),
+\begin{equation}
+|\hat w_{\mathrm{big}}(a/q+\beta)|
+\le C\hat w_{\mathrm{big}}(0)\tau(q)\frac{\ln N(q)}{N(q)\ln L}
++O_A(n(\ln L)^{-A}),
+\tag{I.6.1}\label{eq:I-6-1}
+\end{equation}
+so
+\begin{equation}
+\sup_{1<N(q)\le P_1}|\hat w_{\mathrm{big}}(a/q+\beta)|
+\le C\hat w_{\mathrm{big}}(0)(\ln L)^{-1+o(1)}.
+\tag{I.6.2}\label{eq:I-6-2}
+\end{equation}
+The \(q=1\) arc is Lemma~\ref{lem:I-4.3}.
+
+\subsection{The complement}\label{sec:I-6.2}
+
+Lemma~\ref{lem:I-4.4} gives
+\begin{equation}
+|\hat w_{\mathrm{comp}}(a/q+\beta)|
+\le C\hat w_{\mathrm{comp}}(0)\tau(q)(\ln\ln L)^{O(1)}
+\frac{\ln N(q)}{N(q)\ln L}
++O(n e^{-c\ln L/\ln\ln L}).
+\tag{I.6.3}\label{eq:I-6-3}
+\end{equation}
+Since \(w_{\mathrm{big}}^*=w_{\mathrm{big}}-w_{\mathrm{comp}}\) and \(D_{\mathrm{big}}^*=(1-o(1))D_{\mathrm{big}}\), both parts satisfy the same major-arc bound.
+
+\subsection{Balance}\label{sec:I-6.3}
+
+On the anisotropic torus,
+\begin{equation}
+\frac{|W_{\mathrm{maj}}|}{W_{\mathrm{main}}}
+\le\Bigl(\sup\frac{|\hat w_{\mathrm{big}}^*|}{W_0}\Bigr)
+\frac1{\sqrt{\alpha\beta}}.
+\tag{I.6.4}\label{eq:I-6-4}
+\end{equation}
+With \(\sup/W_0\le C(\ln L)^{-1+o(1)}\) and \(1/\sqrt{\alpha\beta}\le(\ln L)^{1-\delta/2}\),
+\begin{equation}
+\frac{|W_{\mathrm{maj}}|}{W_{\mathrm{main}}}
+\le C(\ln\ln L)^{O(1)}(\ln L)^{-\delta/2+o(1)}\to0.
+\tag{I.6.5}\label{eq:I-6-5}
+\end{equation}
+
+\subsection{Minor arcs and distance count}\label{sec:I-6.4}
+
+Since \(w_{\mathrm{big}}^*\) has no sieve exception,
+\begin{equation}
+S_{\mathrm{sieve}}\equiv0,\qquad
+S_{\mathrm{coll}}\ll\frac{L^2}{(\ln L)^4\ln\ln L},\qquad
+S_j\ll L^2(\ln L)^{-10}.
+\tag{I.6.6}\label{eq:I-6-6}
+\end{equation}
+Thus
+\begin{equation}
+\frac{\sup|\hat w_{\mathrm{big}}^*|}{W_0}
+\ll(\ln L)^{-3.5+o(1)},
+\tag{I.6.7}\label{eq:I-6-7}
+\end{equation}
+and
+\begin{equation}
+\frac{|W_m|}{W_{\mathrm{main}}}
+\ll(\ln L)^{-3/2-\delta/2+o(1)}\to0.
+\tag{I.6.8}\label{eq:I-6-8}
+\end{equation}
+The \(t\)-moment is Lemma~\ref{lem:I-3.1}; Markov gives the bad-pair bound
+\begin{equation}
+\#\{(a,b):r_2^{\mathrm{small}}(N(a-b))>T_0\}
+\le|A||B|(\ln L)^{-8-\delta+o(1)}.
+\tag{I.6.9}\label{eq:I-6-9}
+\end{equation}
+The distance count is identical to Section~\ref{sec:I-5.3}. This proves Theorem I.2.
+
+\section{Proof of Theorem I.3}\label{sec:I-7}
+
+The proof is written in the Gaussian square case for clarity. The maximal-order parallelogram version is identical: replace \(w_{\mathrm{big}}\) by the ideal weight \eqref{eq:I-2-15}, split every ideal sum into the \(h\) classes via Lemma~\ref{lem:I-2.5}, use Hecke--Siegel--Walfisz in each class, and apply the aspect-ratio estimate of Section~\ref{sec:I-8.3}. The errors are multiplied by \(h=O_{\Delta_0}(1)\), and the aspect ratio costs nothing.
+
+\subsection{The \texorpdfstring{\(Q_0\)}{Q0}-split}\label{sec:I-7.1}
+
+Let \(\varepsilon_D=\delta/4\) and \(Q_0=(\ln L)^{1-\varepsilon_D}\). The major arcs are split into
+\begin{equation}
+2\le N(q)\le Q_0\quad\text{(small)},\qquad
+Q_0<N(q)\le P_1\quad\text{(large)}.
+\tag{I.7.1}\label{eq:I-7-1}
+\end{equation}
+The small arcs use the pointwise profile and the large arcs use Cauchy--Schwarz; the central \(q=1\) arc is Lemma~\ref{lem:I-4.3}.
+
+\subsection{Small and large arcs}\label{sec:I-7.2}
+
+For small arcs,
+\begin{equation}
+\frac{|W_{\mathrm{small}}|}{W_{\mathrm{main}}}
+\le CQ_0\frac{\ln Q_0}{\ln L}(1+O(\ln\ln L))
+=C(\ln L)^{-\varepsilon_D}(\ln\ln L)^{O(1)}\to0.
+\tag{I.7.2}\label{eq:I-7-2}
+\end{equation}
+For large arcs,
+\begin{equation}
+\frac{\sup|\hat w_{\mathrm{ann}}^*|}{\hat w^*(0)}
+\le C\frac{\ln\ln L}{Q_0\ln L}(\ln L)^{o(1)},
+\tag{I.7.3}\label{eq:I-7-3}
+\end{equation}
+and with \(1/\sqrt{\alpha\beta}\le(\ln L)^{2-\delta/2}\),
+\begin{equation}
+\frac{|W_{\mathrm{large}}|}{W_{\mathrm{main}}}
+\le C(\ln\ln L)(\ln L)^{-\delta/4+o(1)}\to0.
+\tag{I.7.4}\label{eq:I-7-4}
+\end{equation}
+The exponent is explicitly \((-2+\varepsilon_D)+(2-\delta/2)=-\delta/4<0\).
+
+\subsection{Minor arcs, B1, and the Buchstab input}\label{sec:I-7.3}
+
+The minor-arc decomposition uses the safe bounds
+\begin{equation}
+S_j\ll L^2(\ln L)^{-13},\qquad
+S_{\mathrm{coll}}\ll\frac{L^2\eta}{\ln P_1}
+=\frac{L^2}{(\ln L)^4\ln\ln L}.
+\tag{I.7.5}\label{eq:I-7-5}
+\end{equation}
+Hence
+\begin{equation}
+\frac{\sup|\hat w_{\mathrm{big}}^*|}{W_0}
+\ll(\ln L)^{-3.5+o(1)},
+\tag{I.7.6}\label{eq:I-7-6}
+\end{equation}
+and
+\begin{equation}
+\frac{|W_m|}{W_{\mathrm{main}}}
+\ll(\ln L)^{-3/2-\delta/2+o(1)}\to0.
+\tag{I.7.7}\label{eq:I-7-7}
+\end{equation}
+The B1 Riemann sum gives the minor-arc cap \(2B_{\mathrm{rel}}-9/2=5/2\) with \(B_{\mathrm{rel}}=7/2-o(1)\). The one-sided density cap is \(3/2-\delta\); the two-sided theorem uses only the \(o(1)\) bound. The diagonal shell has exponent \(-18.5\), and the sum over shells gives \(-13.5\).
+
+\subsection{Distance count}\label{sec:I-7.4}
+
+The \(t\)-moment is Lemma~\ref{lem:I-3.1}; Markov and the distance count are as in Section~\ref{sec:I-5.3}, with the density condition \eqref{eq:I-1-8}. This proves Theorem I.3.
+
+\section{Proof of Theorem I.4}\label{sec:I-8}
+
+\subsection{Reduction to the maximal order}\label{sec:I-8.1}
+
+By Lemma~\ref{lem:I-2.1} and Consequence 2.4, it suffices to prove the theorem for \(f=1\), \(\mathcal O_\Delta=\mathcal O_0\) a Dedekind domain, with \(\delta'<\delta\). The box \(P'\) has \(|P'|\le9f|P|\), and the densities are \(\alpha'=\alpha/(9f)\), \(\beta'=\beta/(9f)\). The distance set is preserved. The constants \(9f\) and the class number \(h\) are \(O_{\Delta_0}(1)\).
+
+\subsection{Class decomposition}\label{sec:I-8.2}
+
+By Lemma~\ref{lem:I-2.5}, every ideal sum decomposes into the \(h\) fixed classes \(C_1,\dots,C_h\). Hecke--Siegel--Walfisz holds in each fixed class with factor \(1/h\); the errors are multiplied by \(h=O_{\Delta_0}(1)\). The main density is
+\begin{equation}
+D_{\mathrm{big}}(n)=\Bigl(\frac{w}{h}c_K+o(1)\Bigr)
+\sqrt{\frac{\ln Y}{\ln n}}.
+\tag{I.8.1}\label{eq:I-8-1}
+\end{equation}
+No class-number loss survives beyond the fixed constant \(w c_K/h\).
+
+\subsection{Rectangles and the exponent \texorpdfstring{\(-0.275\)}{-0.275}}\label{sec:I-8.3}
+
+The 2D Dirichlet approximation on the torus is aspect-ratio independent:
+\begin{equation}
+2\le N(q)\le4n^{2/5},\qquad
+|\xi-a/q|\le\frac{\sqrt2}{|q|n^{1/5}}.
+\tag{I.8.2}\label{eq:I-8-2}
+\end{equation}
+Let \(\Delta_j=(\ln n)^5\sqrt{P_j}/L_j\) and \(\Delta=\max_j\Delta_j=\Delta_1\), since \(L_1\le L_2\). For two hits \(h_1,h_2\) with \(0<|h'|<|q|\),
+\begin{equation}
+\|h'a/q\|\le2\Delta+6\sqrt{P_j}\frac{\sqrt2}{|q|n^{1/5}}.
+\tag{I.8.3}\label{eq:I-8-3}
+\end{equation}
+Using \(|q|\le2n^{1/5}\), \(\sqrt{P_j}\le n^{1/40}\), \(L_1=\sqrt{n/\rho}\), and \(\sqrt\rho\le(\ln n)^{3/2}\),
+\begin{equation}
+|q|\Delta_1
+\le2n^{1/5}\frac{(\ln n)^5n^{1/40}}{L_1}
+\le2n^{-11/40}(\ln n)^{6.5}\ll\frac12,
+\tag{I.8.4}\label{eq:I-8-4}
+\end{equation}
+and
+\begin{equation}
+6\sqrt2\frac{\sqrt{P_j}}{n^{1/5}}
+\le6\sqrt2\,n^{-7/40}=O(n^{-0.175})\ll\frac12.
+\tag{I.8.5}\label{eq:I-8-5}
+\end{equation}
+Thus there is at most one hit. The critical exponent is
+\begin{equation}
+\frac15+\frac1{40}-\frac12=-\frac{11}{40}=-0.275<0.
+\tag{I.8.6}\label{eq:I-8-6}
+\end{equation}
+The cases \(Q_0<N(q)\le36P_j\) and \(N(q)\le Q_0\) are isotropic and aspect-ratio independent; the anisotropic tolerances only shrink the hit sets. This completes the rectangle estimate with no \(\rho\)-loss.
+
+\subsection{Proof of Theorem I.4}\label{sec:I-8.4}
+
+Apply Theorem I.3 in the maximal order to the transferred sets \(A',B'\), with the density condition \eqref{eq:I-2-10}, the class decomposition of Section~\ref{sec:I-8.2}, and the rectangle estimates of Section~\ref{sec:I-8.3}. The conductor factor \(9f\), the class factor \(h\), and the unit factor \(w\) are fixed constants. This gives
+\begin{equation}
+|D(A,B)|\ge c_{\delta,\varepsilon,\Delta_0,f}\max(|A|,|B|)(\ln n)^{-1/2-\varepsilon+o(1)}.
+\tag{I.8.7}\label{eq:I-8-7}
+\end{equation}
+The two-sided theorem has no aspect-ratio loss. Corollary~\ref{cor:I-1.1} follows by taking \(\alpha,\beta\) fixed and absorbing the \(o(1)\) exponent into \(\varepsilon\).
+
+\subsection{One-sided interface and the \texorpdfstring{\((E3)\)}{(E3)} contract}\label{sec:I-8.5}
+
+The engine is two-sided. In the one-sided problem \(B\) is arbitrary with \(|B|=n\), and the \(q\)-pigeonhole produces a cell density
+\begin{equation}
+\tilde\beta=\frac{c}{\rho(\ln n)^{5/2}}.
+\tag{I.8.8}\label{eq:I-8-8}
+\end{equation}
+The density condition of Theorem I.3 then gives
+\begin{equation}
+\rho\le(\ln n)^{3/2-\delta}.
+\tag{I.8.9}\label{eq:I-8-9}
+\end{equation}
+The B1 Riemann sum \eqref{eq:I-7-5} gives a minor-arc cap \(5/2\), so the density cap \eqref{eq:I-8-9} is the binding one. This is the precise interface used in Part III; the two-sided engine itself has no \(\rho\)-loss.
+
+For the interface, the following two forms of the major-arc contract are needed, for \(\mathfrak a/\mathfrak q+\beta\) with \(\gcd(\mathfrak a,\mathfrak q)=1\) and \(|\beta|\le\eta_0\). First, for \(\mathfrak q=(1)\), the radial form \eqref{eq:I-E3a} is
+\begin{equation}
+\bigl|\hat w_{\mathrm{big}}^*(\beta)
+-\hat w_{\mathrm{big}}^*(0)\hat\Phi_0(L_1\beta_1,L_2\beta_2)\bigr|
+\le O\bigl(D_{\mathrm{big}}^*n(\ln\ln n)/\ln n\bigr)
++O_A(n(\ln n)^{-A}).
+\tag{I.E3a}\label{eq:I-E3a}
+\end{equation}
+Second, for \(2\le N(\mathfrak q)\le2P_1'\), the form \eqref{eq:I-E3b} is
+\begin{equation}
+\bigl|\hat w_{\mathrm{comp}}(\mathfrak a/\mathfrak q+\beta)\bigr|
++\bigl|\hat w_{\mathrm{big}}(\mathfrak a/\mathfrak q+\beta)\bigr|
+\le C\hat w_{\mathrm{big}}(0)\tau(\mathfrak q)(\ln\ln n)^{O(1)}
+\frac{\ln N(\mathfrak q)}{N(\mathfrak q)\ln n}
++O\bigl(n e^{-c\ln n/\ln\ln n}\bigr).
+\tag{I.E3b}\label{eq:I-E3b}
+\end{equation}
+The range \(2P_1'\) is the one required by the ideal divisor cancellation in the one-sided part. The extension from \(P_1\) to \(2P_1'\) is the same Hecke-Siegel-Walfisz computation with \(\varepsilon_S=1/100\), since \(1-33/100=0.67>0\). The \(w_{\mathrm{big}}\)-weight in \eqref{eq:I-E3b} is the ideal version of \eqref{eq:I-2-15} with the Kronecker symbol \(\chi_{-\Delta_0}\).
+
+\section{External inputs and effectivity}\label{sec:I-9}
+
+The following inputs are standard and are used explicitly:
+
+\begin{enumerate}
+\item \textbf{Hecke--Siegel--Walfisz / Mitsui--Fogels} for Hecke \(L\)-functions in ray and ideal classes, with \(N(q)\le2P_1'\). This gives the \(O_A(n(\ln L)^{-A})\) errors and the factor \(1/h\). The threshold \(n_0(\varepsilon,\Delta_0)\) is ineffective because of the possible Siegel zero \cite{Hecke1918,Hecke1920,Mitsui1956,Fogels1962}.
+\item \textbf{Class-group equidistribution} for the density constant \(c_K\) in \eqref{eq:I-8-1}. This is standard; \(c_K\) is not explicitly computed.
+\item \textbf{Selberg--Delange/Perron} for the profile expansion on the rotated square, including the angular Hecke character decomposition \cite{Selberg1954,Delange1961,Tenenbaum2015}.
+\item \textbf{Buchstab/Rankin} for the \(w_{\mathrm{comp}}\) decomposition and the \(t\)-moments. The Buchstab function is the classical piecewise real-analytic function; its knots are split explicitly \cite{Shiu1980,Selberg1954,Delange1961,Tenenbaum2015}.
+\item \textbf{Classical 2D large sieve} (Bombieri--Iwaniec; Montgomery--Vaughan) for the dyadic frequency sum \cite{BombieriIwaniec1986,MontgomeryVaughan2007}.
+\item \textbf{Szemer\'edi-Trotter} is not used in Part I; it belongs to the companion paper (Theorem 1.5).
+\end{enumerate}
+
+All constants in the \(O(\cdot)\)-terms may depend on \(\delta,\varepsilon,\Delta_0,f\), the fixed bump, and the class representatives. No uniformity in \(\Delta_0\) is claimed.
+
+\section{What is not proved}\label{sec:I-10}
+
+\begin{itemize}
+\item The threshold \(n_0(\varepsilon,\Delta_0)\) is ineffective (Hecke--Siegel--Walfisz/Siegel).
+\item The class-number constant \(c_K\) is not explicit.
+\item The bump constants \(C_\psi,C_M\) and the implied constants in the profile lemmas are not explicit.
+\item The \(S_{\mathrm{coll}}\)-\(^4\) rate is not proved; the B1 rate \(n\eta/\ln P_1\) is used.
+\item Only the \(-1+\delta\), \(-2+\delta\), and \(-4+\delta\) density theorems are claimed; no further conditional density variant is used.
+\item The arguments are paper-level; no computer-assisted proof or numerical verification of the analytic inequalities is claimed.
+\item The one-sided optimal theorem and the universal rank-two lattice theorem are not proved here; they are the subjects of Parts II and III.
+\end{itemize}
+
+\section*{Appendix: Parameter Summary}
+\begin{center}
+\begin{tabular}{|l|l|}
+\hline
+Object & Value \\ \hline
+Anisotropic torus & \(P_{\mathrm{tor},1}=8L_1\), \(P_{\mathrm{tor},2}=8L_2\) \\ \hline
+Square torus & \(P=8L\) \\ \hline
+Weight threshold & \(P_1'=Y=(\ln L_2)^{33}\) \\ \hline
+Major-arc cutoff & \(P_1=(\ln L_2)^{32}\) \\ \hline
+Rough threshold & \(P_2=L_2^{1/10.3}\) \\ \hline
+Shell width & \(\eta=(\ln L_2)^{-4}\) \\ \hline
+Arc width & \(\eta_0=P_1'/L_2\) \\ \hline
+Error exponent & \(A_0=200\) \\ \hline
+Profile order & \(K=400\) \\ \hline
+\(Q_0\) & \((\ln L_2)^{1-\delta/4}\) \\ \hline
+Two-sided aspect ratio & \(1\le\rho\le(\ln n)^3\) \\ \hline
+One-sided safe ratio & \(1\le\rho\le(\ln n)^{3/2-\delta}\) \\ \hline
+Dual index & \(f\), not \(f^2\) \\ \hline
+Conductor box factor & \(9f\) \\ \hline
+Rectangle exponent & \(-11/40=-0.275\) \\ \hline
+\end{tabular}
+\end{center}

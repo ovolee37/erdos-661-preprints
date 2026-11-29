@@ -1,0 +1,625 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{booktabs,longtable,array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\setlength{\emergencystretch}{5em}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xcolor}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\title{Bipartite Energy Transfer, Irrational GAP Products, and Verified Lean 4 Cores for the Erd\H{o}s Distinct-Distances Problem}
+\author{Leon Thanh Le\thanks{Independent Researcher.}}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+
+We study the Erd\H{o}s distinct-distances problem for dense subsets of rank-two lattices, multi-strip GAPs, and Cartesian products of one-dimensional irrational GAPs. The paper has four parts.
+
+Part I consolidates the positive-density and structural foundations: the positive-density theorem on the Gaussian integers \(\mathbb Z[i]\) (Theorem 1.1); the extension to all rectangles in \(\mathbb Z[i]\) and all aspect ratios (Theorem 1.2); the positive-density theorem on all rank-two lattices and lattice parallelograms (Theorem 1.3); the three-scale multi-strip GAP theorem in \(\mathbb Z^2\), including the AP-free Regime B (Theorem 1.4); and the \((t,s)\)-bisector symmetry bound, which gives \(|D(A,B)|\gg n/s^{1/3}\) for arbitrary \(A\) and hence linear distinct distances when the bisector multiplicity of \(B\) is bounded (Theorem 1.5).
+
+Part II develops the bipartite energy-transfer inequality
+\[
+Q_{\neq0}(A,B)\le 2\sqrt{Q_{\neq0}(A,A)\,Q_{\neq0}(B,B)}+C n^3
+\]
+(Theorem 2.1) and its linear Corollary 2.1.1. It then proves the three linear two-dimensional corollaries collected as Theorem 2.2: deterministic polynomial-box product sets, simultaneous linearity for thin random lattice subsets via an exact hypergeometric expectation, and the exact energy barrier \(Q_{\neq0}(A,A)\ge E^{+}_{\mathrm{add}}(A)-n^2\).
+
+Part III proves linear distinct-distance bounds for irrational GAP products. Theorem 3.1 treats \(P_1(\alpha)\times P_1(\alpha)\) with \(\deg_{\mathbb Q}(\alpha)\ge3\) and gives \(Q_{\neq0}(P,P)\le C_{\mathrm{abs}}\,n^3\), where the energy constant is \(C_0=10368\,\zeta_{\mathbb Q(i)}(2)+1024\approx16{,}645.5\) and the distance constant is \(C_{\mathrm{abs}}=4C_0\approx66{,}582\). Theorem 3.2 treats the asymmetric product \(P_1(\alpha)\times P_2(\beta)\) with \(\{1,\alpha,\beta,\alpha^2,\beta^2\}\) linearly independent over \(\mathbb Q\), and the rank-\(d\) product \(P_1\times P_1\) with independent monomials \(\{\alpha_i\alpha_k\}\) (Theorem 3.3), where the constant is \(C_d'=\sum_{k=2}^d\binom{d}{k}32\cdot18^k\zeta_{\mathbb Q(i)}(k)+2^{d+1}\) and the theorem includes the explicit threshold \(n\ge n_0(d)\). The section closes with an explicit discussion of the open quadratic case \(\sqrt{D_1}\times\sqrt{D_2}\) and of the higher-dimensional ambient case \(P_1^d\subset\mathbb R^d\).
+
+Part IV documents the verified Lean 4.33.1 snapshot: nine verified files, each checked individually with \texttt{lean.exe} 4.33.1 (\texttt{EXIT=0}), with zero \texttt{sorry}, no double quotes, no UTF-8 BOM, and only the standard axioms \texttt{[propext, Classical.choice, Quot.sound]} at the main entry points.
+
+\end{abstract}
+\textbf{Keywords:} Erd\H{o}s distinct-distances problem; bipartite energy; additive energy; generalized arithmetic progressions; Gaussian integers; rank-two lattices; multi-strip GAPs; bisector symmetry; Lean 4 formalization.
+
+\section{Introduction}
+
+\subsection{The Erd\H{o}s distinct-distances problem}
+
+For a finite set \(P\subset\mathbb R^2\), let
+\[
+D(P)=\{|p-q|:p,q\in P\}
+\]
+be its distance set. The Erd\H{o}s distinct-distances problem~\cite{Erdos1946} asks for the minimal possible size of \(D(P)\) for \(|P|=n\). The grid \(P=[0,\sqrt n]^2\cap\mathbb Z^2\) gives the classical upper bound
+\[
+|D(P)|\ll \frac{n}{\sqrt{\log n}},
+\]
+and the best general lower bound is
+\[
+|D(P)|\gg \frac{n}{\log n}
+\]
+(Guth--Katz 2015~\cite{GuthKatz2015}). The gap between \(n/\log n\) and \(n/\sqrt{\log n}\) remains open.
+
+The present paper works in the density-restricted and structured regimes in which the distance set can be controlled through additive and distance energies. The central object is the distance energy
+\[
+Q_{\neq0}(A,B)
+=
+\#\{(a_1,b_1,a_2,b_2)\in A\times B\times A\times B:
+|a_1-b_1|=|a_2-b_2|>0\}.
+\]
+The elementary Cauchy--Schwarz inequality
+\[
+|D(A,B)|\ge \frac{(|A||B|-|A\cap B|)^2}{Q_{\neq0}(A,B)}
+\]
+converts an upper bound \(Q_{\neq0}(A,B)\le C n^3\) into a linear lower bound \(|D(A,B)|\gg n\). Equivalently one may write \(|A|^2|B|^2/Q_{\mathrm{full}}(A,B)\) with \(Q_{\mathrm{full}}:=Q_{\neq0}+|A\cap B|^2\); the sharp form above is the one used in the proofs.
+
+\subsection{Contributions}
+
+This paper consolidates four layers.
+
+\begin{enumerate}
+\item \textbf{Positive-density and structural foundations (Part I).} The Gaussian-integer positive-density theorem (Theorem 1.1), its extension to all rectangles (Theorem 1.2), the rank-two lattice theorem (Theorem 1.3), the multi-strip three-scale GAP theorem (Theorem 1.4), and the bisector-symmetry bound (Theorem 1.5).
+\item \textbf{Bipartite energy transfer (Part II).} The inequality \(Q_{\neq0}(A,B)\le 2\sqrt{Q_A Q_B}+C n^3\) (Theorem 2.1), its linear Corollary 2.1.1, and the three linear two-dimensional corollaries of Theorem 2.2, including the exact energy barrier.
+\item \textbf{Irrational GAP products (Part III).} The degree-at-least-three product theorem (Theorem 3.1) and the asymmetric and rank-\(d\) product theorems (Theorem 3.2 and Theorem 3.3).
+\item \textbf{Verified Lean 4 cores (Part IV).} A reproducible snapshot of nine Lean 4.33.1 files covering the algebraic and combinatorial cores of the paper's main mechanisms.
+\end{enumerate}
+
+\subsection{Relation to the companion paper}
+
+The companion paper develops the one-sided optimal theory for dense subsets of rank-two lattices: optimal exponents for the one-sided problem, the weighted polylogarithmic sieve for imaginary-quadratic orders, and the divisor-cancellation lemma for rational denominators. The present paper uses those foundations only where explicitly stated; the two papers can be read independently, and the Lean snapshot of the present paper is self-contained.
+
+\section{Notation and conventions}
+
+For finite sets \(A,B\subset\mathbb R^2\) with \(|A|=|B|=n\), we write
+\[
+Q_A:=Q_{\neq0}(A,A),\qquad
+Q_{AB}:=Q_{\neq0}(A,B),\qquad
+D(A,B):=\{|a-b|:a\in A,\ b\in B\}.
+\]
+For a lattice or GAP \(P\), \(|P|\) denotes the number of points, and \(n=|P|\) in the energy estimates. The additive energy of a finite set \(X\subset\mathbb R^2\) is
+\[
+E^{+}_{\mathrm{add}}(X)
+=
+\sum_{v} r_X(v)^2,
+\qquad
+r_X(v)=\#\{(x_1,x_2)\in X^2:x_1-x_2=v\},
+\]
+including \(v=0\). The distance energy is
+\[
+E^{+}_{\mathrm{dist}}(X)=\sum_d r_{\mathrm{dist}}(d)^2,
+\qquad
+r_{\mathrm{dist}}(d)=\#\{(x_1,x_2)\in X^2:|x_1-x_2|=d\}.
+\]
+Thus \(E^{+}_{\mathrm{dist}}(X)=n^2+Q_{\neq0}(X,X)\).
+
+For a real number \(\alpha\), \(\deg_{\mathbb Q}(\alpha)\) denotes the algebraic degree \([\mathbb Q(\alpha):\mathbb Q]\) when \(\alpha\) is algebraic, and is infinite when \(\alpha\) is transcendental. The phrase ``\(1,\alpha,\alpha^2\) are \(\mathbb Q\)-linearly independent'' is equivalent to \(\deg_{\mathbb Q}(\alpha)\ge3\) for algebraic \(\alpha\).
+
+For \(D_1,D_2>1\) squarefree, \(\sqrt{D_1}\times\sqrt{D_2}\) denotes the product \(P_1(\sqrt{D_1})\times P_2(\sqrt{D_2})\).
+
+\section{Part I --- Lattice, multi-strip, and bisector foundations}
+
+\subsection{Theorem 1.1: positive density in \texorpdfstring{\(\mathbb Z[i]\)}{Z[i]}}
+
+\textbf{Theorem 1.1.} For every \(\alpha>0\) and every \(\varepsilon>0\) there exist \(c(\alpha,\varepsilon)>0\) and \(R_0(\alpha,\varepsilon)>0\) such that for every \(R\ge R_0(\alpha,\varepsilon)\) and all
+\[
+A,B\subset[-R,R)^2\cap\mathbb Z[i],\qquad |A|,|B|\ge \alpha(2R)^2,
+\]
+one has
+\[
+|D(A,B)|\ge c(\alpha,\varepsilon)\,R^2(\log R)^{-1/2-\varepsilon}.
+\]
+The end-point exponent \(-1/2\) is not claimed.
+
+\textbf{Proof architecture.} The theorem is a direct specialization of the main theorem of the companion paper. The sets are translated by the integer vector \(\lceil R\rceil(1+i)\) into \([0,2\lceil R\rceil)^2\), with \(L:=2\lceil R\rceil\); the densities \(\alpha_A=|A|/L^2\), \(\alpha_B=|B|/L^2\) satisfy \(\alpha_A\alpha_B\ge\alpha^2/16\). With \(\delta=1/2\) the density hypothesis \(\alpha_A\alpha_B\ge(\log L)^{-1/2}\) holds for \(L\ge\exp(256/\alpha^4)\), and the companion paper is applied with \(\varepsilon/2\); the \((\log L)^{o(1)}\) factor is absorbed by \((\log R)^{\varepsilon/2}\). No minor-arc, \(E_q(\eta)\), or Landreau proof is duplicated.
+
+\subsection{Theorem 1.2: all rectangles in \texorpdfstring{\(\mathbb Z[i]\)}{Z[i]}}
+
+\textbf{Theorem 1.2.} Let \(0<\alpha\le1\), \(\beta>0\), \(\varepsilon>0\). There exist \(c(\alpha,\beta,\varepsilon)>0\) and \(R_0(\alpha,\beta,\varepsilon)>0\) such that for all \(L_1\le L_2\) with \(L_1\ge R_0\), all \(M_i=4\lceil L_i\rceil\), \(n=M_1M_2\), \(\rho=M_2/M_1\ge1\), and all
+\[
+A,B\subset[-M_1/4,M_1/4)\times[-M_2/4,M_2/4)\cap\mathbb Z[i]
+\]
+with \(|A|\ge\alpha n/16\), \(|B|\ge\beta n/16\),
+\[
+|D(A,B)|\ge c(\alpha,\beta,\varepsilon)\,n\,(\log n)^{-1/2-\varepsilon}.
+\]
+
+\textbf{Proof architecture.} Three regimes cover every \(\rho\ge1\).
+(i) \emph{Regime R1}, \(\rho\ge16(\log(4M_1^2)+1)^3\): the Lean-verified linear bound
+\[
+|D(A,B)|\ge\frac{\alpha}{272}|A|\ge\frac{\alpha^2}{4352}\,n,
+\]
+proved in \texttt{Erdos661\_\allowbreak thin\_\allowbreak rectangle\_\allowbreak unconditional.lean} (\texttt{EXIT=0}, only the standard axioms).
+(ii) \emph{Regime R2a}, \((\log n)^{5/2}\le\rho<200(\log M_2)^3\): the companion paper gives \(|D(A,B)|\ge c(\alpha)n(\log n)^{-1/2}\); for \(\rho\ge(\log n)^3\) it invokes Case 1 of the companion paper, which gives the stronger linear bound.
+(iii) \emph{Regime R2b}, \(1\le\rho\le(\log n)^{5/2}\): Corollary I.1.1 of the companion paper gives \(|D(A,B)|\ge c(\alpha,\beta,\varepsilon)n(\log n)^{-1/2-\varepsilon}\).
+The intervals overlap at \((\log n)^{5/2}\) and, for \(M_2\ge M_1\ge M_0\), at \(16(\log(4M_1^2)+1)^3<200(\log M_2)^3\).
+
+\subsection{Theorem 1.3: all rank-two lattices and parallelograms}
+
+\textbf{Theorem 1.3.} Let \(\Lambda=\mathbb Z v_1+\mathbb Z v_2\subset\mathbb R^2\) be a rank-two lattice, \(Q(x,y)=|xv_1+yv_2|^2\) its positive-definite Gram form, and
+\[
+P=\{xv_1+yv_2:|x|\le L_1,\ |y|\le L_2\},\qquad n=|P|=M_1M_2=(2L_1+1)(2L_2+1),
+\]
+with \(1\le\rho=L_2/L_1<\infty\) and \(M_i:=2L_i+1\). For every \(\alpha>0\), \(\beta>0\), \(\varepsilon>0\) there exist \(c(\Lambda,\alpha,\beta,\varepsilon)>0\) and \(N_0(\Lambda,\alpha,\beta,\varepsilon)>0\) such that for all \(A,B\subseteq P\) with \(|A|\ge\alpha n\), \(|B|\ge\beta n\) and \(n\ge N_0\),
+\[
+|D(A,B)|\ge c(\Lambda,\alpha,\beta,\varepsilon)\,n\,(\log n)^{-1/2-\varepsilon}.
+\]
+The constant is ineffective (Siegel zero in the companion paper).
+
+\textbf{Proof architecture.} If the Gram ratio is irrational, the companion paper and the B\'ezout/fiber bound (Lean \texttt{Erdos661\_\allowbreak irrational\_\allowbreak gram\_\allowbreak circle\_\allowbreak four.lean}) give the linear bound \(|D(A,B)|\ge c(\Lambda,\alpha)n\). Otherwise the conductor is eliminated with \(|P'|\le9f|P|\) and \(\alpha'=\alpha/(9f)\). Regime R1, \(\rho\ge C_\Lambda(\log M_2)^3\), uses the \(y\)-completion
+\[
+4cQ=(2cy+bx)^2+(4ac-b^2)x^2,
+\]
+the Lean identity \texttt{quad\_\allowbreak completion}; for each \(z_1\) there are at most four pairs with \(|x_1|=|x_2|\) (the counterexample \(Q=2x^2+2xy+3y^2\) has \(Q(3k,m)=Q(-3k,m+2k)\)), hence
+\[
+\mathrm{BoxEnergy}\le4M_1M_2+N_{\mathrm{coll}},
+\]
+and the Cauchy--Schwarz bridge \(|A|^2\le|D(A,B)|\,\mathrm{BoxEnergy}(2P)\) gives the linear bound. Regimes R2a and R2b are the same reductions as in Theorem 1.2 (Theorem II.2, Case 1, and Corollary I.1.1 of the companion paper).
+
+\subsection{Theorem 1.4: proper multi-strip three-scale GAPs in \texorpdfstring{\(\mathbb Z^2\)}{Z2}}
+
+\textbf{Theorem 1.4.} Let \(0<\alpha\le1\), \(L\ge2\), \(\Lambda\ge1\), and \(v\in\mathbb Z^2\) with \(|v|\ge L\). Let
+\[
+P=\bigsqcup_{j=0}^{\Lambda-1}(B_0+jv),\qquad B_0=[0,L)^2\cap\mathbb Z^2,\qquad |P|=\Lambda L^2.
+\]
+For all \(A,B\subset P\) with \(|A|,|B|\ge\alpha|P|\) and every fixed \(\varepsilon>0\),
+\[
+|D(A,B)|\ge c(\alpha,\varepsilon)\,|P|\,(\log|P|)^{-1/2-\varepsilon}.
+\]
+The constant and the threshold \(L_0(\alpha)\) below are ineffective.
+
+\textbf{Proof architecture.} Regime A1 (large \(\Lambda\)) and Regime A2 (small \(\Lambda\), large \(|v|\)) use the one-point sector bound of the companion paper and the disjointness of the distance classes for \(4\)-separated \(k\); A1 gives the stronger \(c(\alpha)|P|/\sqrt{\log|P|}\), while the common-strip case of A2 gives \(c(\alpha,\varepsilon)|P|(\log|P|)^{-1/2-\varepsilon}\). Regime B uses the unrotated square \([0,M)^2\) with \(M=\lceil(\Lambda-1)|v|+L\rceil\); the densities \(\alpha_{\mathrm{sq}}=|A|/M^2\), \(\beta_{\mathrm{sq}}=|B|/M^2\) satisfy
+\[
+\alpha_{\mathrm{sq}}\beta_{\mathrm{sq}}\ge c(\alpha)(\log L)^{-3},\qquad c(\alpha)=\alpha^4/320000,
+\]
+which beats the threshold \((\log M)^{-4+1/2}\) of the companion paper for \(L\ge L_0(\alpha)\). The companion paper then gives the bound with \(\varepsilon/2\), and the \(o(1)\) is absorbed by \((\log|P|)^{\varepsilon/2}\). No constant factor is lost, no rotation is required, and no additional hypothesis is needed.
+
+\subsection{Theorem 1.5: bisector symmetry}
+
+Let \(A,B\subset\mathbb R^2\) with \(|A|=|B|=n\ge2\). For a line \(\ell\), let
+\[
+m(\ell)=\#\{\{b,b'\}\subset B:\ell\text{ is the perpendicular bisector of }bb'\},\qquad s=\max_\ell m(\ell)\ge1.
+\]
+Assume every line contains at most \(t\) points of \(A\), and define
+\[
+I(A,B)=\#\{(a,b,b')\in A\times B\times B:|ab|=|ab'|>0\}.
+\]
+
+\textbf{Theorem 1.5.} One has
+\[
+I(A,B)=n^2-|A\cap B|+2\sum_\ell m(\ell)|A\cap\ell|,
+\]
+\[
+I(A,B)\le n^2+\min\bigl(t\,n(n-1),\,C n^2 s^{1/3}\bigr),\qquad Q_{\neq0}(A,B)\le n\,I(A,B),
+\]
+and
+\[
+|D(A,B)|\ge \frac{(n^2-|A\cap B|)^2}{Q_{\neq0}(A,B)},\qquad\text{hence}\qquad |D(A,B)|\gg \frac{n}{s^{1/3}}.
+\]
+In particular, \(t=O(1)\) or \(s=O(1)\) gives \(|D|=\Omega(n)\), and for \(s=n^\gamma\), \(|D|\gtrsim n^{1-\gamma/3}\).
+
+\textbf{Corollary 1.6.} Let \(T_0:=\max_\ell|A\cap\ell|\). For all \(n\ge2\),
+\[
+|D(A,B)|\ge \frac{(n-1)^2}{n(T_0+1)}\ge \frac{n}{4(T_0+1)}.
+\]
+\section{Part II --- Bipartite energy transfer and linear 2D corollaries}
+
+\subsection{Theorem 2.1: bipartite energy transfer\texorpdfstring{~\cite{Mathialagan2021}}{}}
+
+\textbf{Theorem 2.1.} Let \(A,B\subset\mathbb R^2\) be finite with \(|A|=|B|=n\). Then
+\[
+Q_{\neq0}(A,B)\le 2\sqrt{Q_{\neq0}(A,A)\,Q_{\neq0}(B,B)}+C n^3
+\]
+with an absolute constant \(C>0\).
+
+
+\textbf{Proof architecture.} For a rigid motion \(g\in SE(2)\), let
+\[
+m_A(g)=\#\{a\in A:g(a)\in A\},
+\qquad
+m_B(g)=\#\{b\in B:g(b)\in B\}.
+\]
+Every nonzero-distance quadruple \((a_1,b_1,a_2,b_2)\) determines a unique orientation-preserving rigid motion \(g\) with \(g(a_1)=a_2\), \(g(b_1)=b_2\). Therefore
+\[
+Q_{\neq0}(A,B)=\sum_{g\in G}\bigl(m_A(g)m_B(g)-\nu(g)\bigr)
+\le \sum_{g\in G}m_A(g)m_B(g),
+\]
+where \(\nu(g)\ge0\) counts the null pairs. The identity \(g=\mathrm{id}\) contributes \(n^2-|A\cap B|\le n^2\). For \(g\ne\mathrm{id}\), the four cases are:
+\begin{enumerate}
+\item \(m_A(g)=1\), \(m_B(g)=1\): the total contribution is at most \(C_{GK}n^3\).
+\item \(m_A(g)=1\), \(m_B(g)\ge2\): the layer-cake bound gives \(O(n^3)\), with the exact \(1/k^2\) telescoping and no \(\log\) factor.
+\item \(m_A(g)\ge2\), \(m_B(g)=1\): symmetric.
+\item \(m_A(g)\ge2\), \(m_B(g)\ge2\): the inequality \(m\le\sqrt2\sqrt{m(m-1)}\) for \(m\ge2\), followed by Cauchy--Schwarz, gives
+\[
+\sum m_A m_B\le 2\sqrt{Q_{\neq0}(A,A)\,Q_{\neq0}(B,B)}.
+\]
+Combining the four cases gives the theorem. \end{enumerate}
+
+\textbf{Corollary 2.1.1 (linearity).} Assume the Guth--Katz bound \(Q_B\ll n^3\log n\) for every \(n\)-element \(B\) (the standard consequence of the Guth--Katz theorem). If \(Q_A\le C_A n^3/\log n\), then for every \(B\) with \(|B|=n\),
+\[
+Q_{\neq0}(A,B)=O\bigl((1+\sqrt{C_A})n^3\bigr),
+\qquad
+|D(A,B)|\gg \frac{n}{1+\sqrt{C_A}}.
+\]
+The bound is uniform in \(B\); no union bound is used. The \(n^3\) term dominates the square-root term at the threshold \(Q_A\le n^3/\log n\).
+
+\subsection{Theorem 2.2: linear 2D corollaries}
+
+Throughout this subsection, \(X,Y\subset[-m^B,m^B]\cap\mathbb Z\) are finite sets, \(n=m^2\), and \(E^{+}_{\mathrm{add}}\) is the additive energy including the zero difference.
+
+\textbf{Theorem 2.2.1 (deterministic polynomial-box products).} Let \(X,Y\subset[-m^B,m^B]\cap\mathbb Z\) with \(|X|=|Y|=m\), \(n=m^2\), and
+\[
+E^{+}_{\mathrm{add}}(X)E^{+}_{\mathrm{add}}(Y)\le m^{6-\varepsilon}
+\]
+for a fixed \(\varepsilon>0\). Let \(r_{2,\max}=\max_{d\le2m^{2B}}r_2(d)\). Then
+\[
+Q_{\neq0}(X\times Y,X\times Y)
+\le r_{2,\max}E^{+}_{\mathrm{add}}(X)E^{+}_{\mathrm{add}}(Y)
+\le m^{6-\varepsilon+o_B(1)}
+=n^{3-\varepsilon/2+o_B(1)}
+\ll \frac{n^3}{\log n},
+\]
+and therefore, uniformly for every \(n\)-element set \(B\subset\mathbb R^2\),
+\[
+|D(X\times Y,B)|\ge c n
+\]
+for all sufficiently large \(n\), with an absolute \(c>0\). The proof uses the Cauchy--Schwarz inequality per distance class,
+\[
+S_d^2\le r_2(d)\sum_{u^2+v^2=d}r_X(u)^2r_Y(v)^2,
+\]
+and the divisor bound \(r_2(d)\le d^{o(1)}\). The cube example \(X=Y=\{1^3,2^3,\dots,m^3\}\) satisfies \(E^{+}_{\mathrm{add}}(X)E^{+}_{\mathrm{add}}(Y)\le m^{4+o(1)}\), so the corollary applies deterministically.
+
+\textbf{Theorem 2.2.2 (simultaneous thin lattice subsets).} Let \(L=[0,M)^2\cap\mathbb Z^2\), \(N=M^2\), \(p=n/N\), and let \(A\subset L\) be a uniform \(n\)-element subset. Then
+\[
+\mathbb E[Q_A]\le C\bigl(p n^3\log M+n^2\log M\bigr).
+\]
+(a) For \(M=\lceil\sqrt n\log n\rceil\), there exists an \(n\)-element \(A\subset L\) with \(Q_A\le C n^3/\log n\), and then
+\[
+|D(A,B)|\ge c n
+\]
+simultaneously for every \(B\) with \(|B|=n\).
+
+(b) For \(M\ge\sqrt n(\log n)^{3/2}\), the bound \(Q_A\le C n^3/\log n\) holds with probability \(1-o(1)\) (Markov), and the same simultaneous linear bound follows.
+
+(c) For \(M=\sqrt n(\log n)^\gamma\), \(1/2\le\gamma\le1\), one has
+\[
+Q_A\le C n^3(\log n)^{1-2\gamma},
+\qquad
+|D(A,B)|\gg \frac{n}{(\log n)^{1-\gamma}}
+\]
+simultaneously for every \(B\). The expectation is exact for fixed \(|A|=n\): for pairwise distinct \(x_1,\dots,x_r\),
+\[
+\Pr(x_1,\dots,x_r\in A)=\frac{(n)_r}{(M^2)_r}\le p^r,
+\]
+so no binomial approximation or Chernoff bound is used. The coincidence counts are \(N_2=2N(N-1)\), \(N_3\ll N^2\log N\), \(N_4\ll N^3\log N\).
+
+\textbf{Theorem 2.2.3 (exact energy barrier).} For every finite \(A\subset\mathbb R^2\) with \(|A|=n\),
+\[
+Q_{\neq0}(A,A)\ge E^{+}_{\mathrm{add}}(A)-n^2.
+\]
+Consequently, if \(E^{+}_{\mathrm{add}}(A)\gg n^3\), then \(Q_{\neq0}(A,A)\gg n^3\), and the linear Cauchy--Schwarz route cannot produce a bound better than a constant multiple of \(n\). The barrier is exact; the frequently quoted identity \(E^{+}=n^2+Q_{\neq0}\) holds for the distance energy, not for the additive energy. The difference \(E^{+}_{\mathrm{dist}}-E^{+}_{\mathrm{add}}\) is exactly the rotational contribution. For the square lattice, \(E^{+}_{\mathrm{add}}-n^2\approx0.4437n^3\) at angle \(0\).
+
+
+\section{Part III --- Irrational GAP products}
+
+\subsection{Theorem 3.1: degree-at-least-three products}
+
+\textbf{Theorem 3.1.} Let \(\alpha\in\mathbb R\setminus\mathbb Q\) with \(\deg_{\mathbb Q}(\alpha)\ge3\), i.e. \(1,\alpha,\alpha^2\) are \(\mathbb Q\)-linearly independent. Let
+\[
+P_1=\{j_1+\alpha j_2:0\le j_1<L_1,\ 0\le j_2<L_2\}\subset\mathbb R,
+\]
+\[
+m=|P_1|=L_1L_2,
+\qquad
+P=P_1\times P_1\subset\mathbb R^2,
+\qquad
+n=|P|=m^2=L_1^2L_2^2,
+\]
+with the explicit size conditions
+\[
+L_1\ge\sqrt{\log(L_2+2)},
+\qquad
+L_2\ge\sqrt{\log(L_1+2)}.
+\]
+Then
+\[
+Q_{\neq0}(P,P)\le C_{\mathrm{abs}}\,n^3,
+\qquad
+C_{\mathrm{abs}}=4\bigl(10368\,\zeta_{\mathbb Q(i)}(2)+1024\bigr)\approx66{,}582.
+\]
+The energy constant before the \(A\cap B\) factor is
+\(C_0=10368\,\zeta_{\mathbb Q(i)}(2)+1024\approx16{,}645.5\). For every
+\(A,B\subseteq P\) with \(|A|,|B|\ge\beta n\),
+\[
+|D(A,B)|\ge\frac{\beta^4n}{C_{\mathrm{abs}}}.
+\]
+For \(A\subseteq P\) with \(|A|\ge\beta n\) and every \(n\)-element \(B\subset\mathbb R^2\),
+\[
+|D(A,B)|\ge c\,\frac{\beta^2n}{\sqrt{\log n}}.
+\]
+
+
+\textbf{Proof architecture.} A difference vector is \((x-u,y-v)=(r_1+\alpha r_2,s_1+\alpha s_2)\). Its squared norm is
+\[
+d_0+2\alpha d_1+\alpha^2d_2,
+\qquad
+d_0=|U|^2,\quad d_1=U\cdot V,\quad d_2=|V|^2,
+\]
+where \(U=(r_1,s_1)\), \(V=(r_2,s_2)\). The \(\mathbb Q\)-linear independence of \(1,\alpha,\alpha^2\) makes the Gram triple \((d_0,d_1,d_2)\) exact. The Gram energy \(E_{\mathrm{Gram}}\) counts quadruples \((U,V,U',V')\) with the same Gram triple; then \(Q_{\neq0}(P,P)\le n^2E_{\mathrm{Gram}}\). If \(U,V\) span \(\mathbb R^2\), there is a unique \(R\in O(2,\mathbb Q)\) with \(RU=U'\), \(RV=V'\). Writing
+\[
+R(z)=u\frac{\gamma}{\bar\gamma}z
+\quad\text{or}\quad
+R(z)=u\frac{\gamma}{\bar\gamma}\bar z,
+\qquad
+u\in\{\pm1,\pm i\},
+\]
+with \(\gamma\in\mathbb Z[i]\), \(q=N(\gamma)\), the condition \(R(U)\in\mathbb Z^2\) is \(U\in\bar\gamma\mathbb Z[i]\). The packing lemma gives at most \(18L^2/q\) lattice points in \([-L,L]^2\), so the number of quadruples for a fixed \(\gamma\) is at most \(18^2L_1^2L_2^2/N(\gamma)^2=n\cdot18^2/N(\gamma)^2\). Summing over \(\gamma\ne0\) and multiplying by \(8\) for the two orientations and four units gives
+\[
+E_{\mathrm{Gram}}\le8\cdot18^2\cdot4\zeta_{\mathbb Q(i)}(2)\,n+1024n
+=10368\,\zeta_{\mathbb Q(i)}(2)\,n+1024n
+=C_0n.
+\]
+The two boundary cases \(U=0\) and \(V=0\) are controlled by the
+conditions \(L_1^2\ge\log(L_2+2)\), \(L_2^2\ge\log(L_1+2)\); each
+contributes at most \(C'n\), and both are included in the explicit
+\(+1024n\) term (\(C'=512\) is the safe all-\(L\) choice, using
+\(\log(2L^2+2)\le4\log(L+2)\)). The
+\(A\cap B\) term in the distance corollary is
+\(|A||B|-|A\cap B|\); this is why the theorem states the distance
+constant as \(C_{\mathrm{abs}}=4C_0\).
+
+\subsection{Theorem 3.2: asymmetric and rank-\texorpdfstring{\(d\)}{d} products}
+
+\subsubsection{Theorem 3.2: the asymmetric five-invariant product}
+
+Let \(\alpha,\beta\in\mathbb R\) with
+\[
+\{1,\alpha,\beta,\alpha^2,\beta^2\}
+\]
+linearly independent over \(\mathbb Q\). Let
+\[
+P_1=\{j_1+\alpha j_2:0\le j_1<L_1,\ 0\le j_2<L_2\},
+\]
+\[
+P_2=\{k_1+\beta k_2:0\le k_1<M_1,\ 0\le k_2<M_2\},
+\]
+\[
+P=P_1\times P_2,
+\qquad
+n=L_1L_2M_1M_2.
+\]
+Assume the balance condition
+\[
+(L_1^2+M_1^2)\log(L_1+M_1+2)\le\frac n{128}.
+\]
+Then
+\[
+Q_{\neq0}(P,P)\le16n^3.
+\]
+Consequently, for \(A,B\subseteq P\) with \(|A|,|B|\ge\beta n\),
+\[
+|D(A,B)|\ge\frac{\beta^4n}{16},
+\]
+and for every \(n\)-element \(B\subset\mathbb R^2\),
+\[
+|D(A,B)|\ge c\,\frac{\beta^2n}{\sqrt{\log n}}.
+\]
+
+\textbf{Proof architecture.} A difference vector is \((r_1+\alpha r_2,s_1+\beta s_2)\). Its squared norm is
+\[
+(r_1^2+s_1^2)+2\alpha(r_1r_2)+2\beta(s_1s_2)+\alpha^2r_2^2+\beta^2s_2^2.
+\]
+The \(\mathbb Q\)-linear independence of \(1,\alpha,\beta,\alpha^2,\beta^2\) determines the five integers
+\[
+(r_1^2+s_1^2,\ r_1r_2,\ s_1s_2,\ r_2^2,\ s_2^2).
+\]
+If \((r_2,s_2)\ne(0,0)\), the fiber has at most \(4\) vectors (and at most \(8\) conservatively):
+\begin{itemize}
+\item if \(r_2\ne0\) and \(s_2\ne0\), the invariants determine \(r_1^2,s_1^2\) and the signs of \(r_2,s_2\);
+\item if \(r_2=0\) and \(s_2\ne0\), one uses \(r_1^2=(r_1^2+s_1^2)-s_1^2\);
+\item if \(r_2\ne0\) and \(s_2=0\), symmetrically.
+\end{itemize}
+
+The only boundary is \(r_2=s_2=0\), which reduces to the sum-of-two-squares energy. The balance condition controls this boundary by the classical second moment \(\sum_{m\le X}r_2(m)^2=4X\log X+O(X)\), and the generic part is at most \(4n^3\) (or \(8n^3\)). The two parts give \(Q\le16n^3\).
+
+\subsubsection{Theorem 3.3: the rank-\texorpdfstring{\(d\)}{d} product}
+
+Let \(d\ge2\), \(\alpha_0=1\), \(\alpha_1,\dots,\alpha_{d-1}\in\mathbb R\), and assume that the monomials
+\[
+\{\alpha_i\alpha_k:0\le i\le k<d\}
+\]
+are \(\mathbb Q\)-linearly independent. Let
+\[
+P_1=\Bigl\{\sum_{i=0}^{d-1}j_i\alpha_i:0\le j_i<L_i\Bigr\}\subset\mathbb R,
+\qquad
+P=P_1\times P_1\subset\mathbb R^2,
+\qquad
+n=\prod_{i=0}^{d-1}L_i^2.
+\]
+Assume the boundary condition
+\[
+\prod_{i\ne j}L_i^2\ge128d\log(L_j+2)
+\qquad\text{for all }j,
+\]
+and the explicit collinear threshold \(n\ge n_0(d)\) defined below. Then
+\[
+Q_{\neq0}(P,P)\le C_d' n^3,\qquad Q_{\mathrm{full}}(P,P)=Q_{\neq0}(P,P)+n^2\le(C_d'+1)n^3,
+\]
+\[
+C_d'=\sum_{k=2}^d\binom{d}{k}32\cdot18^k\zeta_{\mathbb Q(i)}(k)+2^{d+1},
+\]
+where
+\[
+\zeta_{\mathbb Q(i)}(d)=\frac14\sum_{\gamma\in\mathbb Z[i]\setminus\{0\}}\frac1{N(\gamma)^d}
+\]
+is the Dedekind zeta function of \(\mathbb Q(i)\); equivalently,
+\(\sum_{\gamma\ne0}N(\gamma)^{-d}=4\zeta_{\mathbb Q(i)}(d)\).
+Consequently, for \(A,B\subseteq P\) with \(|A|,|B|\ge\beta n\),
+\[
+|D(A,B)|\ge\frac{\beta^4n}{C_d'},
+\]
+and the one-sided bound of Theorem 2.1 holds with \(C_d'\) in place of \(C\).
+
+For \(d=2\), the spanning main term is
+\[
+32\cdot18^2\zeta_{\mathbb Q(i)}(2)=10368\,\zeta_{\mathbb Q(i)}(2)\approx15{,}622,
+\]
+which is exactly the main term of Theorem 3.1; the full constant is
+\(C_2'=10368\,\zeta_{\mathbb Q(i)}(2)+8\approx15{,}629.5\). The
+boundary constant \(128d\) is not optimized; for \(d=2\), the sharper
+analysis of Theorem 3.1 gives \(L_1^2\ge\log(L_2+2)\),
+\(L_2^2\ge\log(L_1+2)\).
+
+\textbf{Proof architecture.} A difference vector is \((X,Y)=(\sum r_i\alpha_i,\sum s_i\alpha_i)\). Set \(U_i=(r_i,s_i)\in\mathbb Z^2\). Then
+\[
+|(X,Y)|^2=\sum_{i,k}\alpha_i\alpha_k(U_i\cdot U_k).
+\]
+The monomial independence determines the symmetric Gram matrix \(G=(U_i\cdot U_k)\) exactly. If the \(U_i\) span \(\mathbb R^2\), there is \(R\in O(2,\mathbb Q)\) with \(RU_i=U_i'\) for all \(i\). For fixed \(\gamma\in\mathbb Z[i]\), each nonzero \(U_i\) lies in \(\bar\gamma\mathbb Z[i]\), so the packing lemma gives at most \(18L_i^2/N(\gamma)\) choices; a zero coordinate contributes one choice. Summing over all exact supports \(S=\{i:U_i\ne0\}\) with \(2\le|S|\le d\), the number of quadruples for fixed \(\gamma\) is at most \(18^{|S|}n_S/N(\gamma)^{|S|}\), where \(n_S=\prod_{i\in S}L_i^2\le n\). Summing over \(\gamma\ne0\) and multiplying by \(8\) gives
+\[
+E_{\mathrm{Gram}}^{\mathrm{span}}
+\le\sum_{k=2}^d\binom{d}{k}32\cdot18^k\zeta_{\mathbb Q(i)}(k)\,n.
+\]
+The sum includes collinear supports as well; this only enlarges the upper bound. If the \(U_i\) are collinear, the exact support is handled separately. For \(|S|=1\), the boundary condition controls the sum-of-two-squares energy; for \(|S|\ge2\), the number of collinear tuples is at most \(C\sqrt n\log n\), and the fiber is at most \(n^{o(1)}\), so the contribution is \(C_{\mathrm{coll},d}n^{3/4}\log n\). Define
+\[
+n_0(d)=\min\{N:C_{\mathrm{coll},d}n^{3/4}\log n\le n\text{ for all }n\ge N\}.
+\]
+For \(n\ge n_0(d)\) this is at most \(n\), and summing over the supports gives at most \(2^dn\); with the \(|S|=1\) term the collinear contribution is at most \((2^d+3-d)n\). This yields \(C_d'\).
+
+\subsubsection{Open cases}
+
+\textbf{The quadratic asymmetric case \(\sqrt{D_1}\times\sqrt{D_2}\).} Let \(D_1\ne D_2>1\) be squarefree. Then \(1,\sqrt{D_1},\sqrt{D_2}\) are \(\mathbb Q\)-linearly independent, but \(\alpha^2=D_1\), \(\beta^2=D_2\) are rational, so the distance determines only the three invariants
+\[
+(A,B,C)=(r_1r_2,\ s_1s_2,\ r_1^2+D_1r_2^2+s_1^2+D_2s_2^2).
+\]
+Genuine collisions occur; the fiber bound \(8\min(\tau(|A|),\tau(|B|))\) is elementary, and the numerical maximum observed in the tested range is \(12\) vectors. Without additional size conditions, the energy behaves like \(c\,n^3\log n\) in unbalanced boxes, with fits \(0.171\log L+0.625\) for \((2,L,2,L)\) and \(0.281\log L+0.675\) for \((L,2,L,2)\). The unconditional \(O(1)\) fiber bound and the four pairwise size conditions remain open.
+
+\textbf{The higher-dimensional ambient case \(P_1^d\subset\mathbb R^d\).} The proof of Theorem 3.3 uses \(O(2,\mathbb Q)\) and Gaussian integers because all \(U_i\) are vectors in \(\mathbb Z^2\). For \(P=P_1^d\subset\mathbb R^d\) with \(d\ge3\), the orthogonal group is \(O(d,\mathbb Q)\), and the Gaussian parametrization has no direct analogue. The exponent \(k\) in the support sum \(\sum_{k=2}^d\binom{d}{k}32\cdot18^k\zeta_{\mathbb Q(i)}(k)\) comes from the \(k\) nonzero coefficient vectors in \(\mathbb R^2\), not from a \(d\)-dimensional rotation group. This case is open.
+
+\section{Part IV --- Verified Lean 4.33.1 formalization}
+
+\subsection{Verification protocol}
+
+The formalization snapshot contains nine Lean files. Each file was checked individually with Lean 4.33.1:
+
+\begin{itemize}
+\item executable: \texttt{lean.exe} 4.33.1 (Windows build);
+\item the standard Mathlib build;
+\item every file imports only \texttt{Mathlib} (no local module imports);
+\item command: \texttt{lean.exe <file>};
+\item success criterion: \texttt{EXIT=0};
+\item additional checks on the source text: zero \texttt{sorry}, zero double quotes \texttt{"}, no UTF-8 BOM, no raw control characters, and at most 512 KiB per file;
+\item axiom check on the main entry points: only \texttt{[propext, Classical.choice, Quot.sound]}.
+\end{itemize}
+
+The source-text checks are reproducible; the exact per-file results, sizes, line counts, and SHA-256 hashes are recorded in the verification record.
+
+\subsection{The nine verified files}
+
+{\scriptsize
+\setlength{\tabcolsep}{2.5pt}
+\begin{longtable}{@{}p{0.02\textwidth}p{0.20\textwidth}p{0.05\textwidth}p{0.06\textwidth}p{0.45\textwidth}p{0.15\textwidth}@{}}
+\toprule
+\# & File & Lines & \texttt{lean} & Main formalized content & Result \\
+\midrule
+\endhead
+1 & \texttt{Erdos661\_\allowbreak euler\_\allowbreak parseval\_\allowbreak bridge.lean} & 827 & \texttt{EXIT=0} & Circle-sum bridge for the true distance set \texttt{((Dnon A B).image normNat).card}, finite 2D character orthogonality, Parseval core & This paper, Theorems 1.1/1.2 (Fourier core) \\
+2 & \texttt{Erdos661\_\allowbreak thin\_\allowbreak rectangle\_\allowbreak unconditional.lean} & 1187 & \texttt{EXIT=0} & Shifted-patch and eccentric fibers, box energy, linear thin rectangles & This paper, Theorem 1.2 \\
+3 & \texttt{Erdos661\_\allowbreak divisor\_\allowbreak sq\_\allowbreak sum.lean} & 237 & \texttt{EXIT=0} & \texttt{sum\_\allowbreak tau\_\allowbreak sq\_\allowbreak le\_\allowbreak log\_\allowbreak cube}, divisor-square-sum engine & This paper, Theorems 1.2 and 2.1 \\
+4 & \texttt{Erdos661\_\allowbreak irrational\_\allowbreak shift\_\allowbreak and\_\allowbreak gram.lean} & 615 & \texttt{EXIT=0} & Irrational shift fibers, higher-rank Gram, superlattice parallelogram bound & This paper, Theorem 1.3; Theorem 3.1 bridge \\
+5 & \texttt{Erdos661\_\allowbreak general\_\allowbreak lattice\_\allowbreak thin\_\allowbreak unconditional.lean} & 1017 & \texttt{EXIT=0} & General rank-two form box energy, divisor-square-sum bound & This paper, Theorem 1.3 \\
+6 & \texttt{Erdos661\_\allowbreak irrational\_\allowbreak gram\_\allowbreak circle\_\allowbreak four.lean} & 671 & \texttt{EXIT=0} & Irrational-Gram fiber \(\le4\), one-sided linear distance & This paper, Theorem 1.3 core \\
+7 & \texttt{Erdos661\_\allowbreak bipartite\_\allowbreak energy\_\allowbreak transfer.lean} & 583 & \texttt{EXIT=0} & Diagonal identity, abstract transfer, full Theorem 2.1 inequality (case-4 CS proved from \texttt{rigid\_\allowbreak motion\_\allowbreak energy\_\allowbreak cs}), Corollary 2.1.1 & This paper, Theorem 2.1 \\
+8 & \texttt{Erdos661\_\allowbreak deg3\_\allowbreak gap\_\allowbreak product\_\allowbreak linear.lean} & 219 & \texttt{EXIT=0} & Gram-triple injection, Gaussian norm/determinant bridge, Cauchy--Schwarz distance bound & This paper, Theorem 3.1 core \\
+9 & \texttt{Erdos661\_\allowbreak asym\_\allowbreak gap\_\allowbreak product\_\allowbreak linear.lean} & 450 & \texttt{EXIT=0} & Five-invariant injection, fiber \(\le4\) and \(\le8\), energy/distance wrapper & This paper, Theorem 3.2 core \\
+\bottomrule
+\end{longtable}
+}
+\setlength{\tabcolsep}{6pt}
+
+The nine files total 5,806 lines and 273,703 bytes, with 9/9 \texttt{EXIT=0} and 0 \texttt{sorry}, 0 \texttt{axiom}, 0 \texttt{native\_\allowbreak decide}.
+
+\subsection{Key declarations in the snapshot}
+
+The following declaration names identify the formalized core in each file:
+
+\begin{itemize}
+\item \texttt{Erdos661\_\allowbreak euler\_\allowbreak parseval\_\allowbreak bridge.lean}: \texttt{circle\_\allowbreak weight\_\allowbreak sum\_\allowbreak le\_\allowbreak distinct\_\allowbreak distances}, \texttt{circle\_\allowbreak weight\_\allowbreak sum\_\allowbreak le\_\allowbreak of\_\allowbreak le\_\allowbreak inv\_\allowbreak r2}, \texttt{parseval\_\allowbreak general}.
+\item \texttt{Erdos661\_\allowbreak thin\_\allowbreak rectangle\_\allowbreak unconditional.lean}: \texttt{shifted\_\allowbreak patch\_\allowbreak distinct\_\allowbreak distances\_\allowbreak linear}, \texttt{eccentric\_\allowbreak disjoint\_\allowbreak y\_\allowbreak linear}, \texttt{trivial\_\allowbreak collisions\_\allowbreak le}.
+\item \texttt{Erdos661\_\allowbreak divisor\_\allowbreak sq\_\allowbreak sum.lean}: \texttt{sum\_\allowbreak tau\_\allowbreak sq\_\allowbreak le\_\allowbreak log\_\allowbreak cube}.
+\item \texttt{Erdos661\_\allowbreak irrational\_\allowbreak shift\_\allowbreak and\_\allowbreak gram.lean}: \texttt{superlattice\_\allowbreak parallelogram\_\allowbreak card\_\allowbreak le}, \texttt{higher\_\allowbreak rank\_\allowbreak gram\_\allowbreak irrational}, \texttt{irrational\_\allowbreak shift\_\allowbreak fiber\_\allowbreak le\_\allowbreak two}.
+\item \texttt{Erdos661\_\allowbreak general\_\allowbreak lattice\_\allowbreak thin\_\allowbreak unconditional.lean}: \texttt{general\_\allowbreak form\_\allowbreak box\_\allowbreak energy\_\allowbreak le\_\allowbreak divisor\_\allowbreak sq\_\allowbreak sum}, \texttt{distinct\_\allowbreak distances\_\allowbreak mul\_\allowbreak box\_\allowbreak energy\_\allowbreak ge}.
+\item \texttt{Erdos661\_\allowbreak irrational\_\allowbreak gram\_\allowbreak circle\_\allowbreak four.lean}: \texttt{irrational\_\allowbreak gram\_\allowbreak fiber\_\allowbreak le\_\allowbreak four}, \texttt{irrational\_\allowbreak gram\_\allowbreak distinct\_\allowbreak distances\_\allowbreak linear}, \texttt{irrational\_\allowbreak euclid\_\allowbreak lattice\_\allowbreak distinct\_\allowbreak distances\_\allowbreak linear}.
+\item \texttt{Erdos661\_\allowbreak bipartite\_\allowbreak energy\_\allowbreak transfer.lean}: \texttt{bipartite\_\allowbreak energy\_\allowbreak transfer\_\allowbreak full}, \texttt{corollary4\_\allowbreak linear\_\allowbreak from\_\allowbreak diagonal}, \texttt{Qneq0\_\allowbreak diag\_\allowbreak eq\_\allowbreak sum}, \texttt{rigid\_\allowbreak motion\_\allowbreak energy\_\allowbreak cs}.
+\item \texttt{Erdos661\_\allowbreak deg3\_\allowbreak gap\_\allowbreak product\_\allowbreak linear.lean}: \texttt{gram\_\allowbreak triple\_\allowbreak injective}, \texttt{gaussian\_\allowbreak norm\_\allowbreak det\_\allowbreak bridge}, \texttt{distance\_\allowbreak set\_\allowbreak card\_\allowbreak lower\_\allowbreak of\_\allowbreak energy}.
+\item \texttt{Erdos661\_\allowbreak asym\_\allowbreak gap\_\allowbreak product\_\allowbreak linear.lean}: \texttt{Inv\_\allowbreak eq\_\allowbreak of\_\allowbreak dist2\_\allowbreak eq}, \texttt{fiber\_\allowbreak le\_\allowbreak four\_\allowbreak of\_\allowbreak ne}, \texttt{asym\_\allowbreak gap\_\allowbreak product\_\allowbreak linear\_\allowbreak of\_\allowbreak classes}.
+\end{itemize}
+
+In particular, the Euler--Parseval theorems state the bound with \texttt{((Dnon A B).image normNat).card} (the true squared-distance set), and \texttt{bipartite\_\allowbreak energy\_\allowbreak transfer\_\allowbreak full} derives its case-4 Cauchy--Schwarz bound internally from \texttt{rigid\_\allowbreak motion\_\allowbreak energy\_\allowbreak cs}.
+
+\subsection{What is formalized and what is not}
+
+The Lean snapshot formalizes the algebraic and combinatorial cores:
+
+\begin{itemize}
+\item the Gram-triple and five-invariant injections;
+\item the fiber bounds for rigid motions and irrational Gram forms;
+\item the diagonal identity \(Q_{\neq0}(A,A)=\sum_g m_A(g)(m_A(g)-1)\);
+\item the abstract bipartite transfer inequality and its linear Corollary 2.1.1;
+\item the Gaussian norm/determinant bridge and the distance-set Cauchy--Schwarz bound;
+\item the divisor-square-sum engine.
+\end{itemize}
+
+The analytic inputs are cited, not formalized: Vaaler's majorant~\cite{Vaaler1985}, the Hecke/Selberg--Delange theory~\cite{Selberg1954,Delange1961}, Shiu's bound~\cite{Shiu1980}, the Szemer\'edi--Trotter~\cite{SzemerediTrotter1983} theorem, and the Guth--Katz estimate. The Lean files are therefore cores, not full formal proofs of the analytic theorems. This distinction is stated explicitly in each file's docstring and in the verification record.
+
+\section*{Acknowledgments}
+The author thanks the Lean 4.33.1 and Mathlib communities for the formal verification infrastructure used in this work. Generative AI language models were used to assist with proof exploration, Lean 4 formalization, adversarial verification, exposition, and LaTeX preparation; all nine ancillary Lean 4.33.1 files compile independently with zero \texttt{sorry} and depend only on the standard axioms. The author assumes full responsibility for all mathematical statements, proofs, and references.
+
+\bibliographystyle{amsplain}
+\bibliography{references}
+
+\appendix
+\section{Summary of constants and conditions}
+
+\begin{longtable}{@{}p{0.16\textwidth}p{0.42\textwidth}p{0.34\textwidth}@{}}
+\toprule
+Theorem & Constant / condition & Value / form \\
+\midrule
+\endhead
+1.1 & density & \(\alpha(2R)^2\), bound \(c(\alpha,\varepsilon)R^2(\log R)^{-1/2-\varepsilon}\) \\
+1.2 & all rectangles & \(|A|\ge\alpha n/16,\ |B|\ge\beta n/16\), bound \(c(\alpha,\beta,\varepsilon)n(\log n)^{-1/2-\varepsilon}\), \(n=M_1M_2\) \\
+1.3 & density & \(\alpha n,\ \beta n\), bound \(c(\Lambda,\alpha,\beta,\varepsilon)n(\log n)^{-1/2-\varepsilon}\) \\
+1.4 & multi-strip & \(|A|,|B|\ge\alpha|P|\), bound \(c(\alpha,\varepsilon)|P|(\log|P|)^{-1/2-\varepsilon}\), \(\alpha^4/320000\) \\
+1.5 & bisector & \(I(A,B)\le n^2+\min(t\,n(n-1),Cn^2s^{1/3})\), \(|D(A,B)|\gg n/s^{1/3}\) \\
+2.1 & absolute constant & \(Q_{\neq0}(A,B)\le2\sqrt{Q_AQ_B}+Cn^3\) \\
+2.1.1 & linearity & \(Q_A\le C_A n^3/\log n\), \(|D(A,B)|\gg n/(1+\sqrt{C_A})\) \\
+2.2.1 & product energy & \(E^{+}E^{+}\le m^{6-\varepsilon}\), \(Q\ll n^3/\log n\) \\
+2.2.2 & thin random subset & \(Q_A\ll n^3/\log n\), simultaneous linear \\
+2.2.3 & barrier & \(Q_{\neq0}(A,A)\ge E^{+}_{\mathrm{add}}(A)-n^2\) \\
+3.1 & absolute constant & \(C_0=10368\,\zeta_{\mathbb Q(i)}(2)+1024\approx16{,}645.5\), distance \(C_{\mathrm{abs}}=4C_0\approx66{,}582\) \\
+3.2 & balance & \((L_1^2+M_1^2)\log(L_1+M_1+2)\le n/128\), \(Q\le16n^3\) \\
+3.3 & boundary & \(\prod_{i\ne j}L_i^2\ge128d\log(L_j+2)\), \(n\ge n_0(d)\), \(C_d'=\sum_{k=2}^d\binom{d}{k}32\cdot18^k\zeta_{\mathbb Q(i)}(k)+2^{d+1}\) \\
+\bottomrule
+\end{longtable}
+
+\end{document}
+\typeout{get arXiv to do 4 passes: Label(s) may have changed. Rerun}

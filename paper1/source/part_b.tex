@@ -1,0 +1,1035 @@
+\part{One-Sided Foundations and the Optimal \texorpdfstring{$\mathbb{Z}^2$}{Z2} Theorem}
+
+\setcounter{section}{0}
+
+\section{Introduction and main results}
+
+
+\subsection{The one-sided distance problem}
+
+
+Let
+\[
+D(X,Y):=\bigl\{|x-y|^2:\ x\in X,\ y\in Y\bigr\}
+\tag{II.1.1}
+\]
+be the set of squared Euclidean distances. This is a distance set, not the difference set \(X-Y\). For a finite set \(X\), write \(|X|\) for its cardinality.
+
+The one-sided problem asks for lower bounds on \(|D(A,B)|\) when \(A\) is a dense subset of a grid or lattice and \(B\) is arbitrary, possibly a single point or a set of the same size as \(A\). The central question is how the density of \(A\), and the size of \(B\), force the distance set to grow.
+
+\subsection{The theorems of this part}
+
+
+\begin{theorem*}[Theorem II.1 (full grid, one point)]
+There are absolute constants \(c>0\) and \(L_0\ge 2\) such that for every \(L\ge L_0\), every \(b\in\mathbb R^2\), and
+\[
+G_L:=[0,L)^2\cap\mathbb Z^2,\qquad n=L^2,
+\tag{II.1.2}
+\]
+one has
+\[
+|D(G_L,\{b\})|\ge c\,\frac{L^2}{\sqrt{\ln L}}
+=c'\,\frac{n}{\sqrt{\ln n}},
+\qquad c'=c\sqrt2.
+\tag{II.1.3}
+\]
+The constant \(c\) is absolute and the bound is uniform in \(b\).
+
+\end{theorem*}
+
+\begin{corollary*}[Corollary II.1.1]
+For every nonempty \(B\subset\mathbb R^2\),
+\[
+|D(G_L,B)|\ge c\,\frac{L^2}{\sqrt{\ln L}}.
+\tag{II.1.4}
+\]
+
+\end{corollary*}
+
+\begin{theorem*}[Theorem II.2 (all rank-two lattices, one point)]
+Let \(\Lambda=\mathbb Z v_1\oplus\mathbb Z v_2\subset\mathbb R^2\) be a rank-two lattice with Gram matrix
+\[
+A=|v_1|^2,\quad B=v_1\cdot v_2,\quad C=|v_2|^2,\quad
+\Delta_G:=4(AC-B^2)>0,
+\tag{II.1.5}
+\]
+and let
+\[
+P=\{xv_1+yv_2:\ 0\le x<L_1,\ 0\le y<L_2\},\qquad L_1\le L_2.
+\tag{II.1.6}
+\]
+Then:
+
+\begin{enumerate}
+\item \textbf{(Irrational Gram matrix.)} If \(\dim_{\mathbb Q}\operatorname{span}(A,2B,C)\ge2\), then for every finite \(A'\subset\Lambda\) and every \(b\in\mathbb R^2\),
+\[
+|D(A',\{b\})|\ge\frac{|A'|}{4}.
+\tag{II.1.7}
+\]
+\item \textbf{(Rational, thin.)} If \(A,B,C\in\mathbb Q\) and \(\rho=L_2/L_1\ge(\ln L_2)^3\), then there is \(C_\Lambda>0\) such that for every \(b\in\mathbb R^2\),
+\[
+E(b;P):=\#\{(z,z')\in P^2:\ |z-b|^2=|z'-b|^2\}\le C_\Lambda|P|,
+\tag{II.1.8}
+\]
+and hence, by Cauchy--Schwarz,
+\[
+|D(P,\{b\})|\ge\frac{|P|}{C_\Lambda}.
+\tag{II.1.9}
+\]
+\item \textbf{(Rational, moderate.)} If \(A,B,C\in\mathbb Q\), \(\Delta=f^2\Delta_0<0\), \(f\ge1\), and \(1\le\rho<(\ln L_2)^3\), then there are \(c_\Lambda>0\) and \(L_0(\Lambda)\) such that for \(L_1\ge L_0(\Lambda)\) and every \(b\in\mathbb R^2\),
+\[
+|D(P,\{b\})|\ge c_\Lambda\,\frac{|P|}{\sqrt{\ln|P|}}.
+\tag{II.1.10}
+\]
+The constant \(c_\Lambda\) and the threshold \(L_0(\Lambda)\) are ineffective because of the possible Siegel zero in the moderate case.
+
+\end{enumerate}
+
+\end{theorem*}
+
+\begin{theorem*}[Theorem II.3 (density obstruction)]
+Let
+\[
+\omega_1(n):=\#\{p\equiv 1\pmod4:\ p\text{ prime},\ p\mid n\},
+\tag{II.1.11}
+\]
+and \(r_2(n):=\#\{z\in\mathbb Z[i]:N(z)=n\}\). Write
+\[
+D_L=\{z\in\mathbb Z[i]:|z|\le L\},\quad
+Q_L=[0,L)^2\cap\mathbb Z^2,\quad
+B_L=[-L,L]^2\cap\mathbb Z^2.
+\tag{II.1.12}
+\]
+
+\begin{enumerate}
+\item \textbf{(Disk, one point.)} For \(L\ge L_0\) and \(\psi(L)=(\ln\ln L)^{2/3}\), the set
+\[
+A_L=\{z\in D_L\setminus\{0\}:\ \omega_1(N(z))\ge\ln\ln L-\psi(L)\}
+\tag{II.1.13}
+\]
+satisfies \(|A_L|\ge|D_L|(1-o(1))\) and
+\[
+|D(A_L,\{0\})|\le \frac{\pi}{4}L^2(\ln L)^{-\ln2+o(1)}
+\ll\frac{L^2}{\sqrt{\ln L}}.
+\tag{II.1.14}
+\]
+\item \textbf{(Square, one point.)} For every fixed \(\gamma\in(1/2,1)\) and every \(\psi(L)\to\infty\) with \(\psi=o(\ln\ln L)\), the set
+\[
+A_L=\{z\in Q_L:\ \omega_1(N(z))\ge\gamma\ln\ln L-\psi(L)\}
+\tag{II.1.15}
+\]
+has density at least \(1-(\ln L)^{-Q(\gamma)+o(1)}\) in \(Q_L\), and
+\[
+|D(A_L,\{0\})|\le L^2(\ln L)^{-f(2\gamma)+o(1)},
+\tag{II.1.16}
+\]
+where
+\[
+Q(\gamma)=1-\gamma+\gamma\ln\gamma,\qquad
+f(2\gamma)=1-\gamma+\gamma\ln(2\gamma).
+\tag{II.1.17}
+\]
+As \(\gamma\to1\), \(f(2\gamma)\to\ln2=0.693147\ldots>1/2\).
+\item \textbf{(Several points.)} Let \(\gamma\in(1/2,1)\) and
+\[
+c(\gamma)=\min\bigl(Q(\gamma),f(2\gamma)-1/2\bigr).
+\tag{II.1.18}
+\]
+For every \(\varepsilon>0\) and every \(B\subset B_L\cap\mathbb Z^2\) with \(|B|\le(\ln L)^{c(\gamma)-\varepsilon}\), the set
+\[
+A_L=\bigcap_{b\in B}\{z\in Q_L:\ \omega_1(N(z-b))\ge\gamma\ln\ln L-\psi(L)\}
+\tag{II.1.19}
+\]
+has density at least \(1-(\ln L)^{-\varepsilon+o(1)}\) in \(Q_L\), and
+\[
+|D(A_L,B)|\le|B|L^2(\ln L)^{-f(2\gamma)+o(1)}
+\le L^2(\ln L)^{-1/2-\varepsilon+o(1)}.
+\tag{II.1.20}
+\]
+The optimal exponent is
+\[
+c_*=\max_{1/2<\gamma<1}c(\gamma)
+=Q\!\left(\frac1{2\ln2}\right)
+=1-\frac1{2\ln2}+\frac1{2\ln2}\ln\frac1{2\ln2}
+=0.0430357\ldots,
+\tag{II.1.21}
+\]
+with \(\gamma_*=1/(2\ln2)=0.7213475\ldots\) and \(f(2\gamma_*)=0.5430357\ldots\). Thus \(c_*=Q(1/(2\ln2))=0.0430357\ldots\).
+\item \textbf{(Rational shifts.)} Let \(C\ge1\) be fixed, let \(q\) be fixed, and let \(b\in(1/q)\mathbb Z^2\cap[-CL,CL]^2\). For finite \(B\subset(1/q)\mathbb Z^2\cap[-CL,CL]^2\), the analogue of (II.1.20) holds. Here
+\[
+n=q^2|z-b|^2\in\mathbb Z,\qquad
+n\le(C+\sqrt2)^2q^2L^2,\qquad
+\ln n\le2\ln L+O(1)
+\tag{II.1.22}
+\]
+with the \(O(1)\) depending only on \(C,q\); the exponents are unchanged.
+
+\end{enumerate}
+
+\end{theorem*}
+
+\begin{theorem*}[Theorem II.4 (dense grid, arbitrary one point)]
+For every \(\alpha>0\) and \(\varepsilon>0\), there are \(c(\alpha,\varepsilon)>0\) and \(L_0(\alpha,\varepsilon)\) such that for every \(L\ge L_0\), every \(A\subset G_L\) with \(|A|\ge\alpha L^2\), and every \(b\in\mathbb R^2\),
+\[
+|D(A,\{b\})|\ge c(\alpha,\varepsilon)\frac{L^2}{(\ln L)^{\ln2+\varepsilon}}.
+\tag{II.1.23}
+\]
+The threshold \(L_0(\alpha,\varepsilon)\) is effective.
+
+\end{theorem*}
+
+\begin{corollary*}[Corollary II.4.1 (dense grid, arbitrary \(B\))]
+Under the hypotheses of Theorem II.4, for every nonempty \(B\subset\mathbb R^2\),
+\[
+|D(A,B)|\ge c(\alpha,\varepsilon)\frac{L^2}{(\ln L)^{\ln2+\varepsilon}}.
+\tag{II.1.24}
+\]
+
+\end{corollary*}
+
+\begin{theorem*}[Theorem II.5 (all rank-two lattices, arbitrary \(B\))]
+Let \(\Lambda\) be a rank-two lattice and \(P\) a lattice parallelogram with \(n=|P|=L_1L_2\). For every \(\alpha>0\) and \(\varepsilon>0\), there are \(c(\Lambda,\alpha,\varepsilon)>0\) and \(L_0(\Lambda,\alpha,\varepsilon)\) such that for every \(A\subset P\) with \(|A|\ge\alpha n\) and every \(b\in\mathbb R^2\),
+\[
+|D(A,\{b\})|\ge c(\Lambda,\alpha,\varepsilon)\frac{n}{(\ln n)^{\ln2+\varepsilon}}.
+\tag{II.1.25}
+\]
+Consequently the same bound holds for every nonempty \(B\subset\mathbb R^2\). The threshold is effective; the proof does not use the Siegel-ineffective case of Theorem II.2.
+
+\end{theorem*}
+
+\begin{theorem*}[Theorem II.6 (optimal one-sided theorem on \(\mathbb Z^2\))]
+For every \(\alpha>0\) and \(\varepsilon>0\), there are \(c(\alpha,\varepsilon)>0\) and \(L_0(\alpha,\varepsilon)\) such that for every \(L\ge L_0\), every \(A\subset[0,L)^2\cap\mathbb Z^2\) with \(|A|\ge\alpha L^2\), and every \(B\subset\mathbb R^2\) with \(|B|=L^2\),
+\[
+|D(A,B)|\ge c(\alpha,\varepsilon)\frac{L^2}{(\ln L)^{1/2+\varepsilon}}.
+\tag{II.1.26}
+\]
+The exponent \(1/2\) is optimal up to \(\varepsilon\): for \(A=B=[0,L)^2\cap\mathbb Z^2\), \(|D(A,B)|\asymp L^2/\sqrt{\ln L}\) by Landau--Ramanujan~\cite{Landau1908}.
+
+\end{theorem*}
+
+\begin{corollary*}[Corollary II.7 (sub-\(\ln2\) corollary)]
+Let \(\eta\in(0,\ln2-3/5)\). For every \(\alpha>0\) there are \(c(\alpha,\eta)>0\) and \(L_0(\alpha,\eta)\) such that for every \(L\ge L_0\), every \(A\subset[0,L)^2\cap\mathbb Z^2\) with \(|A|\ge\alpha L^2\), and every \(B\subset\mathbb R^2\) with \(|B|=L^2\),
+\[
+|D(A,B)|\ge c(\alpha,\eta)\frac{L^2}{(\ln L)^{3/5+\eta}}.
+\tag{II.1.27}
+\]
+Since \(3/5+\eta<\ln2\), this is a one-sided sub-\(\ln2\) record.
+
+\end{corollary*}
+
+Theorems II.1--II.3 assemble the self-contained foundational one-point, concyclicity/B\'ezout, and Erd\H{o}s--Kac/Rankin baselines needed for the new one-sided theorems II.4--II.6 and III.1; classical concyclicity and Erd\H{o}s--Kac/Rankin ingredients are not claimed as new breakthroughs.
+
+\subsection{Scope and effectivity}
+
+
+The full-grid theorem II.1 and the moderate lattice theorem II.2 are ineffective through Hecke--Siegel--Walfisz and the possible Siegel zero. The density obstruction II.3 is effective (Rankin and Selberg--Delange~\cite{Selberg1954,Delange1961,Tenenbaum2015}). The \(\ln2\) results II.4, II.4.1 and II.5 are effective; they avoid the Siegel-ineffective case of Theorem II.2. The optimal theorem II.6 is proved from the imaginary-quadratic engine of Part I, Theorem II.1 for the far case, and the major-arc profiles of Part I; it does not use Theorem II.5. Its threshold inherits the Hecke--Siegel--Walfisz ineffectivity. Corollary II.7 is a direct consequence of Theorem II.6. No uniformity in the discriminant is claimed.
+
+\medskip
+
+
+\section{Notation and arithmetic conventions}
+
+
+\subsection{Distances and grids}
+
+
+All distance sets are squared-distance sets as in (II.1.1). For \(z\in\mathbb Z[i]\), \(N(z)=z\bar z=|z|^2\). The full grid is \(G_L=[0,L)^2\cap\mathbb Z^2\), the square is \(Q_L=G_L\), the disk is \(D_L=\{z\in\mathbb Z[i]:|z|\le L\}\), and the ball is \(B_L=[-L,L]^2\cap\mathbb Z^2\).
+
+\subsection{Arithmetic functions}
+
+
+Let
+\[
+r_2(n)=\#\{z\in\mathbb Z[i]:N(z)=n\},\qquad
+\omega_1(n)=\#\{p\equiv 1\pmod4:\ p\mid n\},
+\tag{II.2.1}
+\]
+and let
+\[
+\tau_{\mathbb Z[i]}(q)=\#\{d\in\mathbb Z[i]:d\mid q\},\qquad
+\tau_{\mathbb Z}(m)=\#\{d\in\mathbb Z:d\mid m\}.
+\tag{II.2.2}
+\]
+We use the standard bound
+\[
+\tau_{\mathbb Z[i]}(q)\le\tau_{\mathbb Z}(N(q))^2.
+\tag{II.2.3}
+\]
+Indeed, a Gaussian divisor is determined by the exponents at the prime ideals above the rational primes dividing \(N(q)\); each rational divisor has at most the two conjugate Gaussian divisors, and the exponent choices are bounded by the rational divisor function squared.
+
+\subsection{Orders and lattices}
+
+
+Let \(\Delta_0>0\) be fundamental, \(K=\mathbb Q(\sqrt{-\Delta_0})\), \(\mathcal O_0=\mathcal O_{\Delta_0}\) the maximal order, \(f\ge1\), and \(\mathcal O_\Delta=\mathbb Z+f\mathcal O_0\). The conductor index is \([\mathcal O_0:\mathcal O_\Delta]=f\); the dual index is \(f\), not \(f^2\). All ideal gcds and prime-ideal factorizations in the all-lattice theorem II.5 are taken in the Dedekind domain \(\mathcal O_0\), after the conductor elimination of Part I.
+
+For a lattice parallelogram \(P\), \(|P|\) denotes the number of lattice points in \(P\); for a square of side \(L\), \(|P|=L^2+O(L)\).
+
+\subsection{The \texorpdfstring{\(\ln2\)}{ln 2} exponent}
+
+
+The exponent \(1/2\) is the Landau--Ramanujan exponent for sums of two squares. The constant \(\ln2=0.693147\ldots\) is the Erd\H{o}s--Kac/Tur\'an--Kubilius one-point barrier for the split-prime function \(\omega_1\). The results II.4, II.4.1 and II.5 prove the exponent \(\ln2+\varepsilon\) for arbitrary dense \(A\) and arbitrary \(B\), up to \(\varepsilon\). The optimal theorem II.6 improves the exponent to \(1/2+\varepsilon\), which is below \(\ln2\) because \(1/2<\ln2\).
+
+\medskip
+
+
+\section{Theorem II.1: the full grid and one point}
+
+
+\subsection{Fibers and the basic identity}
+
+
+For \(a,a'\in G_L\) with \(a\ne a'\), put \(h=a-a'\). Then
+\[
+|a-b|^2=|a'-b|^2
+\iff h\cdot(a+a'-2b)=0.
+\tag{II.3.1}
+\]
+If \(h=de\) with \(d=\gcd(|h_1|,|h_2|)\) and \(e\in\mathbb Z^2\) primitive, (II.3.1) is equivalent to
+\[
+e\cdot(a+a'-2b)=0.
+\tag{II.3.2}
+\]
+For \(a'=a-de\) this becomes
+\[
+e\cdot a=e\cdot b+\frac{d|e|^2}{2}.
+\tag{II.3.3}
+\]
+
+\subsection{The four cases}
+
+
+The proof of II.1 splits according to the rational approximation of \(b\):
+
+\begin{enumerate}
+\item \(b\notin\mathbb Q^2\): every circle centered at \(b\) contains at most two points of \(G_L\), so every fiber has size at most \(2\) and \(|D(G_L,\{b\})|\ge|G_L|/2\).
+\item \(b\in\mathbb Q^2\) and \(\operatorname{dist}(b,G_L)\ge L\sqrt{\ln L}\): the sector count gives a linear energy bound and hence a linear distance set.
+\item \(b=p/q\in\mathbb Q^2\) with \(q\ge\sqrt{\ln L}\): the Gaussian lattice sum gives \(E(b;G_L)\ll L^2\sqrt{\ln L}\), hence \(|D(G_L,\{b\})|\gg L^2/\sqrt{\ln L}\) by Cauchy--Schwarz.
+\item \(b=p/q\) with \(q<\sqrt{\ln L}\) and \(\operatorname{dist}(b,G_L)<L\sqrt{\ln L}\): this is the principal-character case.
+
+\end{enumerate}
+
+\subsection{The principal character and the local Euler factor}
+
+
+In Case 4, write \(q'=q/\gcd(q,2)\) and let \(S'\) be the scaled grid. Let \(w=w_{1,K}\) be the weight of the principal character, with local factor \(w(p^k)=1/(k+1)\) for \(0\le k\le K\). The principal-character sum satisfies
+\[
+S_{\chi_0}\ge c_w f(q')\frac{L^2}{\sqrt{\ln L}}\bigl(1-o(1)\bigr),
+\tag{II.3.4}
+\]
+where \(f(q')=N(q')\prod_{\mathfrak p\mid q'}(1-1/N(\mathfrak p))\). The local quotient at a split prime \(p\mid q'\), with \(x=1/p\), is
+\[
+R_p=\frac{A_K(x)}{1-x^{K+1}},\qquad
+A_K(x)=\sum_{k=0}^{K}\frac{x^k}{k+1},
+\tag{II.3.5}
+\]
+and \(R_p>1\). Its expansion is
+\[
+R_p=1+\frac1{2p}+O(p^{-2}),
+\tag{II.3.6}
+\]
+so the product over \(p\mid q'\) is at least \(1-o(1)\), not an equality. The local factor may be larger than \(1\), but never smaller by more than \(1-o(1)\). No equality is claimed.
+
+\subsection{The Hecke input and the exponent \texorpdfstring{\(1/2\)}{1/2}}
+
+
+For the non-principal characters, Hecke--Siegel--Walfisz gives
+\[
+|S_\chi|\le C N(q')L^2\exp\bigl(-c(\ln L)^{1/2}\bigr).
+\tag{II.3.7}
+\]
+The exponent is \(1/2\), not \(3/5\): the classical Mitsui--Fogels~\cite{Mitsui1956,Fogels1962} zero-free region gives \(1-c/\ln(N(q')(|t|+2))\), and the balanced exponent is \(1/2\). The inequalities \(1/2>2/5>1/3\) are exactly what is needed for the cell sum; no \(3/5\) claim is made.
+
+The Vaaler--Fej\'er~\cite{Vaaler1985} polar-cell decomposition of \(S'\) gives the remaining main-term control; the boundary and non-unit contributions are \(O(N(q')L^2/(\ln L)^{3/2})\). Combining (II.3.4), (II.3.7), and the cell decomposition yields (II.1.3).
+
+\subsection{Corollary II.1.1}
+
+
+For nonempty \(B\), \(D(G_L,B)=\bigcup_{b\in B}D(G_L,\{b\})\), hence
+\[
+|D(G_L,B)|\ge\max_{b\in B}|D(G_L,\{b\})|\ge c\frac{L^2}{\sqrt{\ln L}}.
+\tag{II.3.8}
+\]
+This proves Corollary II.1.1.
+
+\medskip
+
+
+\section{Theorem II.2: all rank-two lattices and parallelograms}
+
+
+\subsection{Case 0: irrational Gram matrix}
+
+
+If \(\dim_{\mathbb Q}\operatorname{span}(A,2B,C)\ge2\), then for every \(b\in\mathbb R^2\) and every pair \(a\ne a'\), the equation \(|a-b|^2=|a'-b|^2\) is a nontrivial rational linear equation in the two real variables \(b_1,b_2\); a circle intersects the lattice in at most four points by B\'ezout. Hence every fiber has size at most \(4\), and
+\[
+|D(A',\{b\})|\ge\frac{|A'|}{4}.
+\tag{II.4.1}
+\]
+
+\subsection{Case 1: rational Gram matrix, thin parallelogram}
+
+
+If \(A,B,C\in\mathbb Q\) and \(\rho=L_2/L_1\ge(\ln L_2)^3\), the energy of a point is bounded by \(C_\Lambda|P|\) uniformly in \(b\). Cauchy--Schwarz gives
+\[
+|D(P,\{b\})|\ge\frac{|P|^2}{E(b;P)}\ge\frac{|P|}{C_\Lambda}.
+\tag{II.4.2}
+\]
+This is the linear, uniform-in-\(b\) case.
+
+\subsection{Case 2: rational Gram matrix, moderate parallelogram}
+
+
+Let \(\Delta=f^2\Delta_0<0\) and \(1\le\rho<(\ln L_2)^3\). The proof has four ingredients.
+
+\textbf{(a) The shift congruence.} For \(b=p/q\), write \(W=2CV+2BU\). Put
+\[
+M=2(Bp_1+Cp_2),\quad N=2(Ap_1+Bp_2),\quad
+g=\gcd(M,q),\quad g_0=\gcd(g,N),\quad g'=g/g_0.
+\tag{II.4.3}
+\]
+The congruence for \(k=y-y'\) is modulo \(q/g\), not modulo \(q\). This restores the factor \(L_2\). The count of solutions is \(C_\Lambda|P|\), uniformly in \(b\).
+
+The primorial case \(q=p_1\) is handled by the rescaling
+\[
+g_1=\gcd(q,2p_1),\qquad q=g_1q_1,\qquad 2p_1=g_1a_1,
+\qquad \gcd(q_1,a_1)=1,
+\tag{II.4.4}
+\]
+and
+\[
+\gcd(g_1,W+W')\mid 8C,\qquad
+g_1'=\frac{g_1}{\gcd(g_1,8C)}\mid S.
+\tag{II.4.5}
+\]
+The divisor sum is then uniform in the numerator.
+
+\textbf{(b) Rectangle product.} For a primitive vector \(e\),
+\[
+D(e)M(e)\le\frac{2|P|}{|e|^2},
+\qquad
+D(e)=\min\left(\frac{L_1}{|e_1|},\frac{L_2}{|e_2|}\right),
+\quad
+M(e)=\min\left(\frac{L_1}{|e_2|},\frac{L_2}{|e_1|}\right),
+\tag{II.4.6}
+\]
+with the convention \(1/0=\infty\). This is the rectangle-product identity; it removes the \(\rho\)-loss. Summing over primitive vectors gives
+\[
+\sum_{e\ \mathrm{primitive}}D(e)\le 12|P|
+\tag{II.4.7}
+\]
+for all \(1\le L_1\le L_2\). The two axes are separated: \(e_1=0\) contributes \(2L_2\le2|P|\), \(e_2=0\) contributes \(2L_1\le2|P|\); in the region \(e_1\ge1\), \(|e_2|\le\rho|e_1|\) one gets \(2|P|\), the reflected region \(e_1\le-1\) another \(2|P|\), and the region \(|e_2|>\rho|e_1|\) gives \(4|P|\). The constant \(12\) is absorbed in \(C_\Lambda\).
+
+\textbf{(c) Sector split.} For \(q<L_1\) and \(|b|_G<L_2(\ln L_2)^2\), split the lattice into sectors
+\[
+|b|_G=L_2(\ln L_2)^j,\qquad j=0,1,\dots
+\tag{II.4.8}
+\]
+before the divisor sum. In each sector \(|p_j|\le C_\Lambda L_2(\ln L_2)^j\) and \(|R'|=L_2^{O(1)}\), so Shiu's theorem~\cite{Shiu1980} in arithmetic progressions applies uniformly. The Shiu hypothesis \(y\ge X^\beta\) is met by the split \(L_1\le L_2^{1/3}\) (trivial) and \(L_1>L_2^{1/3}\) (with \(y\ge X^{1/4}\)). This is the sector split that avoids unbounded-modulus CRT issues.
+
+\textbf{(d) Maximal order and local factor.} Work in the maximal order \(\mathcal O_{\Delta_0}\). The conductor elimination of Part I gives a box of size \(9f|P|\) and preserves distances. The local factor at a split prime is
+\[
+\frac{1-1/(2p)}{1-1/p}=1+\frac1{2p}+O(p^{-2})\ge1-o(1),
+\tag{II.4.9}
+\]
+not an equality. The principal-character lower bound is
+\[
+\frac1{\varphi_{\mathcal O_0}(\mathfrak q)}S_{\chi_0}
+\ge c_w\frac{|P|}{\sqrt{\ln|P|}}\bigl(1-o(1)\bigr).
+\tag{II.4.10}
+\]
+The product \(\prod_{\mathfrak p\mid\mathfrak q}(1+1/(2N(\mathfrak p))+O(N(\mathfrak p)^{-2}))\) is at least \(1-o(1)\); it cancels exactly against the unit density \(N(\mathfrak q)/\varphi_{\mathcal O_0}(\mathfrak q)\). The conductor modulus satisfies
+\[
+N(\mathfrak f)\le f^2\ln L_2\le(\ln L_2)^{12}.
+\tag{II.4.11}
+\]
+
+The moderate case uses the classical Hecke/Selberg--Delange/Mitsui--Fogels lemma in \(\mathcal O_{\Delta_0}\), stated autarkically in the proof. The weight \(w_G=w_{\Delta_0,K}\) is multiplicative, with local factors \(1/(e+1)\) at split primes \(p>Q_{\mathrm{cut}}\), \(e\le K\), and exact cancellation at ramified and inert primes. The pointwise bound is
+\[
+r_G(n)w_G(n)\le C(Q_{\mathrm{cut}},K)
+=w_{\Delta_0}(K+1)^{\pi_+(\Delta_0,Q_{\mathrm{cut}})},
+\tag{II.4.12}
+\]
+uniformly in the class. The mean-value statement is the classical Selberg--Delange theorem for \(L_w(s,\psi)=L_K(s,\psi)^{1/2}H_\psi(s)\), with a pole of order \(1/2\) at \(s=1\), together with Mitsui--Fogels for \(\psi\ne1\). The exponent chain is \(1/2>2/5>1/3\).
+
+\subsection{Conclusion of Theorem II.2}
+
+
+Combining Case 0, Case 1, and the moderate Case 2 gives
+\[
+|D(P,\{b\})|\ge c_\Lambda\frac{|P|}{\sqrt{\ln|P|}}
+\tag{II.4.13}
+\]
+for every \(b\in\mathbb R^2\). The moderate case is ineffective through the Siegel zero; Case 0 and Case 1 are effective. This proves Theorem II.2.
+
+\medskip
+
+
+\section{Theorem II.3: the density obstruction}
+
+
+\subsection{The arithmetic functions}
+
+
+For \(n\ge1\) with \(r_2(n)>0\),
+\[
+r_2(n)=4\prod_{p\equiv 1(4)}(v_p(n)+1)\ge4\cdot2^{\omega_1(n)},\qquad
+\omega_1(n)=\sum_{p\equiv 1(4)}1_{p\mid n}.
+\tag{II.5.1}
+\]
+The functions \(\omega_1\) and \(r_2\) are controlled by Tur\'an--Kubilius and Rankin--Selberg estimates.
+
+\subsection{Tur\'an--Kubilius on the disk}
+
+
+For \(z\) uniform in \(D_L\),
+\[
+\omega_1(N(z))=\ln\ln L+O\bigl(\sqrt{\ln\ln L}\bigr)
+\tag{II.5.2}
+\]
+with high probability. The centering at \(\ln\ln L-\psi(L)\) with \(\psi(L)=(\ln\ln L)^{2/3}\) selects a subset of density \(1-o(1)\).
+
+\subsection{Rankin sums and \texorpdfstring{\(\omega_1\)}{omega1}-Euler factors}
+
+
+The Rankin sums are the explicit forms from Theorem II.3. For fixed \(y>0\), \(y\ne1\), and fixed \(b\in\mathbb Z^2\),
+\[
+\sum_{z\in Q_L} y^{\omega_1(N(z-b))}
+=C_z(y)L^2(\ln L)^{y-1}(1+o(1)),
+\tag{II.5.3}
+\]
+with \(C_z(y)>0\); for \(y=1\) the sum is \(L^2(1+o(1))\). The Euler factor is
+\[
+1+y\bigl((1-p^{-s})^{-2}-1\bigr)
+=1+2yp^{-s}+O(p^{-2s}),
+\tag{II.5.4}
+\]
+so there is no pole at \(p^s=y\). For fixed \(y>1\),
+\[
+\sum_{\substack{n\le X\\r_2(n)>0}} y^{\omega_1(n)}
+=C_n(y)X(\ln X)^{y/2-1}(1+o(1)),
+\tag{II.5.5}
+\]
+with Euler factor
+\[
+1+\frac{yp^{-s}}{1-p^{-s}}
+=1+yp^{-s}+yp^{-2s}+\cdots.
+\tag{II.5.6}
+\]
+The notation \(\omega_1\) is essential: the exponent is not the full number of prime factors, only the split primes \(p\equiv 1\pmod4\).
+
+\subsection{The four statements}
+
+
+\begin{enumerate}
+\item The disk construction (II.1.13) has density \(1-o(1)\) and distance exponent \(\ln2\). The upper bound (II.1.14) is below \(L^2/\sqrt{\ln L}\) by \((\ln L)^{\ln2-1/2}=(\ln L)^{0.193}\).
+\item The square construction (II.1.15) has density at least \(1-(\ln L)^{-Q(\gamma)+o(1)}\) and distance exponent \(f(2\gamma)\). As \(\gamma\to1\), \(f(2\gamma)\to\ln2\).
+\item The multi-point construction (II.1.19) uses the union bound over \(B\) and the Rankin count for each shifted set. The optimal exponent \(c_*\) is obtained by maximizing \(\min(Q(\gamma),f(2\gamma)-1/2)\) over \(\gamma\in(1/2,1)\). The maximum is at \(\gamma_*=1/(2\ln2)\), with value \(0.0430357\ldots\).
+\item For rational shifts \(b\in(1/q)\mathbb Z^2\cap[-CL,CL]^2\), the norm \(n=q^2|z-b|^2\) is an integer and \(\ln n\le2\ln L+O(1)\); the same exponents hold. The bound \(|b|=O(L)\) is necessary for this logarithmic comparison.
+
+\end{enumerate}
+
+\subsection{Consequence}
+
+
+A density of \(A\) bounded away from zero, even \(1-o(1)\), does not by itself imply \(|D(A,\{b\})|\gg L^2/\sqrt{\ln L}\). The construction gives \(L^2/(\ln L)^{\ln2-o(1)}\), which is smaller by \((\ln L)^{\ln2-1/2}\). The full grid, or a sufficiently large \(B\), is essential. This is the honest limitation of the one-sided problem and the reason for the \(\ln2\) record in \S6.
+
+\medskip
+
+
+\section{The effective \texorpdfstring{\(\ln2\)}{ln 2} theorem II.4}
+
+
+\subsection{Theorem II.4}
+
+
+Let \(A\subset G_L\) with \(|A|\ge\alpha L^2\), and let \(b\in\mathbb R^2\). The proof splits into three cases.
+
+\textbf{(A1) \(b\notin\mathbb Q^2\).} Every circle around \(b\) contains at most two grid points, so every fiber has size at most \(2\) and \(|D(A,\{b\})|\ge|A|/2\).
+
+\textbf{(A2) \(b=p/q\in\mathbb Q^2\) with \(q\ge\sqrt{\ln L}\), or \(|b|\ge L\sqrt{\ln L}\).} The energy bound of Theorem II.1 gives \(E(b;A)\ll L^2\sqrt{\ln L}\), hence
+\[
+|D(A,\{b\})|\ge\frac{|A|^2}{E(b;A)}
+\gg\frac{L^2}{\sqrt{\ln L}}.
+\tag{II.6.1}
+\]
+This is stronger than the \(\ln2\) bound.
+
+\textbf{(A3) \(b=p/q\in\mathbb Q^2\) with \(q<\sqrt{\ln L}\) and \(|b|<L\sqrt{\ln L}\).} Write
+\[
+d=\gcd_{\mathbb Z[i]}(q,p),\qquad q=dq_0,\quad p=dp_0,\quad
+\gcd_{\mathbb Z[i]}(q_0,p_0)=1,
+\tag{II.6.2}
+\]
+and
+\[
+m_0(a)=N(q_0a-p_0).
+\tag{II.6.3}
+\]
+The naive Tur\'an--Kubilius for \(N(qa-p)=N(d)m_0(a)\) would shift the mean by \(\ln\ln N(d)\), which is the counterexample \(q=5^k\), \(p=(2+i)^k\): it gives \(v_5(N(qa-p))\ge k\) for every \(a\), shifting the mean by \(+0.1907\ln\ln L\) and emptying the good set. The gcd factorization removes this shift: the Tur\'an--Kubilius is applied to \(m_0(a)\), whose gcd is \(1\). The factor \(N(d)\) is multiplicative and is absorbed by
+\[
+\tau_{\mathbb Z}(N(d))\le\tau_{\mathbb Z}(q^2)=(\ln L)^{o(1)}.
+\tag{II.6.4}
+\]
+The distribution of \(\omega_1(m_0(a))\) has
+\[
+E[\Omega_1(m_0)]=\ln\ln L-\sum_{\pi\mid q_0}\frac1{N(\pi)-1}+O(1)
+\le\ln\ln L+O(1),
+\tag{II.6.5}
+\]
+and variance \(O(\ln\ln L)\). Since \(q<\sqrt{\ln L}\), \(N(q_0)\le q^2<\ln L\), and \(|b|<L\sqrt{\ln L}\), the truncation uses
+\[
+m_0(a)=N(q_0a-p_0)\ll N(q_0)\,L^2\ln L
+\le q^2L^2\ln L\ll L^2(\ln L)^2\ll L^3.
+\tag{II.6.6}
+\]
+The covariance bound
+\[
+O\left(\frac1{L\sqrt{\ell\ell'}}+\frac1{L^2}\right)
+\tag{II.6.7}
+\]
+sums to \(L^{-3/4}/(\ln L)^2\). Thus the good set keeps density \(1-o(1)\), and the fiber bound gives
+\[
+|D(A,\{b\})|\ge c(\alpha,\varepsilon)\frac{L^2}{(\ln L)^{\ln2+\varepsilon}}.
+\tag{II.6.8}
+\]
+The proof is effective: it uses only the effective cases A1 and A2 of Theorem II.1 and the effective Rankin sums of Theorem II.3. No Siegel zero is involved.
+
+\subsection{Corollary II.4.1}
+
+
+For nonempty \(B\),
+\[
+D(A,B)=\bigcup_{b\in B}D(A,\{b\})\supset D(A,\{b_0\})
+\tag{II.6.9}
+\]
+for any \(b_0\in B\). Theorem II.4 gives (II.1.24). This is the bipartite \(\ln2+\varepsilon\) record; it improves the general-position Mathialagan bound in the lattice setting.
+
+\subsection{Comparison with Mathialagan}
+
+
+Mathialagan~\cite{Mathialagan2021} proves the lower bound \(\Omega(\sqrt{mn}/\log n)\) in the range \(n^{1/3}\le m\le n\). For \(m=\alpha L^2\), \(n=L^2\), this is \(\Omega(L^2/\log L)\), with exponent \(1\). This is weaker than Theorem II.4 and Corollary II.4.1, whose exponent is \(\ln2+\varepsilon=0.693147\ldots+\varepsilon<1\). In the lattice case, Theorem II.4 and Corollary II.4.1 improve Mathialagan by the factor
+\[
+(\ln L)^{1-\ln2-\varepsilon}=(\ln L)^{0.30685\ldots-\varepsilon}.
+\tag{II.6.10}
+\]
+The point of Theorem II.4 and Corollary II.4.1 is not to beat Mathialagan in the general case, but to prove the lattice-specific \(\ln2\) exponent uniformly for arbitrary \(B\) and dense \(A\), and to make the threshold effective. The exponent \(\ln2\) is the Erd\H{o}s--Kac/Tur\'an--Kubilius one-point barrier for \(\omega_1\); it is not claimed to be optimal for arbitrary point sets.
+
+\medskip
+
+
+\section{Theorem II.5: all rank-two lattices}
+
+
+\subsection{Statement and strategy}
+
+
+Let \(\Lambda\) be a rank-two lattice and \(P\) a lattice parallelogram with \(n=|P|=L_1L_2\). The theorem gives
+\[
+|D(A,\{b\})|\ge c(\Lambda,\alpha,\varepsilon)\frac{n}{(\ln n)^{\ln2+\varepsilon}}
+\tag{II.7.1}
+\]
+for every \(A\subset P\) with \(|A|\ge\alpha n\) and every \(b\in\mathbb R^2\); the same bound holds for every nonempty \(B\).
+
+The proof follows the four-case architecture of Theorem II.2, but avoids the Siegel-ineffective Case 2c:
+
+\begin{itemize}
+\item Case F0: irrational Gram matrix; fibers of size at most \(4\).
+\item Case F1: rational Gram matrix, thin parallelogram; energy \(O(|P|)\).
+\item Case F2a/F2b: rational, moderate, \(b\) far away or large denominator; sector split and rectangle product.
+\item Case F2c: rational, moderate, \(b\) near; this is the only case that uses the representation bound and Tur\'an--Kubilius.
+
+\end{itemize}
+
+With
+\[
+\theta=1-\ln2-\varepsilon/2,\qquad \delta=\frac{\varepsilon}{2\ln2},
+\tag{II.7.2}
+\]
+the cases F2a/F2b give the exponent \(1-\theta=\ln2+\varepsilon/2\), and F2c gives the exponent \(\ln2+\delta\ln2=\ln2+\varepsilon/2\). F0/F1 are linear and stronger.
+
+\subsection{The maximal-order representation bound}
+
+
+For the near case, use the maximal order \(\mathcal O_0\). The conductor elimination of Part I maps the lattice box to a box in \(\mathcal O_0\) of size \(9f|P|\) and preserves distances. For \(w=qa-p\), put \(m:=N(w)\), and define the ideal
+\[
+I_a:=(w)\tilde{\mathfrak a}^{-1}\subset\mathcal O_0,
+\qquad N(I_a)=D_{\mathfrak a}m,\qquad
+D_{\mathfrak a}=\frac{[\tilde{\mathfrak a}:\mathfrak a]}{f}\mid f.
+\tag{II.7.3}
+\]
+The representation bound is
+\[
+r_Q(m)\le C_\Lambda2^{\Omega_{\Delta_0}(m)}.
+\tag{II.7.4}
+\]
+The maximal-order injection gives this bound; it covers all class numbers \(h\), all conductors \(f\), and all primes \(p\mid f\). There is no \(f^2\) loss: the dual index is \(f\), and the extra modes are finite multiplicity.
+
+\subsection{The ideal gcd correction}
+
+
+Let
+\[
+\mathfrak d:=\gcd_{\mathcal O_0}\bigl(q\mathcal O_0,(\alpha_0)\tilde{\mathfrak a}^{-1}\bigr),
+\qquad J_a:=I_a/\mathfrak d.
+\tag{II.7.5}
+\]
+Then \(N(\mathfrak d)\mid q^2\), and \(J_a\) has no common prime ideal with \(q\mathcal O_0/\mathfrak d\). The Tur\'an--Kubilius is applied to \(N(J_a)\), not to \(N(I_a)\). The factor \(N(\mathfrak d)\) is absorbed by
+\[
+\tau_{\mathbb Z}(N(\mathfrak d))\le\tau_{\mathbb Z}(q^2)=(\ln L_2)^{o(1)}.
+\tag{II.7.6}
+\]
+This is the ideal-level version of the \(d=\gcd_{\mathbb Z[i]}(q,p)\) correction of Theorem II.4. It removes the counterexample \(q=5^k\), \(p=(2+i)^k\) in the all-lattice setting.
+
+\subsection{The intermediate case and the boundary error}
+
+
+For a prime ideal \(\mathfrak P\nmid(q\mathcal O_0/\mathfrak d)\), put
+\[
+d_{\mathfrak P}:=v_{\mathfrak P}(\mathfrak d)=v_{\mathfrak P}(q\mathcal O_0).
+\tag{II.7.7}
+\]
+The condition \(v_{\mathfrak P}(J_a)\ge j\) is equivalent to
+\[
+\mathfrak P^{j+d_{\mathfrak P}}\tilde{\mathfrak a}\mid(\alpha_a),
+\tag{II.7.8}
+\]
+and, after division by \(\mathfrak d\tilde{\mathfrak a}\), it is one residue class modulo \(\mathfrak P^j\); the local density is exactly \(1/N(\mathfrak P)^j\). In the intermediate case \(d_{\mathfrak P}>0\), the naive condition \(\alpha_a\equiv 0\pmod{\mathfrak P^j}\) holds for all \(a\); the exact condition (II.7.8) restores the factor \(1/N(\mathfrak P)^j\). The finitely many \(\mathfrak P\mid f\) are absorbed in \(O_\Lambda(1)\).
+
+The expectation is
+\[
+E[\Omega_{\Delta_0}(N(J_a))]
+=\ln\ln|P|+o(\ln\ln|P|),
+\tag{II.7.9}
+\]
+with the negative primorial term
+\[
+-\sum_{\mathfrak P\mid(q\mathcal O_0/\mathfrak d)}
+\frac1{N(\mathfrak P)-1}
+=O(\ln\ln\ln L_2)=o(\ln\ln|P|),
+\tag{II.7.10}
+\]
+and variance \(O_\Lambda(\ln\ln|P|)\). The boundary error in the lattice count is \(O(L_2)\), relative \(O(1/L_1)\), and the covariance is \(O(P_0^2/L_1)=o(1)\). Finally
+\[
+N(J_a)\le N(I_a)\le C_\Lambda q^2L_2^2(\ln L_2)^{2\theta}
+\le C_\Lambda L_2^3,
+\tag{II.7.11}
+\]
+because \(q^2(\ln L_2)^{2\theta}<(\ln L_2)^{4\theta}\le L_2\) for \(4\theta<2\).
+
+\subsection{Effectivity}
+
+
+The proof uses only Theorem II.2 Cases 0/1/2a/2b, the maximal-order representation bound (II.7.4), the ideal gcd correction (II.7.5), and Shiu's theorem in arithmetic progressions. It does not use the Siegel-ineffective Case 2c of Theorem II.2. Therefore \(L_0(\Lambda,\alpha,\varepsilon)\) is effective; the Siegel zero is not inherited. The constant \(c(\Lambda,\alpha,\varepsilon)\) depends on the lattice and on the fixed class representatives, but not on \(n\).
+
+\medskip
+
+
+\section{Theorem II.6: the optimal \texorpdfstring{\(1/2+\varepsilon\)}{1/2+epsilon} theorem}
+
+
+\subsection{Statement and parameters}
+
+
+Theorem II.6 is the one-sided optimal theorem on \(\mathbb Z^2\):
+\[
+|D(A,B)|\ge c(\alpha,\varepsilon)\frac{L^2}{(\ln L)^{1/2+\varepsilon}}
+\tag{II.8.1}
+\]
+for every \(A\subset[0,L)^2\cap\mathbb Z^2\) with \(|A|\ge\alpha L^2\) and every \(B\subset\mathbb R^2\) with \(|B|=L^2\).
+
+The proof uses the following exact parameters, matching Part I:
+\[
+P_1=(\ln L)^{32},\quad P_1'=Y=(\ln L)^{33},\quad
+P_2=L^{1/10.3},\quad Q_0=(\ln L)^{3/4},
+\tag{II.8.2}
+\]
+\[
+A_0=200,\quad K=400,\quad \eta_0=P_1'/L,
+\qquad
+W_0=\hat w_{qL}(0)=C_{\psi,Q}D_{\mathrm{big}}^*(qL)^2(1+o(1)).
+\tag{II.8.3}
+\]
+The ambient torus is the anisotropic torus of Part I specialized to the square, of side \(8L\). The bump is the fixed bump of Part I; the profiles are \(\Phi_{j,Q}\), \(j=0,\dots,K\), with the hole at \(w_0=R_0/(qL)\) and the phase \(e(-\beta\cdot R_0/q)\). No pointwise polynomial-decay hypothesis is used.
+
+\subsection{Case 1: \texorpdfstring{\(B\)}{B} not near a rational}
+
+
+If \(B\not\subset R_L(1/2)\), then every \(b\in B\) is either irrational, or has denominator \(q\ge(\ln L)^{1/2}\), or lies at distance at least \(L(\ln L)^{1/2}\). The energy bounds of Theorem II.1 give
+\[
+E(b;G_L)\ll L^2\sqrt{\ln L},
+\tag{II.8.4}
+\]
+and Cauchy--Schwarz gives
+\[
+|D(A,\{b\})|\ge c\frac{\alpha^2L^2}{\sqrt{\ln L}}.
+\tag{II.8.5}
+\]
+This case is unconditional and already stronger than the target.
+
+\subsection{Case 2: \texorpdfstring{\(B\)}{B} in the near-rational region}
+
+
+Write \(b=t_0+r_0/q+\tilde b\) with \(t_0\in L\mathbb Z^2\), \(r_0\in[0,q)^2\), \(\tilde b\in[0,L)^2\cap\mathbb Z^2\), and \(q<(\ln L)^{1/2}\). The number of \((q,r_0)\) pairs is \(O((\ln L)^{3/2})\); the number of \(L\times L\) tiles is \(O(\ln L)\). Hence there are \(t_0,r_0,q\) and a tile with
+\[
+|\widetilde B|\ge c\frac{L^2}{(\ln L)^{5/2}},\qquad
+\tilde\beta\ge c(\ln L)^{-5/2}.
+\tag{II.8.6}
+\]
+Set \(z'=a-\tilde b\in(-L,L)^2\) and
+\[
+R_0=qt_0+r_0\in\mathbb Z[i],\qquad |R_0|\le2qL(\ln L)^{1/2},
+\tag{II.8.7}
+\]
+\[
+Q=-R_0+(-qL,qL)^2,\qquad |Q|=(2qL)^2.
+\tag{II.8.8}
+\]
+Then
+\[
+q^2|a-b'|^2=N(qz'-R_0),\qquad b'=\tilde b+t_0+r_0/q.
+\tag{II.8.9}
+\]
+
+\subsection{The torus Parseval normalization}
+
+
+The exact torus Parseval identity is
+\[
+W=\frac1{(8L)^2}\sum_{\xi}\hat F(\xi)
+\,\overline{\hat{\mathbf 1}_A(\xi)}\,\hat{\mathbf 1}_{\widetilde B}(\xi)
+=\sum_{a,\tilde b}w_Q(qz'-R_0),
+\tag{II.8.10}
+\]
+with the correct conjugation. The normalization \(1/(8L)^2\) matches the \(8L\)-torus; the factor \(1/q^2\) is already contained in \(\hat F\), and \(C_{\psi,Q}\) cancels exactly against the profile normalization. Here
+\[
+W_{\mathrm{main}}=D_{\mathrm{big}}^*(Q)|A||\widetilde B|.
+\]
+
+\subsection{Major arcs: small, large, and \texorpdfstring{\(q'=1\)}{q1}}
+
+
+The small major arcs \(1<N(q')\le Q_0\) use the \(M+E\) decomposition with
+\[
+|M_{a/q'}(\beta)|\le C\hat F(0)\frac{\tau(q)^2\tau(q')\ln\ln L}{N(q')\ln L}
+\sum_{j=0}^{K}\frac{(33\ln\ln L)^j}{j!}(\ln L)^{-j}
+|\hat\Phi_{j,Q}(L\beta)|,
+\tag{II.8.11}
+\]
+and the large major arcs \(Q_0<N(q')\le P_1\) use the same profile with the factor \(\tau(q)^2\tau(q')\). The product \(\tau(q)^2\tau(q')\) is explicit; it is not replaced by \(\tau(qq')\) without justification. The \(q'=1\) arc is treated separately. For \(c=0\), the phase \(e(+\beta R_0/q)e(-\beta R_0/q)\) cancels exactly; the term is the main term \(W_{\mathrm{main}}(1-o(1))\). For \(c\ne0\), there are \(q^2-1\) vectors \(c\), not \(\varphi(q)\), and
+\[
+|M_{0,c}(\beta)|\le C\hat F(0)\frac{\tau(q)\ln N(q''(c))}{N(q''(c))\ln L}
+\sum_{j=0}^{K}\frac{(33\ln\ln L)^j}{j!}(\ln L)^{-j}
+|\hat\Phi_{j,Q}(L\beta)|.
+\tag{II.8.12}
+\]
+The small-arc sum is
+\[
+\ll Q_0\frac{\tau(q)^2(\ln\ln L)^3}{\ln L}W_{\mathrm{main}},
+\tag{II.8.13}
+\]
+For \(Q_0<N(q')\le P_1\), the factor \(\tau(q)^2\tau(q')\) is \((\ln L)^{o(1)}\), and \(1/N(q')\le1/Q_0\). Hence the large-arc sum is
+\[
+\frac{|W_{\mathrm{large}}|}{W_{\mathrm{main}}}
+\le C\frac{(\ln L)^{o(1)}\ln\ln L}{Q_0\ln L}(\ln L)^{5/4}
+=C(\ln L)^{-3/4+\varepsilon_D+o(1)}
+=C(\ln L)^{-1/2+o(1)}\to0,
+\tag{II.8.14}
+\]
+where \(\varepsilon_D=1/4\) and \(Q_0=(\ln L)^{3/4}\).
+The exact exponents are those of Part I. For \(q'=1\), there are \(q^2-1\) nonzero residue classes \(c\bmod q\), not \(\varphi(q)\); this is the correct local count. No generic Euler-phi factor is used in its place.
+
+\subsection{Minor arcs and the intermediate arcs}
+
+
+With Part I and \(q^2<\ln L\),
+\[
+\frac{\sup_m|\hat F(\xi)|}{\hat F(0)}
+\le q^2\frac{\sup_m|\hat w_Q|}{W_0}
+\ll(\ln L)^{-3/2}(\ln\ln L)^{-1/2}.
+\tag{II.8.15}
+\]
+If \(\xi_c\in M(P_1)\) is a major arc of \(\hat w_Q\) with denominator \(r\), \(N(r)\le P_1\), and radius \(\eta_0(Q)=P_1'/(qL)\), write \(\xi_c=a/r+\beta_Q\), \(|\beta_Q|\le\eta_0(Q)\). Since \(\xi_c=(\xi+c)/q\), we have
+\[
+\xi=\frac{qa-cr}{r}+q\beta_Q.
+\tag{II.8.16}
+\]
+After reduction, the rational part has denominator \(q'\) with \(N(q')\le N(r)\le P_1\), and \(|q\beta_Q|\le q\eta_0(Q)=P_1'/L=\eta_0'\). Hence \(\xi\) lies in a major arc of denominator at most \(P_1\) and radius \(\eta_0'\), contradicting \(\xi\notin m(P_1,\eta_0')\). Therefore \(\xi_c\notin M(P_1)\); in particular \(N(q'')\ne P_1\). The intermediate arcs \(P_1<N(q'')\le P_1'\) are bounded by Part I and give
+\[
+\frac{|\hat w_Q(\eta_c)|}{W_0}
+\ll\frac{\tau(q'')\ln N(q'')}{P_1\ln L}
+\ll(\ln L)^{-33+o(1)}
+\ll(\ln L)^{-5/2}(\ln\ln L)^{-1/2},
+\tag{II.8.17}
+\]
+since \(P_1=(\ln L)^{32}\) and \(\ln N(q'')\le33\ln\ln L\).
+Multiplying by \(1/\sqrt{\alpha\tilde\beta}\le(\ln L)^{5/4}\),
+\[
+\frac{|W_{\mathrm{minor}}|}{W_{\mathrm{main}}}
+\ll(\ln L)^{-1/4}(\ln\ln L)^{-1/2}\to0.
+\tag{II.8.18}
+\]
+
+\subsection{The shifted Landreau moment}
+
+
+For every fixed \(t\ge1\), every \(q\in\mathbb Z[i]\) with \(N(q)<\ln L\), and every \(R_0\in\mathbb Z[i]\),
+\[
+\sum_{z'\in[-L,L]^2}
+\bigl(r_2^{\mathrm{small}}(N(qz'-R_0))\bigr)^t
+\le C_tL^2\tau_{\mathbb Z}(N(q))^{36t+2}(\ln\ln L)^{O_t(1)}.
+\tag{II.8.19}
+\]
+The exponent \(36t+2\) is the Landreau packing exponent~\cite{Landreau1989}; it is not the unshifted \(t\)-moment and not \(\tau(q^2)^{18t+1}\) without the norm comparison. The bound
+\[
+\tau_{\mathbb Z[i]}(q)\le\tau_{\mathbb Z}(N(q))^2
+\tag{II.8.20}
+\]
+is used whenever a Gaussian divisor factor is converted to a rational one.
+
+\subsection{Distance count}
+
+
+Let \(T_0=(\ln L)^\varepsilon\) and \(t=\lceil10/\varepsilon\rceil\). Markov gives
+\[
+\#\{(a,b'):r_2^{\mathrm{small}}(N(qz'-R_0))>T_0\}
+\le|A|L^2(\ln L)^{-10+o(1)}
+\le|A||\widetilde B|(\ln L)^{-15/2+o(1)}=o(|A||\widetilde B|).
+\tag{II.8.21}
+\]
+For fixed \(d\in D(A,\widetilde B)\),
+\[
+q^2d=N(q(a-b'))=N(qz'-R_0),
+\tag{II.8.22}
+\]
+and the weight cancellation is
+\[
+\sum_{N(u)=q^2d}w_{\mathrm{big}}^*(u)\le r_2^{\mathrm{small}}(q^2d).
+\tag{II.8.23}
+\]
+Thus for good pairs
+\[
+\sum_{\substack{\text{good }(a,b')\\|a-b'|^2=d}}w_{\mathrm{big}}^*
+\le|\widetilde B|r_2^{\mathrm{small}}(q^2d)\le|\widetilde B|T_0.
+\tag{II.8.24}
+\]
+Each distance class carries weight at most \(|\widetilde B|T_0\); the pigeonhole therefore gives
+\[
+|D(A,\widetilde B)|\ge\frac{W_{\mathrm{good}}}{|\widetilde B|T_0}
+\ge c(\alpha,\varepsilon)\frac{L^2}{(\ln L)^{1/2+\varepsilon}}.
+\tag{II.8.25}
+\]
+This proves Theorem II.6. The constant depends on \(\alpha,\varepsilon\), not on \(B\).
+
+\subsection{Optimality}
+
+
+For \(A=B=[0,L)^2\cap\mathbb Z^2\), \(D(A,B)\) is the set of sums of two squares up to \(2L^2\). Landau--Ramanujan gives
+\[
+|D(A,B)|\asymp\frac{L^2}{\sqrt{\ln L}}.
+\tag{II.8.26}
+\]
+Hence the exponent \(1/2\) is optimal up to \(\varepsilon\). No matching upper construction is claimed for general \(B\) or for general lattices.
+
+\medskip
+
+
+\section{Corollary II.7: the sub-\texorpdfstring{\(\ln2\)}{ln 2} corollary}
+
+
+Corollary II.7 is a direct corollary of Theorem II.6. Let \(\eta\in(0,\ln2-3/5)\). Choose \(\varepsilon=1/10\), so
+\[
+\frac12+\varepsilon=\frac12+\frac1{10}=\frac35<\frac35+\eta<\ln2.
+\tag{II.9.1}
+\]
+Theorem II.6 with this \(\varepsilon\) gives
+\[
+|D(A,B)|\ge c(\alpha,1/10)\frac{L^2}{(\ln L)^{3/5}}
+\ge c(\alpha,\eta)\frac{L^2}{(\ln L)^{3/5+\eta}},
+\tag{II.9.2}
+\]
+for every \(L\ge L_0(\alpha,1/10)\) and every \(B\) with \(|B|=L^2\). The exponent \(3/5+\eta\) is strictly below \(\ln2\), which is the sub-\(\ln2\) record. Theorem II.6 is formulated for every \(B\subset\mathbb R^2\) with \(|B|=L^2\).
+
+\medskip
+
+
+\section{External inputs and effectivity}
+
+
+The following inputs are used explicitly.
+
+\begin{enumerate}
+\item \textbf{Hecke--Siegel--Walfisz and Mitsui--Fogels} for Hecke \(L\)-functions, with the classical zero-free region and exponent \(1/2\). No \(3/5\) exponent is used. The threshold is ineffective in II.1 and II.2 because of the possible Siegel zero.
+\item \textbf{Selberg--Delange/Perron and Rankin sums} for the \(\omega_1\)-Euler factors in II.3. These are effective.
+\item \textbf{Shiu's theorem} in arithmetic progressions for the sector-split sums in II.2 and II.5. It is effective.
+\item \textbf{Tur\'an--Kubilius} on the split-prime function \(\omega_1\) for the near-rational cases. The gcd factorization is essential; without it, the \(q=5^k\), \(p=(2+i)^k\) counterexample shifts the mean and empties the good set.
+\item \textbf{Landreau packing} in \(\mathbb Z[i]\) for the shifted \(t\)-moment of II.6. The exponent is \(36t+2\) after the norm comparison \(\tau_{\mathbb Z[i]}(q)\le\tau_{\mathbb Z}(N(q))^2\).
+\item \textbf{Part I engine} (Theorems I.1--I.4) for the major-arc profiles, the off-center box lemma, and the fixed bump. The parameters are exactly those of Part I.
+
+\end{enumerate}
+
+The effective theorems are II.3, II.4 and II.5, together with Corollary II.4.1. The ineffective theorems are II.1, II.2 (moderate case), and II.6 with Corollary II.7 (through Hecke--Siegel--Walfisz). The distinction is explicit; no effectivity is claimed where the Siegel zero is used.
+
+\medskip
+
+
+\section{What is not proved}
+
+
+\begin{itemize}
+\item The threshold \(L_0\) in II.1, II.2 (moderate), and II.6 is ineffective.
+\item Theorem II.6 is proved from the Part I engine and Theorem II.1 (not from the \(\ln2\) input II.5); it is not a standalone unconditional proof without Part I.
+\item The optimality \(1/2\) is proved only for \(\mathbb Z^2\) via Landau--Ramanujan; no matching upper construction is claimed for general lattices.
+\item The \(t\)-moment is used through the Landreau packing; the \(S_{\mathrm{coll}}\)-fourth-power rate is not used in this part.
+\item No pointwise polynomial-decay hypothesis, no fixed aspect-ratio shortcut below the theorem's range, no \(3/5\) Mitsui exponent, and no generic Euler-phi factor in place of \(q^2-1\).
+\item The constants in the \(O(\cdot)\)-terms are not explicit.
+
+\end{itemize}
+
+\medskip
+
+
+\section*{Appendix: theorem and parameter summary}
+
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Theorem & Setting & Bound & Effectivity \\
+\midrule
+II.1 & full grid \(G_L\), one point & \(L^2/\sqrt{\ln L}\) & ineffective (Siegel) \\
+II.2, Case 0 & irrational Gram & \(|A'|/4\) & effective \\
+II.2, Case 1 & rational thin & \(|P|/C_\Lambda\) & effective \\
+II.2, Case 2 & rational moderate & \(|P|/\sqrt{\ln|P|}\) & ineffective (Siegel) \\
+II.3 & density obstruction & \(L^2(\ln L)^{-\ln2+o(1)}\) & effective \\
+II.4/II.4.1 & dense grid \(A\), arbitrary \(b/B\) & \(L^2/(\ln L)^{\ln2+\varepsilon}\) & effective \\
+II.5 & all rank-two lattices & \(n/(\ln n)^{\ln2+\varepsilon}\) & effective \\
+II.6 & \(\mathbb Z^2\), arbitrary \(B\), \(|B|=L^2\) & \(L^2/(\ln L)^{1/2+\varepsilon}\) & via Part I; ineffective threshold \\
+II.7 & corollary of II.6 & \(L^2/(\ln L)^{3/5+\eta}\) & via II.6; ineffective threshold \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Parameter & Value \\
+\midrule
+Torus (square case) & side \(8L\) \\
+Major-arc cutoff & \(P_1=(\ln L)^{32}\) \\
+Weight threshold & \(P_1'=Y=(\ln L)^{33}\) \\
+Rough threshold & \(P_2=L^{1/10.3}\) \\
+Profile order & \(K=400\) \\
+Error exponent & \(A_0=200\) \\
+Small-arc split & \(Q_0=(\ln L)^{3/4}\) \\
+Shifted moment & \(L^2\tau_{\mathbb Z}(N(q))^{36t+2}(\ln\ln L)^{O_t(1)}\) \\
+Dual index & \(f\), not \(f^2\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\nocite{Erdos1946,Landau1908,GuthKatz2015,Mathialagan2021,CSS2014,ErdosGuy1970,Grayzel2026,Mitsui1956,Fogels1962,Hecke1918,Hecke1920,Walfisz1936,Siegel1935,Shiu1980,Selberg1954,Delange1961,Tenenbaum2015,SzemerediTrotter1983,Vaaler1985,BombieriIwaniec1986,MontgomeryVaughan2007,Landreau1989}

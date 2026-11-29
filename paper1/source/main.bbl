@@ -1,0 +1,76 @@
+\providecommand{\bysame}{\leavevmode\hbox to3em{\hrulefill}\thinspace}
+\providecommand{\MR}{\relax\ifhmode\unskip\space\fi MR }
+% \MRhref is called by the amsart/book/proc definition of \MR.
+\providecommand{\MRhref}[2]{%
+  \href{http://www.ams.org/mathscinet-getitem?mr=#1}{#2}
+}
+\providecommand{\href}[2]{#2}
+\begin{thebibliography}{10}
+
+\bibitem{BombieriIwaniec1986}
+E.~Bombieri and H.~Iwaniec, \emph{On the order of $\zeta(1/2+it)$}, Annali della Scuola Normale Superiore di Pisa, Classe di Scienze \textbf{13} (1986), no.~3, 449--472, Zbl 0615.10047; Numdam: ASNSP\_1986\_4\_13\_3\_449\_0.
+
+\bibitem{CSS2014}
+J.~Cilleruelo, M.~Sharir, and A.~Sheffer, \emph{A note on distinct distances in rectangular lattices}, Discrete Mathematics \textbf{336} (2014), 37--40, Earlier version: On lattices, distinct distances, and the Elekes--Sharir framework.
+
+\bibitem{Delange1961}
+H.~Delange, \emph{Sur les fonctions arithm{\'e}tiques multiplicatives}, Annales Scientifiques de l'{\'E}cole Normale Sup{\'e}rieure \textbf{78} (1961), no.~3, 273--304.
+
+\bibitem{Erdos1946}
+P.~Erd{\H o}s, \emph{On sets of distances of $n$ points}, American Mathematical Monthly \textbf{53} (1946), 248--250, JSTOR: 10.2307/2305092.
+
+\bibitem{ErdosGuy1970}
+P.~Erd{\H o}s and R.~K. Guy, \emph{Distinct distances between lattice points}, Elemente der Mathematik \textbf{25} (1970), 121--123.
+
+\bibitem{Fogels1962}
+E.~Fogels, \emph{On the distribution of prime ideals}, Acta Arithmetica \textbf{7} (1962), 255--269.
+
+\bibitem{Grayzel2026}
+B.~Grayzel, \emph{Solution to a problem of {E}rd{\H o}s concerning distances and points}, 2026, arXiv:2601.09102.
+
+\bibitem{GuthKatz2015}
+L.~Guth and N.~H. Katz, \emph{On the {E}rd{\H o}s distinct distances problem in the plane}, Annals of Mathematics \textbf{181} (2015), no.~1, 155--190.
+
+\bibitem{Hecke1918}
+E.~Hecke, \emph{Eine neue {A}rt von {Z}etafunktionen und ihre {B}eziehungen zur {V}erteilung der {P}rimzahlen}, Mathematische Zeitschrift \textbf{1} (1918), 357--376.
+
+\bibitem{Hecke1920}
+\bysame, \emph{Eine neue {A}rt von {Z}etafunktionen und ihre {B}eziehungen zur {V}erteilung der {P}rimzahlen ({Z}weite {M}itteilung)}, Mathematische Zeitschrift \textbf{6} (1920), 11--51.
+
+\bibitem{Landau1908}
+E.~Landau, \emph{{\"U}ber die {E}inteilung der positiven ganzen {Z}ahlen in vier {K}lassen nach der {M}indestzahl der zu ihrer additiven {Z}usammensetzung erforderlichen {Q}uadrate}, Archiv der Mathematik und Physik \textbf{13} (1908), 305--312.
+
+\bibitem{Landreau1989}
+B.~Landreau, \emph{A new proof of a theorem of van der {C}orput}, Bulletin of the London Mathematical Society \textbf{21} (1989), no.~4, 366--368.
+
+\bibitem{Mathialagan2021}
+S.~Mathialagan, \emph{On bipartite distinct distances in the plane}, Electronic Journal of Combinatorics \textbf{28} (2021), no.~4, \#P4.33.
+
+\bibitem{Mitsui1956}
+T.~Mitsui, \emph{Generalized prime number theorem}, Japanese Journal of Mathematics \textbf{26} (1956), 1--42.
+
+\bibitem{MontgomeryVaughan2007}
+H.~L. Montgomery and R.~C. Vaughan, \emph{Multiplicative number theory {I}: Classical theory}, Cambridge Studies in Advanced Mathematics, vol.~97, Cambridge University Press, 2007.
+
+\bibitem{Selberg1954}
+A.~Selberg, \emph{Note on a paper by {L}. {G}. {S}athe}, Journal of the Indian Mathematical Society \textbf{18} (1954), 83--87.
+
+\bibitem{Shiu1980}
+P.~Shiu, \emph{A {B}run--{T}itchmarsh theorem for multiplicative functions}, Journal f{\"u}r die reine und angewandte Mathematik \textbf{313} (1980), 161--170.
+
+\bibitem{Siegel1935}
+C.~L. Siegel, \emph{{\"U}ber die {K}lassenzahl quadratischer {Z}ahlk{\"o}rper}, Acta Arithmetica \textbf{1} (1935), 83--86.
+
+\bibitem{SzemerediTrotter1983}
+E.~Szemer{\'e}di and W.~T. Trotter, \emph{Extremal problems in discrete geometry}, Combinatorica \textbf{3} (1983), 381--392.
+
+\bibitem{Tenenbaum2015}
+G.~Tenenbaum, \emph{Introduction to analytic and probabilistic number theory}, 3 ed., Graduate Studies in Mathematics, vol. 163, American Mathematical Society, 2015, First edition: Cambridge Studies in Advanced Mathematics 46, Cambridge University Press, 1995.
+
+\bibitem{Vaaler1985}
+J.~D. Vaaler, \emph{Some extremal functions in {F}ourier analysis}, Bulletin of the American Mathematical Society \textbf{12} (1985), 183--216.
+
+\bibitem{Walfisz1936}
+A.~Walfisz, \emph{Zur additiven {Z}ahlentheorie {II}}, Mathematische Zeitschrift \textbf{40} (1936), 592--607.
+
+\end{thebibliography}

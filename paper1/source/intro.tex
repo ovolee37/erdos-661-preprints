@@ -1,0 +1,142 @@
+\begin{abstract}
+We study the one-sided Erd\H{o}s distinct-distance problem for dense subsets of rank-two lattices and lattice parallelograms. Let $\Lambda\subset\mathbb R^2$ be a rank-two lattice, let $P$ be a lattice box with $n=|P\cap\Lambda|$ and aspect ratio $\rho=L_2/L_1\ge1$, let $A\subseteq P\cap\Lambda$ satisfy $|A|\ge\alpha n$, and let $B\subset\mathbb R^2$ be arbitrary with $|B|=n$. The distance set is
+\[
+D(A,B):=\{\|a-b\|_2^2:\ a\in A,\ b\in B\}.
+\]
+It is a set of squared distances, not the difference set $A-B$.
+
+The central one-sided theorem, Theorem II.6, proves
+\[
+|D(A,B)|\ge c(\alpha,\varepsilon)\,\frac{L^2}{(\ln L)^{1/2+\varepsilon}}
+\]
+for $A\subseteq[0,L)^2\cap\mathbb Z^2$ with $|A|\ge\alpha L^2$ and every $B\subset\mathbb R^2$ with $|B|=L^2$. The exponent $1/2$ is optimal up to $\varepsilon$ by Landau--Ramanujan. Corollary II.7 gives the sub-$\ln2$ record
+\[
+|D(A,B)|\ge c(\alpha,\eta)\,\frac{L^2}{(\ln L)^{3/5+\eta}},
+\qquad 0<\eta<\ln2-3/5,
+\]
+with $\varepsilon=1/10$.
+
+For a general rank-two lattice, Theorem III.1 covers the rational-Gram case in three explicit regimes:
+\begin{enumerate}[label=(\roman*),leftmargin=2.4em]
+\item $\rho\le(\ln n)^{3/2-\delta}$: the $1/2+\varepsilon$ bound, reduced to the imaginary-quadratic engine of Theorem I.4; the threshold $L_0(\varepsilon,\Delta_0)$ is ineffective because of Hecke--Siegel--Walfisz.
+\item $(\ln n)^{3/2-\delta}<\rho<(\ln n)^{5/2}$: the $\ln2+\varepsilon$ bound, fully effective via Theorem II.5.
+\item $\rho\ge(\ln n)^{5/2}$: the $1/2$ bound, fully effective via Theorem III.2 and Theorem II.2; at $\rho\ge(\ln n)^3$ the stronger linear bound of Theorem II.2 applies.
+\end{enumerate}
+The irrational-Gram case is linear for every aspect ratio, with $|D(A,B)|\ge\alpha n/4$. The proof combines the one-sided theorem on $\mathbb Z^2$, a weighted polylogarithmic sieve for imaginary-quadratic orders $\mathcal O_\Delta$ with arbitrary class number $h\ge1$ and conductor $f\ge1$, and a divisor-cancellation lemma for rational denominators after reduction to the maximal order $\mathcal O_{\Delta_0}$, including $\gcd(q,f)>1$, with no $q^2$ loss. The lower-regime threshold is ineffective; the middle and upper regimes are effective.
+\end{abstract}
+
+\section*{Introduction}
+The paper is organized in three parts. Part I develops the polylogarithmic weighted engine for dense subsets of imaginary quadratic orders and proves the density thresholds, the general rectangle theorem, and the collision bound used later. Part II treats the one-sided problem on the square grid and on arbitrary rank-two lattices, including the effective $\ln2+\varepsilon$ bounds and the optimal $1/2+\varepsilon$ theorem. Part III combines these inputs into a universal rank-two lattice theorem with an explicit three-regime partition.
+
+\section*{Main results}
+\begin{center}
+{\small
+\setlength{\tabcolsep}{4pt}
+\begin{longtable}{@{}>{\raggedright\arraybackslash}p{4.3cm}>{\raggedright\arraybackslash}p{6.4cm}>{\raggedright\arraybackslash}p{3.6cm}@{}}
+\toprule
+Result & Statement & Reference\\
+\midrule
+\endhead
+Gaussian square, density $-1+\delta$ & If $\alpha\beta\ge(\ln L)^{-1+\delta}$, then every pair $A,B\subset\mathbb Z[i]$ of densities $\alpha,\beta$ satisfies $|D(A,B)|\ge c\,\max(|A|,|B|)(\ln n)^{-1/2-\varepsilon+o(1)}$ & Theorem I.1\\
+Gaussian square, density $-2+\delta$ & If $\alpha\beta\ge(\ln L)^{-2+\delta}$, then $|D(A,B)|\ge c\,\max(|A|,|B|)(\ln n)^{-1/2-\varepsilon+o(1)}$ for every such pair & Theorem I.2\\
+Maximal-order parallelogram, density $-4+\delta$ & The $Q_0$-split argument gives $|D(A,B)|\ge c\,\max(|A|,|B|)(\ln n)^{-1/2-\varepsilon+o(1)}$ under $\alpha\beta\ge(\ln L)^{-4+\delta}$ & Theorem I.3\\
+General imaginary quadratic orders & The rectangle theorem holds for every order $\mathcal O_\Delta$ with $h\ge1$ and conductor $f\ge1$, uniformly for $1\le\rho\le(\ln n)^3$ & Theorem I.4\\
+Riemann-sum collision bound & The B1 Riemann sum controls the collision sum and raises the minor-arc cap to $5/2$ & Proposition I.5\\
+One-point distances, full grid & For the full grid and every point $b$, $|D(A,\{b\})|\ge c\,L^2/\sqrt{\ln L}$ & Theorem II.1\\
+One-point distances, all lattices & The one-point bound holds for every rank-two lattice, and is linear in the irrational and thin cases & Theorem II.2\\
+Sharpness and density obstruction & The one-sided density threshold cannot be improved past the $\ln2$ barrier & Theorem II.3\\
+One-sided grid, $\ln2+\varepsilon$ & For the square grid, $|D(A,B)|\ge c\,L^2/(\ln L)^{\ln2+\varepsilon}$ & Theorem II.4\\
+All rank-two lattices, $\ln2+\varepsilon$ & The same $\ln2+\varepsilon$ bound holds effectively for every rank-two lattice & Theorem II.5\\
+Optimal one-sided $1/2+\varepsilon$ & On $\mathbb Z^2$, for every $B$ with $|B|=L^2$, $|D(A,B)|\ge c\,L^2/(\ln L)^{1/2+\varepsilon}$ & Theorem II.6\\
+Sub-$\ln2$ corollary & $|D(A,B)|\ge c\,L^2/(\ln L)^{3/5+\eta}$ for $0<\eta<\ln2-3/5$ & Corollary II.7\\
+Universal rank-two lattices & The three-regime partition covers every rational Gram matrix and every $1\le\rho<\infty$ & Theorem III.1\\
+Effective slim-strip bound & For $\rho\ge(\ln n)^{5/2}$, $|D(A,B)|\ge c\,n/\sqrt{\ln n}$ with no Siegel zero & Theorem III.2\\
+\bottomrule
+\end{longtable}
+}
+\end{center}
+
+\section*{The three parts}
+\begin{description}[leftmargin=2.0em,style=nextline]
+\item[Part I.] The polylogarithmic weighted engine. It proves the density thresholds of Theorems I.1--I.3, the general order and rectangle theorem of Theorem I.4, and the Riemann-sum collision bound of Proposition I.5. The maximal-order reduction to $\mathcal O_{\Delta_0}$ is uniform in the class number and the conductor.
+\item[Part II.] The one-sided theory. It contains the one-point bounds of Theorems II.1--II.2, the sharpness result of Theorem II.3, the effective $\ln2+\varepsilon$ theorems of Theorems II.4--II.5, the optimal $1/2+\varepsilon$ theorem of Theorem II.6, and the sub-$\ln2$ corollary of Corollary II.7. Theorems II.1--II.3 assemble the self-contained foundational one-point, concyclicity/B\'ezout, and Erd\H{o}s--Kac/Rankin baselines needed for the new one-sided theorems II.4--II.6 and III.1; classical concyclicity and Erd\H{o}s--Kac/Rankin ingredients are not claimed as new breakthroughs.
+\item[Part III.] The universal rank-two lattice theorem. Theorem III.1 assembles the three regimes, and Theorem III.2 supplies the effective slim-strip bound for the upper range. The irrational-Gram case is linear for every $\rho$.
+\end{description}
+
+\section*{Three-regime partition}
+For rational Gram matrices and a lattice box with $n=|P\cap\Lambda|$, $\rho=L_2/L_1\ge1$:
+\begin{center}
+{\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{4.2cm}>{\raggedright\arraybackslash}p{4.0cm}>{\raggedright\arraybackslash}p{3.5cm}>{\raggedright\arraybackslash}p{2.6cm}@{}}
+\toprule
+Regime & Range of $\rho$ & Bound & Effectivity\\
+\midrule
+Lower & $\rho\le(\ln n)^{3/2-\delta}$ & $1/2+\varepsilon$ & Ineffective threshold $L_0(\varepsilon,\Delta_0)$\\
+Middle & $(\ln n)^{3/2-\delta}<\rho<(\ln n)^{5/2}$ & $\ln2+\varepsilon$ & Fully effective\\
+Upper & $\rho\ge(\ln n)^{5/2}$ & $1/2$ & Fully effective\\
+\bottomrule
+\end{tabular}
+}
+\end{center}
+The lower regime is reduced to the engine of Theorem I.4; its threshold is ineffective because of Hecke--Siegel--Walfisz. The middle band is effective at the $\ln2$ level via Theorem II.5; its optimal $1/2$ exponent remains open. The upper regime is effective via Theorem III.2 and Theorem II.2; at $\rho\ge(\ln n)^3$ the stronger linear bound of Theorem II.2 applies. The irrational-Gram case is linear for every $\rho$, with $|D(A,B)|\ge\alpha n/4$.
+
+\section*{Dependency graph}
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners=2pt, align=center, font=\scriptsize,
+              inner sep=3pt, minimum height=7mm, text width=2.35cm},
+  arr/.style={-{Latex[length=2mm]}, semithick},
+  lab/.style={font=\scriptsize, text=black!70}
+]
+\node[box, fill=blue!8]   (T11)  at (1.2,10.0) {\textbf{I.1}\\ density $-1+\delta$};
+\node[box, fill=blue!8]   (T12)  at (4.0,10.0) {\textbf{I.2}\\ density $-2+\delta$};
+\node[box, fill=blue!8]   (T13)  at (6.8,10.0) {\textbf{I.3}\\ density $-4+\delta$};
+\node[box, fill=blue!8]   (T15)  at (9.6,10.0) {\textbf{I.5}\\ collision bound};
+\node[box, fill=blue!8]   (T14)  at (4.0,8.2)  {\textbf{I.4}\\ general orders};
+\node[box, fill=green!8]  (T21)  at (1.2,5.8)  {\textbf{II.1}\\ grid one-point};
+\node[box, fill=green!8]  (T22)  at (3.6,5.8)  {\textbf{II.2}\\ all lattices};
+\node[box, fill=green!8]  (T23)  at (6.0,5.8)  {\textbf{II.3}\\ sharpness};
+\node[box, fill=green!8]  (T24)  at (8.4,5.8)  {\textbf{II.4}\\ grid $\ln2+\varepsilon$};
+\node[box, fill=green!8]  (T25)  at (10.8,5.8) {\textbf{II.5}\\ all lattices};
+\node[box, fill=green!8]  (T26)  at (6.0,4.0)  {\textbf{II.6}\\ optimal $1/2+\varepsilon$};
+\node[box, fill=green!8]  (T27)  at (8.4,4.0)  {\textbf{II.7}\\ $3/5+\eta<\ln2$};
+\node[box, fill=orange!12] (T32)  at (3.6,1.8)  {\textbf{III.2}\\ slim strip};
+\node[box, fill=orange!12] (T31)  at (6.0,0.0)  {\textbf{III.1}\\ three regimes};
+\draw[arr] (T11) -- (T12);
+\draw[arr] (T12) -- (T13);
+\draw[arr] (T11) to[bend left=18] (T14);
+\draw[arr] (T12) -- (T14);
+\draw[arr] (T13) to[bend right=18] (T14);
+\draw[arr] (T15) to[bend right=10] (T14);
+\draw[arr] (T21) -- (T24);
+\draw[arr] (T21) to[bend left=10] (T25);
+\draw[arr] (T24) -- (T25);
+\draw[arr] (T21) to[bend right=24] (T26);
+\draw[arr] (T12) to[bend right=10] (T26);
+\draw[arr] (T13) to[bend left=14] (T26);
+\draw[arr] (T26) -- (T27);
+\draw[arr] (T22) -- (T32);
+\draw[arr] (T26) -- (T31);
+\draw[arr] (T25) to[bend left=10] (T31);
+\draw[arr] (T32) -- (T31);
+\draw[arr] (T14) to[bend right=16] (T31);
+\draw[arr] (T22) to[bend left=26] (T31);
+\node[lab, anchor=west] at (-2.1,10.0) {\textbf{Part I}};
+\node[lab, anchor=west] at (-2.1,5.8) {\textbf{Part II}};
+\node[lab, anchor=west] at (-2.1,0.9) {\textbf{Part III}};
+\end{tikzpicture}
+\caption{Dependency graph of the main results. Part I (blue), Part II (green), and Part III (orange). Theorem II.1 is self-contained, and Corollary II.7 is a direct consequence of Theorem II.6.}
+\label{fig:dependency}
+\end{figure}
+
+\section*{Open problems and caveats}
+\begin{enumerate}[leftmargin=2.0em]
+\item \textbf{Lower-regime effectivity.} The range $\rho\le(\ln n)^{3/2-\delta}$ rests on the engine of Theorem I.4. Its threshold $L_0(\varepsilon,\Delta_0)$ is ineffective because of Hecke--Siegel--Walfisz for Hecke $L$-functions in ray and ideal classes. The ineffectivity is inherited from the analytic input; it is not a gap in the argument.
+\item \textbf{Middle regime.} The range $(\ln n)^{3/2-\delta}<\rho<(\ln n)^{5/2}$ is effective at the $\ln2+\varepsilon$ level via Theorem II.5. The optimal $1/2$ exponent in this band remains open.
+\item \textbf{Optimality.} The exponent $1/2$ is optimal up to $\varepsilon$ for $\Lambda=\mathbb Z^2$ by Landau--Ramanujan. For a general lattice only the lower bound is proved; no matching upper construction is claimed.
+\item \textbf{General problem.} The original Erd\H{o}s \#661 problem for arbitrary $n$-point sets in $\mathbb R^2$ remains open. The paper proves one-sided and density-restricted theorems; it does not solve the general problem.
+\item \textbf{External inputs.} Hecke--Siegel--Walfisz, class-group equidistribution, the prime ideal theorem in arithmetic progressions, the Selberg--Delange method, Shiu's bound, and the Szemer\'edi--Trotter theorem are cited, not reproved.
+\item \textbf{Lean.} Paper 1 is paper-level and contains no formalization. The companion Paper 2 includes a Lean 4 verification of algebraic and combinatorial cores; the analytic inputs are not formalized.
+\end{enumerate}

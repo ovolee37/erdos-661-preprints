@@ -1,0 +1,629 @@
+\part{Universal Rank-Two Lattices and the Three-Regime Partition}
+
+\setcounter{section}{0}
+
+\section*{Abstract}
+
+
+We prove a one-sided distinct-distance theorem for dense subsets of arbitrary rank-two lattices and lattice parallelograms. Let \(\Lambda\subset\mathbb R^2\) be a rank-two lattice, let \(P\) be a lattice parallelogram with \(n=L_1L_2=|P|\) and aspect ratio \(\rho=L_2/L_1\), let \(A\subseteq P\) satisfy \(|A|\ge\alpha n\), and let \(B\subset\mathbb R^2\) be arbitrary with \(|B|=n\). If the Gram matrix of \(\Lambda\) is irrational, then \(|D(A,B)|\ge|A|/4\) for every \(\rho\). If the Gram matrix is rational, the full range of \(\rho\) is covered by three regimes. For \(\rho\ge(\ln n)^{5/2}\) we prove \(|D(A,B)|\ge c\,n/\sqrt{\ln n}\) fully effectively, by the slim-strip theorem and the slim energy bound of Theorem II.2; no Siegel zero and no Hecke theory enter. For \((\ln n)^{3/2-\delta}<\rho<(\ln n)^{5/2}\) we prove the effective bound \(|D(A,B)|\ge c\,n/(\ln n)^{\ln2+\varepsilon}\) by Theorem II.5, via the maximal-order Tur\'an--Kubilius truncation. For \(\rho\le(\ln n)^{3/2-\delta}\) we prove \(|D(A,B)|\ge c\,n/(\ln n)^{1/2+\varepsilon}\) from the imaginary-quadratic engine of Part I; the threshold is ineffective because of Hecke--Siegel--Walfisz~\cite{Hecke1918,Hecke1920,Walfisz1936,Siegel1935}. The exponent \(1/2\) is optimal for \(\Lambda=\mathbb Z^2\) up to \(\varepsilon\). The proof separates the three regimes cleanly: only the lower regime inherits Hecke--Siegel--Walfisz; the upper and middle regimes are effective.
+
+\section{Introduction and statement of results}
+
+
+Let \(\Lambda=\mathbb Z v_1\oplus\mathbb Z v_2\subset\mathbb R^2\) be a rank-two lattice with Gram form
+\[
+G(x,y)=A x^2+2Bxy+Cy^2,\qquad
+A=|v_1|^2,\quad B=v_1\cdot v_2,\quad C=|v_2|^2,
+\tag{III.1.1}
+\]
+and discriminant
+\[
+\Delta=4(B^2-AC)=f^2\Delta_0<0,
+\tag{III.1.2}
+\]
+with \(\Delta_0\) fundamental and \(f\ge1\) the conductor. Let
+\[
+P=\{x v_1+y v_2:\ 0\le x<L_1,\ 0\le y<L_2\},\qquad L_1\le L_2,
+\tag{III.1.3}
+\]
+be a lattice box, with \(n=|P|=L_1L_2\) and \(\rho=L_2/L_1\ge1\). For a finite set \(X\) and a point \(y\), write \(D(X,\{y\})=\{|x-y|^2:x\in X\}\), and for finite \(X,Y\) write \(D(X,Y)=\{|x-y|^2:x\in X,\ y\in Y\}\). The one-sided problem asks for a lower bound on \(|D(A,B)|\) when \(A\) is dense in \(P\) and \(B\) is arbitrary of size \(n\).
+
+\begin{theorem*}[Theorem III.1 (three regimes for rank-two lattices)]
+Let \(\alpha>0\), let \(A\subseteq P\) with \(|A|\ge\alpha n\), and let \(B\subset\mathbb R^2\) be arbitrary with \(|B|=n\).
+
+\begin{enumerate}
+\item \textbf{(Irrational Gram matrix.)} If \(\dim_{\mathbb Q}\operatorname{span}(A,2B,C)\ge2\), then, for every \(\rho\),
+\[
+|D(A,B)|\ge\frac{|A|}{4}\ge\frac{\alpha n}{4}.
+\tag{III.1.4}
+\]
+\item \textbf{(Upper regime.)} If \(A,B,C\in\mathbb Q\) and \(\rho\ge(\ln n)^{5/2}\), then
+\[
+|D(A,B)|\ge c(\Lambda,\alpha)\frac{n}{(\ln n)^{1/2}}.
+\tag{III.1.5}
+\]
+The proof is fully effective: the slim-strip theorem covers \((\ln n)^{5/2}\le\rho\le(\ln n)^3\), and Theorem II.2, Case 1, covers \(\rho\ge(\ln n)^3\). For \(\rho\ge(\ln n)^3\) the stronger bound \(c(\Lambda,\alpha)n\) holds.
+\item \textbf{(Lower regime.)} If \(A,B,C\in\mathbb Q\) and \(\rho\le(\ln n)^{3/2-\delta}\), then for every \(\varepsilon>0\),
+\[
+|D(A,B)|\ge c(\Lambda,\alpha,\varepsilon,\delta)\frac{n}{(\ln n)^{1/2+\varepsilon}}.
+\tag{III.1.6}
+\]
+The constant depends on \(\Lambda,\alpha,\varepsilon,\delta\); the threshold \(n_0(\Lambda,\alpha,\varepsilon,\delta)\) is ineffective because of Hecke--Siegel--Walfisz. The proof is obtained from the imaginary-quadratic engine of Part I (interface in \S2 below).
+\item \textbf{(Middle band.)} If \(A,B,C\in\mathbb Q\) and \((\ln n)^{3/2-\delta}<\rho<(\ln n)^{5/2}\), then
+\[
+|D(A,B)|\ge c(\Lambda,\alpha,\varepsilon)\frac{n}{(\ln n)^{\ln2+\varepsilon}}.
+\tag{III.1.7}
+\]
+The proof is fully effective (Theorem II.5). The intermediate band \((3/2-\delta,5/2)\) is therefore effective at the \(\ln2\) level; the optimal exponent \(1/2\) there is open.
+\item \textbf{(Optimality.)} For \(\Lambda=\mathbb Z^2\) and \(A=B=[0,L)^2\cap\mathbb Z^2\),
+\[
+|D(A,B)|\asymp\frac{L^2}{\sqrt{\ln L}}
+\tag{III.1.8}
+\]
+by Landau--Ramanujan~\cite{Landau1908}, so the exponent \(1/2\) in (III.1.6) is optimal up to \(\varepsilon\). For a general lattice only the lower bound is proved here; no matching upper construction is claimed.
+
+\end{enumerate}
+
+\end{theorem*}
+
+\begin{remark*}[Remark III.1.1 (regime coverage)]
+Statements 3, 4 and 2 partition \(1\le\rho\) without gaps:
+\[
+\rho\le(\ln n)^{3/2-\delta}\quad\text{(ineffective, }1/2+\varepsilon\text{)},
+\tag{III.1.9}
+\]
+\[
+(\ln n)^{3/2-\delta}<\rho<(\ln n)^{5/2}\quad\text{(effective, }\ln2+\varepsilon\text{)},
+\tag{III.1.10}
+\]
+\[
+\rho\ge(\ln n)^{5/2}\quad\text{(effective, }1/2\text{)}.
+\tag{III.1.11}
+\]
+The middle band is therefore effective at the \(\ln2\) level. The only ineffective statement is (III.1.6).
+
+\end{remark*}
+
+\begin{remark*}[Remark III.1.2 (two-sided versus one-sided)]
+Part I proves a two-sided theorem: if both \(A\) and \(B\) have positive densities \(\alpha,\beta\) with \(\alpha\beta\ge(\ln n)^{-4+\delta}\), then
+\[
+|D(A,B)|\ge c\max(|A|,|B|)(\ln n)^{-1/2-\varepsilon+o(1)}
+\tag{III.1.12}
+\]
+for every \(1\le\rho\le(\ln n)^3\), with no aspect-ratio loss. In the one-sided problem \(B\) is arbitrary, and the pigeonhole only produces a cell of density \(\tilde\beta\ge c/[\rho(\ln n)^{5/2}]\). The factor \(\rho^{1/2}\) enters the large-sieve term, which is why the one-sided theorem stops at \(\rho\le(\ln n)^{3/2-\delta}\). The two statements are consistent; the difference is the density of \(B\), not the engine.
+
+\end{remark*}
+
+\section{The Part I engine interface, exactly}
+
+
+Part I is the imaginary-quadratic engine for the maximal order \(\mathcal O_{\Delta_0}\). We use its interface contract verbatim. The contract is stated in the application normalization
+\[
+P_{\mathrm{tor},1}=8L_1,\qquad P_{\mathrm{tor},2}=8L_2,\qquad
+n=L_1L_2,\qquad \rho=L_2/L_1.
+\tag{III.2.1}
+\]
+The engine is internally formulated on the anisotropic torus; the contract guarantees the outputs (E1)--(E7) in this normalization. In particular \(n=L_1L_2\), not \(L_2^2\); all \(L_2\) powers below refer to the application \(L_2\).
+
+\textbf{Parameters (exact).}
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{@{}ll@{}}
+\toprule
+Parameter & Value \\
+\midrule
+Anisotropic torus & \(P_{\mathrm{tor},1}=8L_1\), \(P_{\mathrm{tor},2}=8L_2\) \\
+Major-arc / annulus bound & \(P_1=(\ln L_2)^{32}\) \\
+Smooth threshold & \(P_1'=Y=(\ln L_2)^{33}\) \\
+Rough threshold & \(P_2=L_2^{1/10.3}\) \\
+Shell width & \(\eta=(\ln L_2)^{-4}\) \\
+Major-arc width & \(\eta_0=P_1'/L_2\) \\
+Profile cutoff & \(K=400\) \\
+Error constant & \(A_0=200\) \\
+Smooth factors & \(k\le20\) \\
+Box count & \(n=L_1L_2\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+The following interface items are quoted from Part I. Item (E7) is proved in \S3 below.
+
+\textbf{(E1) Weight and density.} For the ideal weight \(w_{\mathrm{big}}\) on \(\mathcal O_{\Delta_0}\),
+\[
+D_{\mathrm{big}}^*(Q)\asymp\left(\frac{\ln P_1}{\ln Q}\right)^{1/2},
+\qquad
+\frac{D_{\mathrm{comp}}}{D_{\mathrm{big}}}
+=O\left(\sqrt{\frac{\ln\ln Q}{\ln Q}}\right),
+\tag{III.2.2}
+\]
+uniformly in \(\mathrm{Cl}(\Delta_0)\) and \(f\); the local factors at \(p\mid f\) are \(O(1)\).
+
+\textbf{(E2) Off-center profiles.} For
+\[
+Q=-R_0+(-qL_1,qL_1)\times(-qL_2,qL_2)
+\tag{III.2.3}
+\]
+and
+\[
+w_0=\left(\frac{R_{0,1}}{qL_1},\frac{R_{0,2}}{qL_2}\right),
+\tag{III.2.4}
+\]
+define
+\[
+\psi_{0,Q}(w)=\psi(w)\bigl(1-\psi_{\mathrm{inner}}((\ln L_2)^{10}(w-w_0))\bigr),
+\tag{III.2.5}
+\]
+\[
+\psi_{j,Q}(w)=\psi_{0,Q}(w)\left(\ln\frac{|w-w_0|}{|w_0|+3}\right)^j,
+\qquad
+\Phi_{j,Q}=\frac{\psi_{j,Q}}{C_{\psi,Q}},
+\quad
+C_{\psi,Q}=\int\psi_{0,Q},
+\tag{III.2.6}
+\]
+for \(0\le j\le K=400\). Then
+\[
+\|\hat\Phi_{j,Q}\|_{L^1}\ll_j(\ln\ln n)^{j+1},
+\qquad
+\sum_{k\in\mathbb Z^2}|\hat\Phi_{j,Q}(k/8)|\ll_j(\ln\ln n)^{j+1},
+\tag{III.2.7}
+\]
+and the Schwartz tails are \(O_M((\ln L_2)^{-100})\) for \(|u|>(\ln L_2)^{33}\). There is no pointwise polynomial-decay hypothesis; the profiles are used through their \(L^1\) norms and the anisotropic scaling \((L_1\beta_1,L_2\beta_2)\).
+
+\textbf{(E3a) Major arc \(\mathfrak q=(1)\).} For \(|\beta|\le\eta_0\),
+\[
+\bigl|\hat w_{\mathrm{big}}^*(\beta)
+-\hat w_{\mathrm{big}}^*(0)\hat\Phi_0(L_1\beta_1,L_2\beta_2)\bigr|
+\le O\bigl(D_{\mathrm{big}}^*n(\ln\ln n)/\ln n\bigr)
++O_A(n(\ln n)^{-A}).
+\tag{III.2.8}
+\]
+Here
+\[
+\hat w_{\mathrm{big}}^*(0)=\hat w_{\mathrm{big}}(0)-\hat w_{\mathrm{comp}}(0)
+=\bigl(1-O(\sqrt{(\ln\ln n)/\ln n})\bigr)\hat w_{\mathrm{big}}(0).
+\tag{III.2.9}
+\]
+The estimate (III.2.8) is used only at \(\beta=0\), or after integration over \(|\beta|\le\eta_0\), where the radial term is \(o(D_{\mathrm{big}}^*n)\).
+
+\textbf{(E3b) Major arcs \(2\le N(\mathfrak q)\le2P_1'\).} For \(\gcd_{\mathcal O_{\Delta_0}}(\mathfrak a,\mathfrak q)=1\) and \(|\beta|\le\eta_0\),
+\[
+\bigl|\hat w_{\mathrm{comp}}(\mathfrak a/\mathfrak q+\beta)\bigr|
++\bigl|\hat w_{\mathrm{big}}(\mathfrak a/\mathfrak q+\beta)\bigr|
+\le C\hat w_{\mathrm{big}}(0)\tau(\mathfrak q)(\ln\ln n)^{O(1)}
+\frac{\ln N(\mathfrak q)}{N(\mathfrak q)\ln n}
++O\bigl(ne^{-c\ln n/\ln\ln n}\bigr).
+\tag{III.2.10}
+\]
+There is no \(-\hat w_{\mathrm{big}}(0)\hat\Phi_0\)-term in (III.2.10); the profile cancellation is exclusively the central case \(\mathfrak q=(1)\) in (III.2.8).
+
+\textbf{(E4) Minor arcs.} For \(\xi\) in the minor arcs,
+\[
+S_j\ll n(\ln n)^{-13},
+\qquad
+S_{\mathrm{coll}}\ll\frac{n\eta}{\ln P_1}
+=\frac{n}{(\ln n)^4\ln\ln n},
+\tag{III.2.11}
+\]
+hence
+\[
+\sup|\hat w_{\mathrm{big}}^*|\ll n(\ln n)^{-4+o(1)}.
+\tag{III.2.12}
+\]
+The shell-count times maximal-term bookkeeping is too lossy by \((\ln n)/\ln\ln n\); the Riemann-sum argument is used instead.
+
+\textbf{(E5) Shifted Landreau moment.} For fixed \(t\ge1\), \(N(q)<\ln n\), and \(R_0\in\mathcal O_{\Delta_0}\),
+\[
+\sum_{z\in[-L_1,L_1]\times[-L_2,L_2]\cap\mathcal O_{\Delta_0}}
+\bigl(r_2^{\mathrm{small}}(N(qz-R_0))\bigr)^t
+\le C_t n\,\tau_{\mathcal O_0}(q\mathcal O_0)^{18t+1}(\ln\ln n)^{O_t(1)}
+\tag{III.2.13}
+\]
+and
+\[
+\le C_t n\,\tau_{\mathbb Z}(N(q))^{36t+2}(\ln\ln n)^{O_t(1)}.
+\tag{III.2.14}
+\]
+The proof is the Landreau packing~\cite{Landreau1989} in \(\mathcal O_{\Delta_0}\); class representatives do not enter, because the norm is class-independent. This is the shifted moment; the unshifted moment is not used.
+
+\textbf{(E6) Tur\'an--Kubilius distribution.} For \(q<(\ln L_2)^\theta\), \(p\in\mathbb Z^2\), and \(\gcd(p_1,p_2,q)=1\), the distribution of \(\Omega_{\Delta_0}(N(J_a))\) from Theorem II.5 is available, with
+\[
+E=\ln\ln|P|+o(\ln\ln|P|),
+\qquad
+\mathrm{Var}=O(\ln\ln|P|).
+\tag{III.2.15}
+\]
+
+\textbf{(E7) Divisor cancellation.} Lemma III.3.1 in \S3, proved in \(\mathcal O_{\Delta_0}\), with the explicit major-arc hypothesis (M).
+
+\section{Divisor cancellation in the maximal order \texorpdfstring{\(\mathcal O_{\Delta_0}\)}{O-Delta0}}
+
+
+\textbf{Major-arc hypothesis (M).} Let \(w\) be a weight with \(|\hat w(\eta)|\le W_0\) for all \(\eta\), and for every major-arc frequency \(\eta=b/\mathfrak q\) with \(\gcd_{\mathcal O_{\Delta_0}}(b,\mathfrak q)=1\) and \(2\le N(\mathfrak q)\le2P_1'\), suppose
+\[
+|\hat w(b/\mathfrak q)|
+\le W_0\,\tau_{\mathcal O_{\Delta_0}}(\mathfrak q)(\ln\ln n)^{O(1)}
+\frac{\ln N(\mathfrak q)}{N(\mathfrak q)\ln n}.
+\tag{III.3.1}
+\]
+This is exactly (E3b). The hypothesis is part of the lemma; it is not implicit.
+
+\begin{lemma*}[Lemma III.3.1 (divisor cancellation)]
+Let \(q\in\mathbb Z_{\ge1}\), \(q<(\ln n)^{1/2}\), let \(\mathfrak q'\subset\mathcal O_{\Delta_0}\) be a general ideal (not necessarily principal when \(h>1\)), let \(a\in\mathcal O_{\Delta_0}\) with \(\gcd_{\mathcal O_{\Delta_0}}(a,\mathfrak q')=1\), and let \(N(\mathfrak q')\le P_1=(\ln L_2)^{32}\). Let \(w\) be a weight satisfying (M). Then
+\[
+\frac1{q^2}\sum_{c\in\mathcal O_{\Delta_0}/q\mathcal O_{\Delta_0}}
+\left|\hat w\left(\frac{a+c\mathfrak q'}{q\mathfrak q'}\right)\right|
+\le\frac{W_0}{q^2}\,
+\tau_{\mathcal O_{\Delta_0}}(q)^2\tau(\mathfrak q')(\ln\ln n)^{O(1)}
+\frac1{N(\mathfrak q')\ln n}.
+\tag{III.3.2}
+\]
+In particular no factor \(q^2\) is lost, and \(\mathfrak q'\) remains un-reduced; in the engine regime \(\tau(q)^2\tau(\mathfrak q')=(\ln n)^{o(1)}\).
+
+\end{lemma*}
+
+\begin{proof}
+Everything is done in the maximal order \(\mathcal O_{\Delta_0}\), which is a Dedekind domain. The ideal \(q\mathcal O_{\Delta_0}\) is invertible, and the additive quotient \(\mathcal O_{\Delta_0}/q\mathcal O_{\Delta_0}\) has exactly \(q^2\) elements, also when \(q\) shares primes with the conductor \(f\) (the conductor does not enter the quotient). The character orthogonality runs over these \(q^2\) classes.
+
+For \(c\in\mathcal O_{\Delta_0}/q\mathcal O_{\Delta_0}\), let
+\[
+\mathfrak d=\mathfrak d(c)
+=\gcd_{\mathcal O_{\Delta_0}}(a+c\mathfrak q',q\mathcal O_{\Delta_0});
+\tag{III.3.3}
+\]
+this is an integral ideal divisor of \(q\mathcal O_{\Delta_0}\). Since \(\gcd(a,\mathfrak q')=1\), every prime ideal \(\mathfrak p\mid\mathfrak d\) is coprime to \(\mathfrak q'\): if \(\mathfrak p\mid a+c\mathfrak q'\) and \(\mathfrak p\mid\mathfrak q'\), then \(\mathfrak p\mid a\), a contradiction. Hence \(\gcd(\mathfrak d,\mathfrak q')=1\). The number of \(c\) with a fixed \(\mathfrak d\) is at most \(q^2/N(\mathfrak d)\): the condition \(\mathfrak d\mid a+c\mathfrak q'\) cuts out \(N(\mathfrak d)\) residue classes modulo \(\mathfrak d\), and \(\mathfrak q'\) is invertible modulo \(\mathfrak d\).
+
+The reduced denominator of
+\[
+\eta_c=\frac{a+c\mathfrak q'}{q\mathfrak q'}
+\tag{III.3.4}
+\]
+is
+\[
+q_{\mathrm{red}}=\frac{q\mathcal O_{\Delta_0}}{\mathfrak d}\,\mathfrak q',
+\qquad
+N(q_{\mathrm{red}})=\frac{q^2}{N(\mathfrak d)}N(\mathfrak q')
+\le q^2N(\mathfrak q')<(\ln n)P_1\le2(\ln L_2)^{33}=2P_1'.
+\tag{III.3.5}
+\]
+Because \(\gcd(\mathfrak d,\mathfrak q')=1\), the factor \(\mathfrak q'\) is not reduced. Hypothesis (III.3.1), which holds up to \(2P_1'\), therefore applies to \(\eta_c\):
+\[
+|\hat w(\eta_c)|
+\le W_0\,\tau(q_{\mathrm{red}})(\ln\ln n)^{O(1)}
+\frac{\ln N(q_{\mathrm{red}})}{N(q_{\mathrm{red}})\ln n}.
+\tag{III.3.6}
+\]
+With \(\tau(q_{\mathrm{red}})\le\tau(q\mathcal O_{\Delta_0}/\mathfrak d)\tau(\mathfrak q')\) and \(\ln N(q_{\mathrm{red}})\le\ln(2P_1')+O(1)=O(\ln\ln L_2)\), the contribution for fixed \(\mathfrak d\) is at most
+\[
+\frac{q^2/N(\mathfrak d)}{q^2}\,|\hat w(\eta_c)|
+\le\frac{W_0\,\tau(q\mathcal O_{\Delta_0}/\mathfrak d)\tau(\mathfrak q')(\ln\ln n)^{O(1)}}{q^2N(\mathfrak q')\ln n}.
+\tag{III.3.7}
+\]
+Summing over the ideal divisors \(\mathfrak d\mid q\mathcal O_{\Delta_0}\) and using
+\[
+\sum_{\mathfrak d\mid q\mathcal O_{\Delta_0}}\tau(q\mathcal O_{\Delta_0}/\mathfrak d)
+=\sum_{\mathfrak e\mid q\mathcal O_{\Delta_0}}\tau(\mathfrak e)
+\le\tau(q\mathcal O_{\Delta_0})^2
+\tag{III.3.8}
+\]
+(the identity for \(q\mathcal O_{\Delta_0}=\prod\mathfrak p^{e_{\mathfrak p}}\) is
+\(\prod\sum_{j=0}^{e_{\mathfrak p}}(j+1)=\prod(e_{\mathfrak p}+1)(e_{\mathfrak p}+2)/2\le\tau(q\mathcal O_{\Delta_0})^2\)) proves (III.3.2).
+
+\end{proof}
+
+\begin{remark*}[Remark III.3.1 (why \(\mathcal O_\Delta\) does not suffice)]
+For \(f>1\) the order \(\mathcal O_\Delta=\mathbb Z+f\mathcal O_{\Delta_0}\) is not a Dedekind domain. The ideal \(I=(2,2i)\) in \(\mathbb Z+2i\mathbb Z\) is not invertible (\(I^2=2I\subsetneq2\mathcal O_\Delta\)), and the quotient \(q\mathcal O_\Delta/\mathfrak d\) as well as the norm formula \(N(q\mathcal O_\Delta/\mathfrak d)=q^2/N(\mathfrak d)\) are not defined. Lemma III.3.1 is therefore stated and proved only in \(\mathcal O_{\Delta_0}\); the application to \(\mathcal O_\Delta\) goes through the conductor elimination \(\mathcal O_\Delta\subset\mathcal O_{\Delta_0}\) (index \(f\)) and the maximal-order injection of Theorem II.5.
+
+\end{remark*}
+
+\section{The lower regime: \texorpdfstring{\(\rho\le(\ln n)^{3/2-\delta}\)}{lower regime}}
+
+
+Assume \(A,B,C\in\mathbb Q\) and \(\rho\le(\ln n)^{3/2-\delta}\). We transfer the proof of Theorem II.6 with the engine of Part I.
+
+\textbf{Step 1: reduction to \(B\subseteq R_P(1/2)\).} If \(b\notin\mathbb Q^2\), Theorem II.2 gives \(|D(A,\{b\})|\ge|A|/2\). If \(b=p/q\) with \(q\ge(\ln n)^{1/2}\), or if \(|\beta|_G\ge L_2(\ln n)^{1/2}\), the energy bounds of Theorem II.2 give \(E(b;P)\le Cn(\ln n)^{1/2}\); Cauchy--Schwarz gives
+\[
+|D(A,\{b\})|\ge\frac{\alpha^2n}{C(\ln n)^{1/2}}.
+\tag{III.4.1}
+\]
+Both parts use only Theorem II.2, not the engine.
+
+Let \(B\subseteq R_P(1/2)\). Write
+\[
+b=t_0+\frac{r_0}{q}+\tilde b
+\tag{III.4.2}
+\]
+with \(q<(\ln n)^{1/2}\), \(r_0/q\in[0,1)^2\), and \(\tilde b\in P\cap\Lambda\). The number of \((q,r_0)\) pairs is \(O((\ln n)^{3/2})\); the ball \(|\beta|_G<L_2(\ln n)^{1/2}\) is covered by \(\asymp\rho\ln n\) boxes of the shape \(P\). Hence some cell \(\widetilde B\) satisfies
+\[
+|\widetilde B|\ge\frac{cn}{\rho(\ln n)^{5/2}},
+\qquad
+\tilde\beta\ge\frac{c}{\rho(\ln n)^{5/2}}.
+\tag{III.4.3}
+\]
+
+\textbf{Step 2: density and minor-arc conditions.} The engine requires
+\[
+\alpha\tilde\beta\ge(\ln n)^{-4+\delta_D},
+\tag{III.4.4}
+\]
+which with the cell bound is
+\[
+\rho\le c(\ln n)^{3/2-\delta_D}.
+\tag{III.4.5}
+\]
+For \(\rho\le(\ln n)^{3/2-\delta}\) and \(\delta_D=\delta\) this holds. By (E4) the relative minor-arc supremum is
+\[
+\frac{\sup|\hat F|}{\hat F(0)}
+\le q^2\frac{\sup|\hat w_Q|}{W_0}
+\ll(\ln n)^{-5/2+o(1)},
+\tag{III.4.6}
+\]
+because \(q^2<\ln n\) and \(\sup|\hat w_Q|/W_0\ll(\ln n)^{-7/2+o(1)}\). With the large-sieve factor
+\[
+\frac1{\sqrt{\alpha\tilde\beta}}\le\frac{\rho^{1/2}(\ln n)^{5/4}}{\sqrt\alpha},
+\tag{III.4.7}
+\]
+the relative minor-arc error is
+\[
+\ll\rho^{1/2}(\ln n)^{-5/4+o(1)}.
+\tag{III.4.8}
+\]
+For \(\rho\le(\ln n)^{3/2-\delta}\) this is
+\[
+\ll(\ln n)^{3/4-\delta/2-5/4+o(1)}
+=(\ln n)^{-1/2-\delta/2+o(1)}=o(1).
+\tag{III.4.9}
+\]
+The minor arc is therefore no longer the bottleneck; the density condition is binding.
+
+\textbf{Step 3: major arcs and distance count.} The small major arcs \(2\le N(\mathfrak q)\le Q_0=(\ln n)^{1-\delta/4}\) and the large ones \(Q_0<N(\mathfrak q)\le P_1\) are treated as in the engine proof. The small arcs contribute
+\[
+O\bigl(Q_0(\ln Q_0)^{O(1)}/\ln n\bigr)
+=O\bigl((\ln n)^{-\delta/4}(\ln\ln n)^{O(1)}\bigr),
+\tag{III.4.10}
+\]
+and the large arcs contribute
+\[
+O\bigl((\ln n)^{-\delta/4+o(1)}\bigr).
+\tag{III.4.11}
+\]
+The distance count (E5)/(E6) gives
+\[
+W_{\mathrm{good}}=(1-o(1))W_{\mathrm{main}},
+\qquad
+W_{\mathrm{main}}:=D_{\mathrm{big}}^*(Q)|A||\widetilde B|,
+\tag{III.4.12}
+\]
+and
+\[
+|D(A,\widetilde B)|\ge\frac{c_\varepsilon|A|D_{\mathrm{big}}^*}{(\ln n)^\varepsilon}
+\ge c(\Lambda,\alpha,\varepsilon,\delta)\frac{n}{(\ln n)^{1/2+\varepsilon}}.
+\tag{III.4.13}
+\]
+Since \(\widetilde B\subseteq B\), this proves (III.1.6).
+
+\textbf{Effectivity.} The bound is ineffective in \(n_0(\Lambda,\alpha,\varepsilon,\delta)\), because (E1)/(E3) use Hecke--Siegel--Walfisz and Hecke \(L\)-functions in ray and ideal classes. The constant depends on \(\Lambda,\alpha,\varepsilon,\delta\), not on \(L_1,L_2,n\).
+
+\section{The upper regime: \texorpdfstring{\(\rho\ge(\ln n)^{5/2}\)}{upper regime}}
+
+
+The effective upper-regime bound of Theorem III.1(2) is the following standalone statement.
+
+\begin{theorem*}[Theorem III.2 (effective \(1/2\) bound)]
+Let \(\Lambda\) be a rank-two lattice, let \(P\) be a lattice parallelogram with \(n=|P|=L_1L_2\), let \(A\subseteq P\) with \(|A|\ge\alpha n\), and let \(B\subset\mathbb R^2\) be arbitrary. If \(A,B,C\in\mathbb Q\) and \(\rho\ge(\ln n)^{5/2}\), then there is \(c(\Lambda,\alpha)>0\) such that
+\[
+|D(A,B)|\ge c(\Lambda,\alpha)\frac{n}{(\ln n)^{1/2}}.
+\]
+The threshold is effective.
+\end{theorem*}
+
+\begin{proof}
+
+\textbf{Step 1: \((\ln n)^{5/2}\le\rho\le(\ln n)^3\).} The slim-strip argument gives
+\[
+|D(A,B)|\ge c(\Lambda,\alpha)\frac{n}{(\ln n)^{1/2}}.
+\tag{III.5.1}
+\]
+The proof is fully effective. Set
+\[
+R=2(\ln n)^3,\qquad w=\frac{L_2}{R},\qquad K=\left\lfloor\frac{R}{\rho}\right\rfloor.
+\tag{III.5.2}
+\]
+Then \(1\le K\le2(\ln n)^{1/2}\). The strip has aspect ratio \(R=2(\ln n)^3\). With the integer hull
+\[
+w_s=\left\lceil\frac{L_1}{K}\right\rceil,
+\qquad
+P_s=[0,w_s)\times[0,L_2),
+\tag{III.5.3}
+\]
+one has \(t=R/\rho\ge2\),
+\[
+K\rho=\lfloor t\rfloor\rho\ge\frac23t\rho=\frac23R=\frac43(\ln n)^3,
+\tag{III.5.4}
+\]
+and \(\lfloor t\rfloor/t\ge2/3\). Since \(L_1/K\ge\sqrt n/(2(\ln n)^2)\ge3\),
+\[
+w_s=\left\lceil\frac{L_1}{K}\right\rceil\le\frac43\frac{L_1}{K},
+\qquad
+|P_s|\le\frac43\frac nK,
+\tag{III.5.5}
+\]
+and
+\[
+\rho_s=\frac{L_2}{w_s}\ge\frac34K\rho\ge(\ln n)^3.
+\tag{III.5.6}
+\]
+This is the \(4/3\) integer rounding: \(w_s=\lceil L_1/K\rceil\le(4/3)(L_1/K)\), hence \(|P_s|\le(4/3)n/K\), and the factor \(3/4\) in the aspect ratio exactly compensates the enlargement. The energy bound of Theorem II.2, Case 1, applies to \(P_s\), and Cauchy--Schwarz gives
+\[
+|D(A_s,\{b\})|\ge\frac{|A_s|^2}{C_\Lambda|P_s|}
+\ge\frac{\alpha^2}{4C_\Lambda}|P_s|.
+\tag{III.5.7}
+\]
+Since \(|P_s|\ge n/K\),
+\[
+|D(A,B)|\ge\frac{\alpha^2}{4C_\Lambda}\frac nK
+\ge\frac{\alpha^2}{8C_\Lambda}\frac{n}{(\ln n)^{1/2}}.
+\tag{III.5.8}
+\]
+This proves (III.5.1). No Hecke theory and no Siegel zero enter.
+
+\textbf{Step 2: \(\rho\ge(\ln n)^3\).} Theorem II.2, Case 1, gives \(E(b;P)\le C_\Lambda n\) for every \(b\); Cauchy--Schwarz gives
+\[
+|D(A,\{b\})|\ge c(\Lambda,\alpha)n,
+\qquad\text{hence}\qquad
+|D(A,B)|\ge c(\Lambda,\alpha)n.
+\tag{III.5.9}
+\]
+This is stronger than (III.5.1) and also fully effective (modulo the divisor-sum input of Shiu).
+
+\end{proof}
+
+\section{The middle band: \texorpdfstring{\((\ln n)^{3/2-\delta}<\rho<(\ln n)^{5/2}\)}{middle band}}
+
+
+Theorem II.5 gives, for all \(\rho\) and all rational Gram matrices,
+\[
+|D(A,\{b\})|\ge c(\Lambda,\alpha,\varepsilon)\frac{n}{(\ln n)^{\ln2+\varepsilon}}.
+\tag{III.6.1}
+\]
+The proof is fully effective. We recall the four-case architecture and the ideal-level input that replaces the Siegel-ineffective Case 2c of Theorem II.2.
+
+\subsection{The four-case architecture}
+
+
+The cases are:
+
+\begin{itemize}
+\item \textbf{F0:} irrational Gram matrix; fibers of size at most \(4\).
+\item \textbf{F1:} rational Gram matrix, thin parallelogram \(\rho\ge(\ln L_2)^3\); energy \(O(|P|)\).
+\item \textbf{F2a/F2b:} rational, moderate, \(b\) far away or large denominator; sector split and rectangle product.
+\item \textbf{F2c:} rational, moderate, \(b\) near; this is the only case that uses the representation bound and Tur\'an--Kubilius.
+
+\end{itemize}
+
+With
+\[
+\theta=1-\ln2-\varepsilon/2,
+\qquad
+\delta=\frac{\varepsilon}{2\ln2},
+\tag{III.6.2}
+\]
+the cases F2a/F2b give the exponent \(1-\theta=\ln2+\varepsilon/2\), and F2c gives the exponent \(\ln2+\delta\ln2=\ln2+\varepsilon/2\). F0/F1 are linear and stronger.
+
+\subsection{The maximal-order representation bound}
+
+
+For the near case, use the maximal order \(\mathcal O_0\). The conductor elimination of Part I maps the lattice box to a box in \(\mathcal O_0\) of size \(9f|P|\) and preserves distances. For \(w=qa-p\), put \(m:=N(w)\), and define the ideal
+\[
+I_a:=(w)\tilde{\mathfrak a}^{-1}\subset\mathcal O_0,
+\qquad
+N(I_a)=D_{\mathfrak a}m,
+\qquad
+D_{\mathfrak a}=\frac{[\tilde{\mathfrak a}:\mathfrak a]}{f}\mid f.
+\tag{III.6.3}
+\]
+The maximal-order injection gives
+\[
+r_Q(m)\le w_{\Delta_0}\#\{I\subseteq\mathcal O_0:N(I)=D_{\mathfrak a}m\}
+\le w_{\Delta_0}\prod_{(\Delta_0/p)=+1}(v_p(D_{\mathfrak a}m)+1)
+\le C_\Lambda2^{\Omega_{\Delta_0}(m)}.
+\tag{III.6.4}
+\]
+This covers all class numbers \(h\), all conductors \(f\), and all primes \(p\mid f\). There is no \(f^2\) loss: the dual index is \(f\), and the extra modes are finite multiplicity.
+
+\subsection{The ideal gcd correction}
+
+
+Let
+\[
+\mathfrak d:=\gcd_{\mathcal O_0}\bigl(q\mathcal O_0,(\alpha_0)\tilde{\mathfrak a}^{-1}\bigr),
+\qquad
+J_a:=I_a/\mathfrak d.
+\tag{III.6.5}
+\]
+Then \(N(\mathfrak d)\mid q^2\), and \(J_a\) has no common prime ideal with \(q\mathcal O_0/\mathfrak d\). The Tur\'an--Kubilius is applied to \(N(J_a)\), not to \(N(I_a)\). The factor \(N(\mathfrak d)\) is absorbed by
+\[
+\tau_{\mathbb Z}(N(\mathfrak d))\le\tau_{\mathbb Z}(q^2)=(\ln L_2)^{o(1)}.
+\tag{III.6.6}
+\]
+This is the ideal-level version of the \(d=\gcd_{\mathbb Z[i]}(q,p)\) correction of Theorem II.4. It removes the counterexample \(q=5^k\), \(p=(2+i)^k\) in the all-lattice setting.
+
+\subsection{The intermediate case and the boundary error}
+
+
+For a prime ideal \(\mathfrak P\nmid(q\mathcal O_0/\mathfrak d)\), put
+\[
+d_{\mathfrak P}:=v_{\mathfrak P}(\mathfrak d)=v_{\mathfrak P}(q\mathcal O_0).
+\tag{III.6.7}
+\]
+The condition \(v_{\mathfrak P}(J_a)\ge j\) is equivalent to
+\[
+\mathfrak P^{j+d_{\mathfrak P}}\tilde{\mathfrak a}\mid(\alpha_a),
+\tag{III.6.8}
+\]
+and, after division by \(\mathfrak d\tilde{\mathfrak a}\), it is one residue class modulo \(\mathfrak P^j\); the local density is exactly \(1/N(\mathfrak P)^j\). In the intermediate case \(d_{\mathfrak P}>0\), the naive condition \(\alpha_a\equiv 0\pmod{\mathfrak P^j}\) holds for all \(a\); the exact condition (III.6.8) restores the factor \(1/N(\mathfrak P)^j\). The finitely many \(\mathfrak P\mid f\) are absorbed in \(O_\Lambda(1)\).
+
+The expectation is
+\[
+E[\Omega_{\Delta_0}(N(J_a))]=\ln\ln|P|+o(\ln\ln|P|),
+\tag{III.6.9}
+\]
+with the negative primorial term
+\[
+-\sum_{\mathfrak P\mid(q\mathcal O_0/\mathfrak d)}\frac1{N(\mathfrak P)-1}
+=O(\ln\ln\ln L_2)=o(\ln\ln|P|),
+\tag{III.6.10}
+\]
+and variance \(O_\Lambda(\ln\ln|P|)\). The boundary error in the lattice count is \(O(L_2)\), relative \(O(1/L_1)\), and the covariance is \(O(P_0^2/L_1)=o(1)\). Finally
+\[
+N(J_a)\le N(I_a)\le C_\Lambda q^2L_2^2(\ln L_2)^{2\theta}
+\le C_\Lambda L_2^3,
+\tag{III.6.11}
+\]
+because \(q^2(\ln L_2)^{2\theta}<(\ln L_2)^{4\theta}\le L_2\) for \(4\theta<2\).
+
+\subsection{Effectivity}
+
+
+The proof uses only Theorem II.2 Cases 0/1/2a/2b, the maximal-order representation bound (III.6.4), the ideal gcd correction (III.6.5), and Shiu's theorem~\cite{Shiu1980} in arithmetic progressions. It does not use the Siegel-ineffective Case 2c of Theorem II.2. Therefore \(L_0(\Lambda,\alpha,\varepsilon)\) is effective; the Siegel zero is not inherited. The constant \(c(\Lambda,\alpha,\varepsilon)\) depends on the lattice and on the fixed class representatives, but not on \(n\).
+
+\section{Regime table, optimality and caveats}
+
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{5.8cm}>{\raggedright\arraybackslash}p{5.6cm}>{\raggedright\arraybackslash}p{3.4cm}@{}}
+\toprule
+Statement & Range & Effectivity \\
+\midrule
+Irrational Gram matrix: \(\Omega(n)\) & all \(\rho\), all boxes, all \(B\) & unconditional (Theorem II.2, Case 0) \\
+Rational, \(\rho\le(\ln n)^{3/2-\delta}\): \(n/(\ln n)^{1/2+\varepsilon}\) & lower & from the Part I engine; ineffective threshold (Hecke--SW) \\
+Rational, \((\ln n)^{3/2-\delta}<\rho<(\ln n)^{5/2}\): \(n/(\ln n)^{\ln2+\varepsilon}\) & middle & effective (Theorem II.5) \\
+Rational, \(\rho\ge(\ln n)^{5/2}\): \(n/(\ln n)^{1/2}\) & upper & effective (Theorem III.2 + Theorem II.2) \\
+Rational, \(\rho\ge(\ln n)^3\): \(n\) & slim & effective (Theorem II.2, Case 1) \\
+Two-sided engine, \(\alpha\beta\ge(\ln n)^{-4+\delta}\): \(1/2+\varepsilon\) & all \(1\le\rho\le(\ln n)^3\) & Part I; no aspect-ratio loss \\
+Optimality \(1/2\) & \(\Lambda=\mathbb Z^2\) & Landau--Ramanujan; sharp up to \(\varepsilon\) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+
+\textbf{Open problems and caveats.}
+
+\begin{enumerate}
+\item \textbf{Lower-regime effectivity.} The range \(\rho\le(\ln n)^{3/2-\delta}\) is obtained from the Part I engine; its threshold is ineffective because Hecke--Siegel--Walfisz is used for Hecke \(L\)-functions in ray and ideal classes. This is the only ineffective statement of the present part.
+\item \textbf{Optimal exponent in the middle band.} The range \((\ln n)^{3/2-\delta}<\rho<(\ln n)^{5/2}\) is effective at the \(\ln2\) level; the exponent \(1/2\) there is open.
+\item \textbf{Optimality for general lattices.} The exponent \(1/2\) is optimal for \(\mathbb Z^2\); for a general lattice only the lower bound is proved. A matching upper construction for every \(\Lambda\) is not claimed.
+\item \textbf{External inputs.} The lower regime depends on Hecke--Siegel--Walfisz, class-group equidistribution, Mitsui--Fogels~\cite{Mitsui1956,Fogels1962} and Shiu (1980); the upper and middle regimes depend only on Theorem II.2 (Shiu 1980) and Theorem II.5 (elementary ideal counting). The shifted Landreau moment (E5) is supplied by the engine.
+
+\end{enumerate}
+
+This part is a companion to Part I (the imaginary-quadratic engine) and Part II (the one-sided optimal theorem on \(\mathbb Z^2\)).
+
+\textbf{Landau--Ramanujan remark.} The count of integers \(\le X\) that are sums of two squares is \(\asymp X/\sqrt{\ln X}\); this gives the matching upper construction for \(\Lambda=\mathbb Z^2\) and \(A=B=[0,L)^2\cap\mathbb Z^2\).
+
+\nocite{Erdos1946,Landau1908,GuthKatz2015,Mathialagan2021,CSS2014,ErdosGuy1970,Grayzel2026,Mitsui1956,Fogels1962,Hecke1918,Hecke1920,Walfisz1936,Siegel1935,Shiu1980,Selberg1954,Delange1961,Tenenbaum2015,SzemerediTrotter1983,Vaaler1985,BombieriIwaniec1986,MontgomeryVaughan2007,Landreau1989}
