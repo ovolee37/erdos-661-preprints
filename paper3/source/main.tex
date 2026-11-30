@@ -1,0 +1,1605 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[margin=2.45cm]{geometry}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{
+  hypertexnames=false,
+  pdftitle={Pinned Distance Dichotomy for All Two-Dimensional Lattices and Polynomial-Density Landau--Ramanujan Bounds},
+  pdfauthor={Leon Thanh Le},
+  pdfsubject={MSC 2020: 52C10, 11N35, 11N36, 11H06, 11R11}
+}
+
+\setlength{\emergencystretch}{2.5em}
+\numberwithin{equation}{section}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{problem}[theorem]{Problem}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Zi}{\mathbb{Z}[i]}
+\newcommand{\OK}{\mathcal{O}_K}
+\newcommand{\GL}{G_L}
+\newcommand{\KL}{K_{\mathrm{LR}}}
+\newcommand{\ind}{\mathbf{1}}
+\DeclareMathOperator{\dist}{dist}
+\DeclareMathOperator{\conv}{conv}
+\DeclareMathOperator{\Area}{Area}
+\DeclareMathOperator{\arsinh}{arsinh}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Tr}{Tr}
+\DeclareMathOperator{\covol}{covol}
+\DeclareMathOperator{\spans}{span}
+
+\title{\textbf{Pinned Distance Dichotomy for All Two-Dimensional Lattices and Polynomial-Density Landau--Ramanujan Bounds}}
+\author{Leon Thanh Le\thanks{Independent Researcher. Accompanying Lean~4 cores: \url{https://github.com/ovolee37/erdos-661-preprints}.}}
+\date{November 30, 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We establish a two-case dichotomy for pinned distinct distances between dense subsets of an arbitrary two-dimensional lattice $\Lambda \subset \R^2$ and arbitrary planar point sets, governed by the Gram dimension $g(\Lambda) \in \{1,2,3\}$ of $\Lambda$. When $g(\Lambda) = 1$ (rational lattices, including arbitrary class number $h(\Delta_0) \ge 1$, non-maximal orders, non-principal ideal classes, and non-primitive forms), for every $\alpha \in (0,1]$, every $L \ge 2$, every $A \subseteq G_L(\Lambda)$ with $|A| \ge \alpha L^2$, and every $B \subset \R^2$ with $|B| = L^2$, there exists a pin $b \in B$ determining at least $c(\Lambda,\alpha)\,L^2/\sqrt{\ln L}$ distinct distances to $A$; this order is optimal, and for $A = G_L(\Lambda)$ it holds for every pin $b \in \R^2$. The proof avoids any dependence on the class group by working with cyclic quotients $\OK/\mathfrak{p}_d \cong \Z/d$ and a class-number-free Ratio Lemma. When $g(\Lambda) \in \{2,3\}$ (non-rational lattices), a conic-dimension argument shows that every circle in $\R^2$ contains at most $6 - g(\Lambda)$ points of $\Lambda$, giving $|D(A,\{b\})| \ge |A|/(6 - g(\Lambda)) \ge |A|/4$ for every finite $A \subset \Lambda$ and every $b \in \R^2$, with $1/4$ attained on rectangular lattices.
+
+On the square integer grid $\Z^2$, we sharpen the rational case in two directions: for all $\alpha, \varepsilon \in (0,1]$ and $L \ge L_0(\alpha,\varepsilon)$, all but fewer than $\varepsilon L^2$ pins in $\R^2$ determine at least $c(\alpha,\varepsilon)\,L^2/\sqrt{\ln L}$ nonzero distances to $A$, with polynomial density constant $c(\alpha,\varepsilon) = c_0 \alpha^{11}/(1 + (\ln\ln(4/\varepsilon))^2)$ (and $c_0(\gamma)\alpha^{2+\gamma}/(1 + (\ln\ln(4/\varepsilon))^2)$ for every $\gamma > 0$ via the $O(e^{-\frac{1}{2} s\ln s})$ Fundamental Lemma of Halberstam--Richert). We also give an elementary four-line bound for symmetric sets $A = B \subseteq G_L$, explicit single-pin circle-energy bounds via Gauss-reduced bases and Pick's theorem, a single-box density phase transition showing that the $\varepsilon$-dependence of $c(\alpha,\varepsilon)$ is unavoidable on the same doubly-logarithmic scale $\ln\ln(1/\varepsilon)$, and a five-line disproof of the naive global $1/r_2$-weighting inequality on sparse integer sublattices.
+
+\medskip
+\noindent\textbf{MSC 2020:} 52C10 (Primary); 11N35, 11N36, 11H06, 11R11 (Secondary).\\
+\noindent\textbf{Keywords:} Erd\H{o}s distinct-distance problem; bipartite distinct distances; pinned distances; two-dimensional lattices; imaginary quadratic fields; combinatorial sieve; Landau--Ramanujan theorem; Gauss-reduced bases; Pick's theorem.
+\end{abstract}
+
+\tableofcontents
+
+\section{Introduction and Main Results}\label{sec:intro}
+
+\subsection{Historical context and motivation}\label{subsec:context}
+
+For finite point sets $A, B \subset \R^2$, define the Euclidean distance set
+\[
+D(A,B) := \bigl\{\|a - b\| : a \in A,\ b \in B\bigr\},
+\]
+where $\|x\| = \sqrt{x_1^2 + x_2^2}$. Since $t \mapsto t^2$ is injective on $[0,\infty)$, $|D(A,B)|$ equals the number of distinct squared distances $\|a - b\|^2$ between $A$ and $B$. In 1946, Erd\H{o}s~\cite{Erdos1946} launched the distinct-distances problem, noting that the $L \times L$ integer grid $G_L := [0,L)^2 \cap \Z^2$ (with $n = L^2$) determines
+\[
+|D(G_L, G_L)| \asymp \frac{L^2}{\sqrt{\ln L}} = \frac{n}{\sqrt{\ln n}}
+\]
+distinct distances by Landau's theorem~\cite{Landau1908} on sums of two squares (generalized to arbitrary primitive binary quadratic forms of non-square discriminant by Bernays~\cite{Bernays1912}; see also Erd\H{o}s--Guy~\cite{ErdosGuy1970} and Balog--Wooley~\cite{BalogWooley2000} for short-interval counts). Building on the Elekes--Sharir framework~\cite{ElekesSharir2011}, Guth and Katz~\cite{GuthKatz2015} proved the general lower bound $|D(P,P)| \gg n / \ln n$ for arbitrary $n$-point sets $P \subset \R^2$, matching Erd\H{o}s's conjecture up to $\sqrt{\ln n}$.
+
+In the bipartite setting, Erd\H{o}s asked whether two $n$-point sets $A, B \subset \R^2$ can determine $o(n/\sqrt{\ln n})$ distinct distances (Erd\H{o}s Problem \#661). For general planar sets with $|A| = m$ and $|B| = n$ satisfying $n^{1/3} \le m \le n$, the sharpest published lower bound is due to Mathialagan~\cite{Mathialagan2021}, Theorem~3, giving $|D(A,B)| = \Omega(\sqrt{mn}/\ln n)$ (and $\Omega(\sqrt{mn})$ for $2 \le m \le n^{1/3}$ in Theorem~4), hence $\Omega(n/\ln n)$ for $m = n$. On the lattice and structural side, Cilleruelo, Sharir, and Sheffer~\cite{CillerueloSharirSheffer2014} proved that rectangular integer grids of dimensions $n^{1-\alpha} \times n^{\alpha}$ ($0 < \alpha < 1/2$) determine $\Theta(n)$ distinct distances; Grayzel~\cite{Grayzel2026} resolved Erd\H{o}s Problem \#659 by constructing $n$-point sets from $m \times m$ boxes in the anisotropic lattice $\{(x, \sqrt{2}\,y) : x, y \in \Z\}$ (determining $O(n/\sqrt{\ln n})$ distances via Bernays's theorem~\cite{Bernays1912}) in which every $4$-point subset determines at least $3$ distinct distances; and Croot, Mao, Pohoata, Sheffer, and Yip~\cite{CrootEtAl2026}, Theorem~1.3, proved the first super-polylogarithmic improvement over the trivial $O(N)$ bound on the maximum size $g(N)$ of a subset of $[N]^2$ with no repeated distance, showing $g(N) \ll N \exp(-c \ln N / \ln\ln N)$.
+
+When $A$ is a dense subset of a planar lattice box $G_L(\Lambda)$ while $B \subset \R^2$ is an arbitrary set of size $|B| = L^2$, the question connects discrete geometry with multiplicative number theory in quadratic fields. In higher dimensions $d \ge 5$, Magyar~\cite{Magyar2008} and Lyall and Magyar~\cite{LyallMagyar2020}, Theorem~1, proved that dense subsets of $\Z^d$ realize all sufficiently large squared distances of the form $q^2\lambda$ (with extensions to trees in~\cite{LyallMagyar2020}), though their discrete spherical maximal-function methods require $d \ge 5$ and yield no quantitative counting bounds in the plane. In dimension $2$, the author's earlier preprints~\cite{Le2026a, Le2026b} established the bound $|D(A,B)| \ge c(\Lambda,\alpha,\varepsilon)\, L^2 / (\ln L)^{1/2 + \varepsilon}$ for every $\varepsilon > 0$ and every rank-two lattice $\Lambda \subset \R^2$ (alongside bipartite energy transfer and linear bounds for irrational generalized arithmetic progression products, which are non-lattice product sets and distinct from the two-dimensional lattice dichotomy proved here).
+
+In this paper we remove the $(\ln L)^{\varepsilon}$ loss unconditionally across all two-dimensional lattices---including rational lattices of arbitrary class number $h(\Delta_0) > 1$ and non-maximal orders---and, on the square integer lattice $\Z^2$, sharpen the bound to an $\varepsilon$-proportion exceptional set with polynomial density dependence on $\alpha$, relying only on standard external inputs from analytic number theory and sieve theory.
+
+\subsection{Notation, Gram dimension, and circle energy}\label{subsec:notation}
+
+Let $\Lambda = \Z e_1 + \Z e_2 \subset \R^2$ be a rank-two lattice with basis $\{e_1, e_2\}$, and define its Gram coefficients
+\[
+g_{11} := \|e_1\|^2, \qquad g_{12} := 2\langle e_1, e_2\rangle, \qquad g_{22} := \|e_2\|^2,
+\]
+so that $\|x e_1 + y e_2\|^2 = g_{11} x^2 + g_{12} xy + g_{22} y^2$ for $x, y \in \Z$. The \emph{Gram dimension} of $\Lambda$ is
+\begin{equation}\label{eq:gram-dim}
+g(\Lambda) := \dim_{\Q}\spans_{\Q}(g_{11}, g_{12}, g_{22}) \in \{1, 2, 3\}.
+\end{equation}
+Because any change of lattice basis in $\mathrm{GL}_2(\Z)$ acts by an invertible integer matrix on $(g_{11}, g_{12}, g_{22})$, and scaling $\Lambda$ by $\lambda > 0$ multiplies all three entries by $\lambda^2$, the invariant $g(\Lambda)$ depends only on the similarity class of $\Lambda$. In particular, $g(\Lambda) = 1$ holds if and only if $(g_{11}, g_{12}, g_{22}) = \lambda(a_0, b_0, c_0)$ for some $\lambda > 0$ and integers $a_0, b_0, c_0 \in \Z$ with $a_0 > 0$ and $\Delta_0 := b_0^2 - 4a_0 c_0 < 0$; we call such $\Lambda$ a \emph{rational lattice}, and lattices with $g(\Lambda) \in \{2,3\}$ \emph{non-rational lattices}.
+
+For an integer $L \ge 2$, write
+\[
+G_L(\Lambda) := \bigl\{x e_1 + y e_2 : x, y \in \Z,\ 0 \le x, y < L\bigr\},
+\qquad G_L := G_L(\Z^2) = [0,L)^2 \cap \Z^2,
+\qquad n := L^2.
+\]
+For any finite set $X \subset \R^2$ and any point $b \in \R^2$, define the \emph{single-pin circle energy} of $X$ centered at $b$ by
+\begin{equation}\label{eq:circle-energy-def}
+E_b(X) := \#\bigl\{(z_1, z_2) \in X^2 : |z_1 - b| = |z_2 - b|\bigr\}.
+\end{equation}
+By Cauchy--Schwarz applied to the fibers of $a \mapsto |a - b|$ on any finite $A \subseteq X$,
+\begin{equation}\label{eq:cs-energy}
+|D(A,\{b\})| \ge \frac{|A|^2}{E_b(A)} \ge \frac{|A|^2}{E_b(X)}.
+\end{equation}
+When working in $\R^2 \cong \C$, we identify $\Z^2$ with the Gaussian integers $\Zi$ and write $N(z) = |z|^2 = x^2 + y^2$. For $m \in \Z_{\ge 0}$, let
+\[
+r_2(m) := \#\bigl\{(x,y) \in \Z^2 : x^2 + y^2 = m\bigr\}, \qquad
+R(X) := \#\bigl\{1 \le m \le X : r_2(m) > 0\bigr\}.
+\]
+For a rational point $b \in \Q^2$:
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+\item Writing $b = (p_1/q, p_2/q)$ uniquely with $q \in \Z_{\ge 1}$ and $\gcd(p_1, p_2, q) = 1$, we call $q = q_{\Q}(b)$ the \emph{primitive rational denominator} of $b$, and set $q' := q/\gcd(q,2)$ (equivalently, the smallest positive integer $q_b$ such that $2 q_b b \in \Z^2$).
+\item Writing $b = U/V$ uniquely in $\Q(i)$ with $U, V \in \Zi$, $\gcd_{\Zi}(U,V) = 1$, and $V$ normalized in the first quadrant ($\operatorname{Re}(V) > 0$, $\operatorname{Im}(V) \ge 0$), we define its \emph{height} at scale $L$ by
+\begin{equation}\label{eq:height-def}
+H_b := \max\bigl(2,\ |V|,\ |b|/L\bigr).
+\end{equation}
+\end{itemize}
+In Section~\ref{sec:dichotomy}, when working in a general imaginary quadratic order $\OK$, we use $q_\Lambda := [\OK : \Lambda_b]$ for the dual-lattice index and $V_{\mathfrak{d}} := N(\mathfrak{d}) \in \Z_{\ge 1}$ for the integer norm of the denominator ideal $\mathfrak{d} = \mathfrak{d}_b$ (keeping them distinct from $q$, $q'$, and $V \in \Zi$ in Sections~\ref{sec:poly}--\ref{sec:energy}). We use $v_p(m)$ and $v_{\mathfrak{p}}(\mathfrak{a})$ for $p$-adic and $\mathfrak{p}$-adic valuations, $\omega(n)$ for the number of distinct prime divisors of $n$, $\tau(n)$ for the divisor function, and standard Vinogradov notation $\ll$, $\gg$, $\asymp$ (with subscripts indicating dependencies of implied constants). All logarithms $\ln$ are natural unless explicitly written $\log_2$.
+
+\subsection{Statements of main results}\label{subsec:statements}
+
+Our first theorem settles the pinned distinct-distance problem for dense subsets of every two-dimensional lattice $\Lambda \subset \R^2$, yielding a two-case dichotomy controlled by $g(\Lambda)$.
+
+\begin{theorem}[Pinned distance dichotomy for all 2D lattices]\label{thm:dichotomy}
+Let $\Lambda = \Z e_1 + \Z e_2 \subset \R^2$ be any two-dimensional lattice with Gram dimension $g(\Lambda) \in \{1,2,3\}$.
+\begin{enumerate}[label=\textup{(\Roman*)},leftmargin=2.4em,itemsep=3pt]
+\item \emph{Rational lattices ($g(\Lambda) = 1$, arbitrary class number).} For every $\alpha \in (0,1]$, there exists a constant $c(\Lambda,\alpha) > 0$ such that for every integer $L \ge 2$, every subset $A \subseteq G_L(\Lambda)$ with $|A| \ge \alpha L^2$, and every finite set $B \subset \R^2$ with $|B| = L^2$, there exists a single pin $b \in B$ satisfying
+\begin{equation}\label{eq:dichotomy-I}
+|D(A,\{b\})| \ge c(\Lambda,\alpha)\,\frac{L^2}{\sqrt{\ln L}}.
+\end{equation}
+This order is optimal: for $A = B = G_L(\Lambda)$, every $b \in B$ satisfies $|D(A,\{b\})| \le |D(A,B)| \le C_\Lambda L^2 / \sqrt{\ln L}$.
+\item \emph{Non-rational lattices ($g(\Lambda) \in \{2,3\}$).} For \emph{every} finite subset $A \subset \Lambda$ and \emph{every} point $b \in \R^2$,
+\begin{equation}\label{eq:dichotomy-II}
+|D(A,\{b\})| \ge \frac{|A|}{6 - g(\Lambda)} \ge \frac{|A|}{4}.
+\end{equation}
+In particular, for every $A \subseteq G_L(\Lambda)$ with $|A| \ge \alpha L^2$ and every $b \in \R^2$, one has $\frac{\alpha}{4} L^2 \le |D(A,\{b\})| \le L^2$. The constant $1/4$ is attained for $g(\Lambda) = 2$ on rectangular lattices with midpoint pin for even $L$.
+\end{enumerate}
+\end{theorem}
+
+Theorem~\ref{thm:dichotomy}(I) applies uniformly to all rational lattices regardless of whether the associated discriminant $\Delta_0$ has class number $h(\Delta_0) = 1$ or $h(\Delta_0) > 1$, whether the quadratic form is primitive, whether it corresponds to a maximal order or a non-maximal order of conductor $f > 1$, or whether it lies in a non-principal ideal class (such as $x^2 + 5y^2$, $2x^2 + 2xy + 3y^2$, $x^2 + 14y^2$, $x^2 + 4y^2$, or $x^2 + 12y^2$).
+
+For the full grid $A = G_L(\Lambda)$ of any rational lattice, the cardinality hypothesis on $B$ drops out: every single pin in $\R^2$ attains the optimal order.
+
+\begin{theorem}[Universal single-pin bound for full rational grids]\label{thm:full-grid-all}
+For every rational lattice $\Lambda \subset \R^2$ ($g(\Lambda) = 1$), there exists a constant $c_\Lambda > 0$ such that for every integer $L \ge 2$ and every single point $b \in \R^2$,
+\begin{equation}\label{eq:full-grid-all}
+|D(G_L(\Lambda), \{b\})| \ge c_\Lambda\,\frac{L^2}{\sqrt{\ln L}}.
+\end{equation}
+\end{theorem}
+
+Specializing to the square integer grid $\Z^2$, we strengthen Theorem~\ref{thm:dichotomy}(I) in two simultaneous directions: for every $\varepsilon \in (0,1]$, all but fewer than $\varepsilon L^2$ pins in $\R^2$ achieve the Landau--Ramanujan order, and the exponential $1/\alpha$ constant is replaced by a polynomial dependence on $\alpha$ (even $\alpha^{2+\gamma}$ for every $\gamma > 0$) paired with a doubly-logarithmic dependence on $1/\varepsilon$.
+
+\begin{theorem}[Exceptional-set bound with polynomial density dependence on $\Z^2$]\label{thm:almost-all-poly}
+There exists an absolute constant $c_0 > 0$ such that for all $\alpha \in (0,1]$ and $\varepsilon \in (0,1]$ there exists a threshold $L_0(\alpha,\varepsilon) \ge 10^5$ with the following property: for every integer $L \ge L_0(\alpha,\varepsilon)$ and every subset $A \subseteq G_L$ with $|A| \ge \alpha L^2$, the exceptional set of bad pins in $\R^2$,
+\begin{equation}\label{eq:exceptional-set}
+\mathcal{E}\bigl(A;\, c(\alpha,\varepsilon)\bigr) := \left\{b \in \R^2 : |D(A,\{b\}) \setminus \{0\}| < c(\alpha,\varepsilon)\,\frac{L^2}{\sqrt{\ln L}}\right\},
+\qquad
+c(\alpha,\varepsilon) := \frac{c_0\,\alpha^{11}}{1 + \bigl(\ln\ln(4/\varepsilon)\bigr)^2},
+\end{equation}
+satisfies
+\begin{equation}\label{eq:exceptional-bound}
+\bigl|\mathcal{E}\bigl(A;\, c(\alpha,\varepsilon)\bigr)\bigr| < \varepsilon L^2.
+\end{equation}
+Moreover, using the $O(e^{-\frac{1}{2} s\ln s})$ form of the Fundamental Lemma (Lemma~\ref{lem:fund-sieve}\textup{(ii)}, due to Halberstam--Richert~\cite{HalberstamRichert1974}), for every $\gamma > 0$ there exists a constant $c_0(\gamma) > 0$ (and threshold $L_0(\alpha,\varepsilon,\gamma)$) for which~\eqref{eq:exceptional-bound} holds with the nearly quadratic density constant
+\begin{equation}\label{eq:nearly-quadratic}
+c_{\gamma}(\alpha,\varepsilon) := \frac{c_0(\gamma)\,\alpha^{2+\gamma}}{1 + \bigl(\ln\ln(4/\varepsilon)\bigr)^2}.
+\end{equation}
+\end{theorem}
+
+\begin{corollary}[All-but-$\varepsilon$-proportion optimality, polynomial single-pin bound, and $\ln\ln(1/\varepsilon)$ scale]\label{cor:almost-all}
+Let $\alpha \in (0,1]$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em,itemsep=2pt]
+\item For every $\varepsilon \in (0,1]$, every $L \ge L_0(\alpha,\varepsilon)$, every $A \subseteq G_L$ with $|A| \ge \alpha L^2$, and every finite set $B \subset \R^2$ with $|B| = L^2$, at least $(1 - \varepsilon)|B|$ pins $b \in B$ satisfy $|D(A,\{b\}) \setminus \{0\}| \ge c(\alpha,\varepsilon)\,L^2/\sqrt{\ln L}$ (and analogously with $c_\gamma(\alpha,\varepsilon)$ for every $\gamma > 0$).
+\item There exist absolute constants $c_0' > 0$ (and $c_0'(\gamma) > 0$ for each $\gamma > 0$) such that for all $L \ge L_0(\alpha)$, every $A \subseteq G_L$ with $|A| \ge \alpha L^2$, and every $B \subset \R^2$ with $|B| = L^2$, at least $|B|/2$ pins $b \in B$ satisfy
+\begin{equation}\label{eq:poly-single-pin}
+|D(A,\{b\}) \setminus \{0\}| \ge c_0'\,\alpha^{11}\,\frac{L^2}{\sqrt{\ln L}}
+\qquad \Bigl(\text{respectively }\ c_0'(\gamma)\,\alpha^{2+\gamma}\,\frac{L^2}{\sqrt{\ln L}}\Bigr).
+\end{equation}
+Lowering the constant to $c'(\alpha) > 0$ extends the existential pinned bound $|D(A,\{b\})| \ge c'(\alpha)\,L^2/\sqrt{\ln L}$ to all $L \ge 2$.
+\item \emph{Unavoidability of $\varepsilon$-dependence and matching $\ln\ln(1/\varepsilon)$ scale.} In Theorem~\ref{thm:almost-all-poly}, the dependence of $c(\alpha,\varepsilon)$ on $\varepsilon$ cannot be removed:
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+\item For every fixed $c > 0$ and every sequence $\beta(L) \to 0$, there exist subsets $A \subseteq G_L$ with $|A| = (1 - o(1))L^2$ such that $|\mathcal{E}(A; c)| \ge \beta(L) L^2$ for all sufficiently large $L$.
+\item More strongly, there exist absolute constants $\varepsilon_0 \in (0, 1/4]$ and $C_1 > 0$ such that for every fixed $\varepsilon \in (0, \varepsilon_0]$ and all sufficiently large $L \ge L_1(\varepsilon)$, there exists $A \subseteq G_L$ with $|A| \ge \bigl(1 - C_1(\ln\ln\ln(1/\varepsilon))^{-1/2}\bigr) L^2 \ge L^2/2$ satisfying
+\[
+\Bigl|\mathcal{E}\Bigl(A;\, C_1\bigl(\ln\ln(1/\varepsilon)\bigr)^{-(\ln 2 - 1/2) + \eta(\varepsilon)}\Bigr)\Bigr| \ge \varepsilon L^2,
+\]
+where $\eta(\varepsilon) \to 0$ as $\varepsilon \to 0^+$. Thus the doubly-logarithmic decay scale $\ln\ln(1/\varepsilon)$ in Theorem~\ref{thm:almost-all-poly} is unavoidable, up to the exponent gap between $\ln 2 - \frac{1}{2} = 0.193147\dots$ and~$2$.
+\end{itemize}
+\end{enumerate}
+\end{corollary}
+
+In the symmetric case $A = B \subseteq G_L$, a four-line pigeonhole argument gives an elementary bound with polynomial factor $\alpha^3$.
+
+\begin{proposition}[Elementary four-line bound for symmetric dense grid subsets]\label{prop:symmetric}
+Let $\alpha \in (0,1]$, $L \ge 2$, and $A \subseteq G_L$ with $|A| \ge \alpha L^2$. Set $k := \lfloor 4/\alpha \rfloor + 1$. Then
+\begin{equation}\label{eq:prop-symmetric}
+|D(A,A)| \ge \frac{1}{k}\,R\!\left(\left(\frac{L}{k}\right)^2\right) \ge c_1\,\alpha^3\,\frac{L^2}{\sqrt{\ln L}} \qquad \bigl(L \ge L_0(\alpha)\bigr)
+\end{equation}
+for an absolute constant $c_1 > 0$.
+\end{proposition}
+
+Next, we record two explicit, divisor-free single-pin circle-energy estimates for $G_L$, valid for all $L \ge 2$, independently sharpening the large-denominator and far-field geometric regimes.
+
+\begin{theorem}[Explicit denominator shrinkage via Gauss-reduced bases]\label{thm:gauss-shrinkage}
+Let $L \ge 2$ and let $b = (p_1/q, p_2/q) \in \Q^2$ with $q \in \Z_{\ge 1}$ and $\gcd(p_1, p_2, q) = 1$. Set $q' := q/\gcd(q,2)$. Then
+\begin{equation}\label{eq:thm-gauss-shrinkage}
+E_b(G_L) \le 400\left(L^2 + \frac{L^2 \ln L}{q'}\right) \le 800\left(L^2 + \frac{L^2 \ln L}{q}\right).
+\end{equation}
+\end{theorem}
+
+\begin{corollary}[Explicit rational and irrational single-pin distance bounds]\label{cor:gauss-shrinkage}
+Let $L \ge 3$, $A \subseteq G_L$ with $|A| \ge \alpha L^2$, and $b \in \R^2$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em,itemsep=2pt]
+\item If $b \notin \Q^2$, then $|D(A,\{b\})| \ge \frac{\alpha}{2} L^2$.
+\item If $b \in \Q^2$ has primitive rational denominator $q \ge \sqrt{\ln L}$, then $|D(A,\{b\})| \ge \frac{\alpha^2}{1600}\frac{L^2}{\sqrt{\ln L}}$.
+\item If $b \in \Q^2$ has primitive rational denominator $q \ge \ln L$, then $|D(A,\{b\})| \ge \frac{\alpha^2}{1600} L^2$.
+\end{enumerate}
+\end{corollary}
+
+\begin{theorem}[Explicit far-field energy collapse via Pick's theorem]\label{thm:far-field}
+Let $L \ge 2$ and let $b \in \R^2$ satisfy $R := \dist(b, [0,L)^2) \ge 2L$. Then
+\begin{equation}\label{eq:thm-far-field}
+E_b(G_L) \le 12 L^2 + 490\,\frac{L^3 \ln L}{R}.
+\end{equation}
+\end{theorem}
+
+\begin{corollary}[Explicit far-field distance bounds]\label{cor:far-field}
+Let $L \ge 2$, $A \subseteq G_L$ with $|A| \ge \alpha L^2$, and $b \in \R^2$ with $R := \dist(b, [0,L)^2) \ge 2L$. Then
+\begin{equation}\label{eq:cor-far-field}
+|D(A,\{b\})| \ge \frac{\alpha^2 L^4}{12 L^2 + 490 L^3 \ln L / R}.
+\end{equation}
+In particular:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em,itemsep=2pt]
+\item If $L \ge 3$ and $R \ge \max(2L, L\sqrt{\ln L})$, then $|D(A,\{b\})| \ge \frac{\alpha^2}{502}\frac{L^2}{\sqrt{\ln L}}$.
+\item If $L \ge 2$ and $R \ge \max(2L, L \ln L)$, then $|D(A,\{b\})| \ge \frac{\alpha^2}{502} L^2$.
+\end{enumerate}
+\end{corollary}
+
+Finally, we establish two obstruction theorems showing why the global cardinality hypothesis $|B| = L^2$ cannot be localized to a single $L \times L$ cell of vanishing density and why the naive global $1/r_2$-weighting inequality fails even when $|B| = L^2$.
+
+\begin{theorem}[Single-box density phase transition]\label{thm:phase-transition}
+The following hold with $\ln 2 - \frac{1}{2} = 0.193147\dots > 0$:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em,itemsep=3pt]
+\item \emph{Vanishing density.} Let $\beta : \N \to (0,1]$ be any sequence with $\lim_{L \to \infty} \beta(L) = 0$. Then for all sufficiently large $L$, there exist subsets $A, B_0 \subseteq G_L$ with
+\begin{equation}\label{eq:phase-sizes}
+|A| = \bigl(1 - o(1)\bigr) L^2, \qquad |B_0| \ge \beta(L) L^2,
+\end{equation}
+such that
+\begin{equation}\label{eq:phase-bound}
+|D(A, B_0)| \ll \frac{L^2}{\sqrt{\ln L} \cdot \Bigl(\min\bigl(\ln\ln(1/\beta(L)),\ \ln\ln L\bigr)\Bigr)^{\ln 2 - 1/2 - o(1)}} = o\!\left(\frac{L^2}{\sqrt{\ln L}}\right).
+\end{equation}
+In particular, when $\beta(L) = (\ln L)^{-c}$ for any fixed $c > 0$,
+\[
+|D(A, B_0)| \ll \frac{L^2}{\sqrt{\ln L} \cdot (\ln\ln\ln L)^{\ln 2 - 1/2 - o(1)}}.
+\]
+\item \emph{Fixed small density.} There exist absolute constants $\varepsilon_0 \in (0, 1/4]$ and $C_1 > 0$ such that for every fixed $\varepsilon \in (0, \varepsilon_0]$ and all sufficiently large $L \ge L_1(\varepsilon)$, there exist subsets $A, B_0 \subseteq G_L$ with
+\[
+|A| \ge \Bigl(1 - C_1\bigl(\ln\ln\ln(1/\varepsilon)\bigr)^{-1/2}\Bigr) L^2 \ge \frac{1}{2} L^2, \qquad |B_0| \ge \varepsilon L^2,
+\]
+such that
+\begin{equation}\label{eq:phase-fixed-eps}
+|D(A, B_0)| \le C_1\,\frac{L^2}{\sqrt{\ln L} \cdot \bigl(\ln\ln(1/\varepsilon)\bigr)^{\ln 2 - 1/2 - \eta(\varepsilon)}},
+\end{equation}
+where $\eta(\varepsilon) \to 0$ as $\varepsilon \to 0^+$.
+\end{enumerate}
+\end{theorem}
+
+For any $A \subseteq G_L$ and any $B \subset \Z^2$, each displacement vector $w = a - b \in \Z^2 \setminus \{0\}$ has at most $|A| \le L^2$ representations $(a, b) \in A \times B$, so every nonzero squared distance $m$ occurs with multiplicity $\#\{(a, b) \in A \times B : \|a - b\|^2 = m\} \le L^2 r_2(m)$. Summing $1/r_2(\|a - b\|^2)$ over all pairs with $a \neq b$ therefore yields the naive global $1/r_2$-weighting lower bound
+\begin{equation}\label{eq:naive-r2-ineq}
+|D(A, B) \setminus \{0\}| \ge \frac{W(A, B)}{L^2}, \qquad
+W(A, B) := \sum_{\substack{a \in A,\, b \in B \\ a \neq b}} \frac{1}{r_2(\|a - b\|^2)}.
+\end{equation}
+Our next theorem shows that~\eqref{eq:naive-r2-ineq} fails to capture the Landau--Ramanujan order even on sparse integer sublattices with $|B| = L^2$.
+
+\begin{theorem}[Failure of the naive global \texorpdfstring{$1/r_2$}{1/r2}-weighting inequality]\label{thm:r2-obstruction}
+For all sufficiently large $L \ge L_0$, set $z_1 := \frac{9}{10}\ln\ln L$,
+\[
+M := \prod_{\substack{5 \le p \le z_1 \\ p \equiv 1 \pmod 4}} p \le \sqrt{\ln L},
+\]
+and $B := M G_L = M\Z^2 \cap [0, M L)^2 \subset [0, L\sqrt{\ln L}]^2 \cap \Z^2$ (so $|B| = L^2$). Then there exists a subset $A \subseteq G_L$ with $|A| = (1 - o(1)) L^2$ such that
+\begin{equation}\label{eq:r2-obstruction}
+W(A,B) \ll \frac{L^4}{\sqrt{\ln L} \cdot (\ln\ln\ln L)^{\ln 2 - 1/2 - o(1)}} = o\!\left(\frac{L^4}{\sqrt{\ln L}}\right),
+\end{equation}
+so that~\eqref{eq:naive-r2-ineq} yields only $o(L^2/\sqrt{\ln L})$, while simultaneously $|D(A,B)| \gg L^2 / \sqrt{\ln L}$.
+\end{theorem}
+
+\subsection{Methodological overview and organization}\label{subsec:overview}
+
+The proofs combine four mechanisms tailored to the geometry and arithmetic of each regime:
+\begin{enumerate}[label=\textbf{(\arabic*)},leftmargin=2.4em,itemsep=3pt]
+\item \emph{Conic-dimension rigidity for non-rational lattices (Section~\ref{subsec:non-rational}).} Expanding $\|x e_1 + y e_2 - b\|^2 - \|b\|^2$ in a $\Q$-basis of $\spans_{\Q}(g_{11}, g_{12}, g_{22}, \ell_1, \ell_2)$ produces $g(\Lambda)$ linearly independent quadratic polynomials vanishing on any $k \le 5$ concyclic lattice points. Because the space of conics through $k \le 5$ points in general position has dimension $6 - k$, any circle with $5$ lattice points forces $g(\Lambda) = 1$, and for $g(\Lambda) \ge 2$ every circle carries at most $6 - g(\Lambda)$ lattice points.
+\item \emph{Class-number-free chiral sieving in imaginary quadratic fields (Sections~\ref{subsec:ok-tools}--\ref{subsec:ok-deductions}).} Every rational lattice embeds by similarity into a box of side $R L$ inside the maximal order $\OK$ of $K = \Q(\sqrt{\Delta_0})$. To avoid any dependence on the class group, we never require prime ideals to be principal: residue-class counts use the cyclic isomorphism $\OK / \prod \mathfrak{p}_i^{j_i} \cong \Z / d$ (error $\le L$), the $k$-th moment of the correlation factor $F(v)$ uses disk-packing on arbitrary ideals via $N(v) \ge N(\mathfrak{b})$, and uniqueness of preimages on a circle is proved at the element level by our \emph{Ratio Lemma} (Lemma~\ref{lem:ratio}), which yields $h(a_1 - b) = \xi(a_2 - b)$ with $\xi \in \OK$, $|\xi| = h$, and $h - \xi \in \mathfrak{d}_b$ without choosing any principal generator.
+\item \emph{Pre-truncation and two-regime moment engine for polynomial $\alpha$-dependence (Section~\ref{sec:poly}).} In Section~\ref{sec:dichotomy}, the large-prime factor $2^{3/\eta}$ is already polynomial in $1/\alpha$ at any fixed sieve level $D = L^\theta$; the exponential blowup in $1/\alpha$ arises instead from the Markov height bound $h_0 = (2 C_* \ln(2 H_0))^{K_\alpha}$ with $K_\alpha = 4 C_{\mathrm{M}}/\alpha$, which forces $H_0$ to grow doubly exponentially in $1/\alpha$. On $\Z^2$, we eliminate this blowup by replacing the $\ln h$ expectation with a two-regime moment engine on $h(w_b(a)) \le L^{1/20}$, preceded by a five-line unsieved pigeonhole bound discarding all points with $h(w_b(a)) > L^{1/20}$. On $h(w_b(a)) \le L^{1/20}$, a unified ideal-union bound using $\tau(d)^2 \le 2\sqrt{d}$ yields both a tilted moment $\sum h^\lambda \ll n P \ln(2W)$ (forcing $4\sqrt{h} < H$ above a subexponential height $H_0(\alpha,\varepsilon)$) and a divisor moment $\sum \tau(h) \ll n P (\ln(2W))^2$ (bounding $r_2(h) = 4\tau(h)$ below $H_0(\alpha,\varepsilon)$ where $\ln(2W) \ll \ln(2/\alpha) + \ln\ln(4/\varepsilon)$). Choosing sieve level $D = L^{1/2}$ then makes $2^{3/\eta} \ll \alpha^{-12\ln 2}$ under $O(e^{-s})$ and $\alpha^{-o(1)}$ under $O(e^{-\frac{1}{2} s\ln s})$.
+\item \emph{Explicit energy geometry and factor-$2$ Erd\H{o}s--Kac tilts (Sections~\ref{sec:energy}--\ref{sec:obstructions}).} Direct summation over Gauss-reduced bases (Theorem~\ref{thm:gauss-shrinkage}) and Pick's theorem on centrally symmetric lattice polygons (Theorem~\ref{thm:far-field}) produce explicit divisor-free circle-energy bounds, while the factor-$2$ tilt between $\omega_M(\|a\|^2)$ and $\omega_M(m)$ coupled with exact $r_2$-cancellation proves Theorems~\ref{thm:phase-transition} and~\ref{thm:r2-obstruction}.
+\end{enumerate}
+
+\begin{remark}[Accompanying Lean~4 sub-cores]\label{rem:lean-scope}
+Four elementary algebraic and combinatorial sub-cores of this paper have been formalized in Lean~4.33.1 with Mathlib (\texttt{sorry}-free, depending only on the standard axioms \texttt{propext}, \texttt{Classical.choice}, and \texttt{Quot.sound}) and are archived at \url{https://github.com/ovolee37/erdos-661-preprints}:
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em,itemsep=1pt]
+\item \texttt{Core1\_RationalCircumcenter.lean}: Lemma~\ref{lem:irrational};
+\item \texttt{Core2\_SymmetricPigeonhole.lean}: the four-quadrant $4L^2$ translation-box step of Proposition~\ref{prop:symmetric};
+\item \texttt{Core3\_MultiplicityCancellation.lean}: the pointwise multiplicity bound~\eqref{eq:vec-mult-sub} and fiber-cancellation identity~\eqref{eq:W-exact-cancel} of Theorem~\ref{thm:r2-obstruction};
+\item \texttt{Core4\_GaussianDenominator.lean}: Gaussian norm multiplicativity, unit separation in Case~I(b) of Theorem~\ref{thm:almost-all-poly}, and the sublattice determinant divisibility $q' \mid \det(u_1, u_2)$ in Lemma~\ref{lem:qt-energy} and Theorem~\ref{thm:gauss-shrinkage}.
+\end{enumerate}
+All analytic sieve, number-field, and asymptotic counting arguments in this manuscript remain classical paper-level proofs.
+\end{remark}
+
+Table~\ref{tab:regimes} summarizes the main bounds proved in this paper across all lattice and geometric regimes.
+
+\begin{table}[ht]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2.2pt}
+\caption{Summary of main results proved in this paper ($A \subseteq G_L(\Lambda)$ with $|A| \ge \alpha L^2$, or $A \subseteq G_L$).}\label{tab:regimes}
+\renewcommand{\arraystretch}{1.28}
+\begin{tabular}{@{}llll@{}}
+\toprule
+Regime / Setting & Bound & Ref. & Mechanism \\
+\midrule
+$g(\Lambda) = 1$ lattices, $|B| = L^2$ & $\exists b \in B:\ |D(A,\{b\})| \ge c(\Lambda,\alpha)\frac{L^2}{\sqrt{\ln L}}$ & Thm.~\ref{thm:dichotomy}(I) & $\OK$ sieve + Ratio Lemma \\
+$g(\Lambda) \in \{2,3\}$ lattices, any $b$ & $|D(A,\{b\})| \ge |A|/(6 - g(\Lambda)) \ge |A|/4$ & Thm.~\ref{thm:dichotomy}(II) & Conic rank ($\le 6-g$/circle) \\
+Full grid $G_L(\Lambda)$ ($g = 1$), any $b$ & $|D(G_L(\Lambda),\{b\})| \ge c_\Lambda\frac{L^2}{\sqrt{\ln L}}$ & Thm.~\ref{thm:full-grid-all} & One-pin sieve ($W=1$) \\
+Exceptional pins, $\Z^2$, $\varepsilon \in (0,1]$ & $|\mathcal{E}(A; c)| < \varepsilon L^2$, $c \asymp \frac{\alpha^{11}}{1+(\ln\ln(4/\varepsilon))^2}$ & Thm.~\ref{thm:almost-all-poly} & Tail drop + moments \\
+Symmetric $A = B \subseteq G_L$ & $|D(A,A)| \ge \frac{1}{k} R((L/k)^2) \gg \alpha^3\frac{L^2}{\sqrt{\ln L}}$ & Prop.~\ref{prop:symmetric} & 4-quadrant $4L^2$ box \\
+Irrational pin $b \notin \Q^2$ on $\Z^2$ & $|D(A,\{b\})| \ge \frac{\alpha}{2} L^2$ & Cor.~\ref{cor:gauss-shrinkage}(i) & Cramer's rule ($\le 2$/circle) \\
+Rational $q(b) \ge \sqrt{\ln L}$ on $\Z^2$ & $|D(A,\{b\})| \ge \frac{\alpha^2}{1600}\frac{L^2}{\sqrt{\ln L}}$ & Cor.~\ref{cor:gauss-shrinkage}(ii) & Gauss-reduced basis \\
+Far field $R \ge \max(2L, L\sqrt{\ln L})$ & $|D(A,\{b\})| \ge \frac{\alpha^2}{502}\frac{L^2}{\sqrt{\ln L}}$ & Cor.~\ref{cor:far-field}(i) & Pick's theorem \\
+Single box $|B_0| \ge \beta(L)L^2$, $\beta \to 0$ & $|D(A,B_0)| = o(L^2/\sqrt{\ln L})$ & Thm.~\ref{thm:phase-transition} & Factor-2 tilt + Rankin \\
+Sparse grid $B = M G_L$, $|B| = L^2$ & $W(A,B) = o(L^4/\sqrt{\ln L})$ & Thm.~\ref{thm:r2-obstruction} & Exact $r_2$-cancellation \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The rest of the paper is organized as follows. Section~\ref{sec:prelims} collects the number-theoretic, sieve-theoretic, and lattice-geometric preliminaries. Section~\ref{sec:dichotomy} proves the dichotomy for all 2D lattices (Theorems~\ref{thm:dichotomy} and~\ref{thm:full-grid-all}) together with the optimality upper bound. Section~\ref{sec:poly} proves the exceptional-set and polynomial-density theorem on $\Z^2$ (Theorem~\ref{thm:almost-all-poly}, Corollary~\ref{cor:almost-all}, and Proposition~\ref{prop:symmetric}). Section~\ref{sec:energy} establishes the explicit Gauss-basis and Pick's-theorem circle-energy bounds (Theorems~\ref{thm:gauss-shrinkage} and~\ref{thm:far-field}). Section~\ref{sec:obstructions} proves the single-box phase transition and $1/r_2$-weighting obstruction (Theorems~\ref{thm:phase-transition} and~\ref{thm:r2-obstruction}). Section~\ref{sec:open} concludes with open problems.
+
+\section{Preliminaries}\label{sec:prelims}
+
+We assemble the standard external inputs and elementary lattice counting lemmas used in the proofs.
+
+\subsection{Imaginary quadratic fields, sums of two squares, and Mertens' theorem}\label{subsec:nt-prelims}
+
+Let $K = \Q(\sqrt{d_K}) \subset \C$ be an imaginary quadratic field of fundamental discriminant $d_K < 0$ ($|d_K| \ge 3$), with ring of integers
+\begin{equation}\label{eq:ok-basis}
+\OK = \Z + \Z\omega, \qquad
+\omega := \begin{cases} \sqrt{d_K}/2, & d_K \equiv 0 \pmod 4, \\ (1 + \sqrt{d_K})/2, & d_K \equiv 1 \pmod 4, \end{cases}
+\qquad \rho := 1 + |\omega| \ge 2.
+\end{equation}
+Notice that $\covol(\OK) = \operatorname{Im}(\omega) = \sqrt{|d_K|}/2$ and $|\OK^\times| \in \{2,4,6\}$. Let $\chi = \chi_{d_K}$ denote the Kronecker symbol; a rational prime $p$ splits in $\OK$ as $(p) = \mathfrak{p}\bar{\mathfrak{p}}$ ($\mathfrak{p} \neq \bar{\mathfrak{p}}$) if and only if $\chi(p) = 1$, ramifies as $(p) = \mathfrak{p}^2$ if $p \mid d_K$, and remains inert if $\chi(p) = -1$. For $z \in K \subset \C$, $N(z) = z\bar{z} = |z|^2$. We record four elementary facts about $\OK$ (none of which uses the finiteness or size of the class group):
+\begin{enumerate}[label=\textbf{(F\arabic*)},leftmargin=2.8em,itemsep=2pt]
+\item Fractional ideals of $\OK$ factor uniquely into prime ideals; every nonzero ideal $\mathfrak{a}$ satisfies $\mathfrak{a}\bar{\mathfrak{a}} = (N\mathfrak{a})$, and the ideal norm $N$ is completely multiplicative.
+\item If $\mathfrak{b} \subseteq \OK$ is a nonzero integral ideal and $v \in \mathfrak{b} \setminus \{0\}$, then $N(\mathfrak{b}) \mid N(v)$, hence $|v| \ge \sqrt{N(\mathfrak{b})}$; in particular $|v| \ge 1$ for every $v \in \OK \setminus \{0\}$.
+\item If $p$ splits in $\OK$ as $(p) = \mathfrak{p}\bar{\mathfrak{p}}$ and $j \ge 1$, then the natural map $\Z \to \OK / \mathfrak{p}^j$ has kernel $\{m \in \Z : v_{\mathfrak{p}}(m) \ge j\} = p^j\Z$ (since $v_{\mathfrak{p}}(p) = 1$), and because $|\OK/\mathfrak{p}^j| = p^j = |\Z/p^j\Z|$, it induces an isomorphism $\OK / \mathfrak{p}^j \cong \Z / p^j\Z$. By the Chinese remainder theorem, the same holds for any product $\mathfrak{b} = \prod_i \mathfrak{p}_i^{j_i}$ over pairwise distinct split rational primes $p_i$: $\OK / \mathfrak{b} \cong \Z / N(\mathfrak{b})\Z$. We call such an integral ideal $\mathfrak{b}$ \emph{cyclic}.
+\item The dual lattice of $\OK$ with respect to the trace form is $\OK^\vee := \{x \in K : \Tr(x\OK) \subseteq \Z\} = (\sqrt{d_K})^{-1}\OK$ (verified directly on the $\Z$-basis $\{1, \omega\}$ for both $d_K \equiv 0, 1 \pmod 4$, noting $\sqrt{d_K} \in \OK$ as $2\omega$ or $2\omega - 1$).
+\end{enumerate}
+
+In the special case $K = \Q(i)$ ($d_K = -4$, $\OK = \Zi$), a positive integer $m$ satisfies $r_2(m) > 0$ if and only if $v_p(m)$ is even for every prime $p \equiv 3 \pmod 4$, in which case
+\begin{equation}\label{eq:r2-formula}
+r_2(m) = 4 \prod_{\substack{p \equiv 1 \pmod 4 \\ p \mid m}} \bigl(v_p(m) + 1\bigr).
+\end{equation}
+In particular, if $d \ge 1$ has only prime factors $p \equiv 1 \pmod 4$, then for every $n \ge 1$,
+\begin{equation}\label{eq:r2-mult}
+r_2(d n) > 0 \iff r_2(n) > 0.
+\end{equation}
+We fix once and for all a choice $\pi_p \in \Zi$ of one of the two conjugate Gaussian primes above each rational prime $p \equiv 1 \pmod 4$, and more generally a choice $\mathfrak{p}_p \mid p$ of one prime ideal above each split prime $p$ in $\OK$.
+
+\begin{lemma}[Landau--Ramanujan count~\cite{Landau1908}]\label{lem:landau}
+There exist absolute constants $\KL > 0$ and $C_{\mathrm{Lan}} \ge 1$ such that
+\[
+R(X) := \#\bigl\{1 \le m \le X : r_2(m) > 0\bigr\} \sim \KL\,\frac{X}{\sqrt{\ln X}} \qquad (X \to \infty),
+\]
+and $R(X) \le C_{\mathrm{Lan}} X / \sqrt{\ln X}$ for all $X \ge 2$.
+\end{lemma}
+
+\begin{lemma}[Two-sided Mertens estimates for split primes~\cite{Williams1974}]\label{lem:mertens}
+Let $K = \Q(\sqrt{d_K})$ be an imaginary quadratic field with Kronecker symbol $\chi = \chi_{d_K}$. Then as $x \to \infty$,
+\begin{equation}\label{eq:mertens-K}
+\sum_{\substack{p \le x \\ \chi(p) = 1}} \frac{1}{p} = \frac{1}{2}\ln\ln x + O_K(1),
+\qquad
+\prod_{\substack{p \le x \\ \chi(p) = 1}} \left(1 - \frac{1}{p}\right) \asymp_K \frac{1}{\sqrt{\ln x}}.
+\end{equation}
+In particular, there exists a constant $c_K > 0$ depending only on $K$ such that $\prod_{p \le x,\, \chi(p) = 1} (1 - 1/p) \ge c_K / \sqrt{\ln x}$ for all $x \ge 2$. Moreover, there exist absolute constants $K_1, K_2 \ge 1$ such that for all $2 \le w_1 < w_2$,
+\begin{equation}\label{eq:sieve-dim}
+\begin{gathered}
+\prod_{w_1 \le p < w_2} \left(1 - \frac{1}{p}\right)^{-1} \le K_1\,\frac{\ln w_2}{\ln w_1}, \\
+\prod_{\substack{w_1 \le p < w_2 \\ p \equiv 1 \pmod 4}} \left(1 - \frac{1}{p}\right)^{-1} \le K_2 \left(\frac{\ln w_2}{\ln w_1}\right)^{1/2},
+\qquad
+\prod_{\substack{w_1 \le p < w_2 \\ p \equiv 1 \pmod 4}} \left(1 - \frac{2}{p}\right)^{-1} \le K_2\,\frac{\ln w_2}{\ln w_1},
+\end{gathered}
+\end{equation}
+and an absolute constant $K_0 \ge 1$ such that for all $100 \le w_1 < w_2$,
+\begin{equation}\label{eq:sieve-dim-all}
+\prod_{\substack{w_1 \le p < w_2 \\ p > 100}} \left(1 - \frac{2}{p}\right)^{-1} \le K_0 \left(\frac{\ln w_2}{\ln w_1}\right)^2.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since $\chi = \chi_{d_K}$ is a primitive quadratic character modulo $|d_K|$, the condition $\chi(p) = 1$ selects exactly $\varphi(|d_K|)/2$ reduced residue classes modulo $|d_K|$. Taking logarithms and summing Williams~\cite{Williams1974}, Theorem~1 (which supplies the uniform $O(1/\ln x)$ error term in each reduced residue class), over these $\varphi(|d_K|)/2$ classes yields both asymptotic relations in~\eqref{eq:mertens-K}. Classical Mertens' theorem over all primes gives the first inequality in~\eqref{eq:sieve-dim} and~\eqref{eq:sieve-dim-all}, while specializing Williams's estimate to $d_K = -4$ yields the remaining two inequalities in~\eqref{eq:sieve-dim}.
+\end{proof}
+
+We also recall the classical upper bound for mean values of bounded multiplicative functions (Hall--Tenenbaum / Halberstam--Richert; see Tenenbaum~\cite{Tenenbaum2015}, Chapter~III.3, Theorem~3.5): for any multiplicative function $f : \N \to [0,1]$ and $X \ge 2$,
+\begin{equation}\label{eq:hall-tenenbaum}
+\sum_{n \le X} f(n) \ll \frac{X}{\ln X}\exp\!\left(\sum_{p \le X} \frac{f(p)}{p}\right).
+\end{equation}
+
+\subsection{The Fundamental Lemma of the combinatorial sieve}\label{subsec:sieve}
+
+We record the two forms of the Fundamental Lemma of the combinatorial sieve used below: the exponential-error form of Friedlander--Iwaniec~\cite{FriedlanderIwaniec2010} (Lemma~6.8 and Theorem~6.9; see also Merikoski~\cite{Merikoski2025}, Lemma~2.5) and the super-exponential-error form of Halberstam--Richert~\cite{HalberstamRichert1974} (Theorem~2.5, p.~82).
+
+\begin{lemma}[Fundamental Lemma of the sieve~\cite{FriedlanderIwaniec2010, HalberstamRichert1974, Merikoski2025}]\label{lem:fund-sieve}
+Let $\mathcal{A}$ be a finite multiset equipped with subsets $\Omega_p \subseteq \mathcal{A}$ for primes $p \in \mathcal{Q} \subseteq [2,y]$, and write $\Pi := \prod_{p \in \mathcal{Q}} p$. Suppose there exist $X > 0$, a multiplicative function $g$ with $0 \le g(p) < 1$ for $p \in \mathcal{Q}$, and constants $\kappa > 0$, $K \ge 1$ such that
+\[
+\prod_{\substack{w_1 \le p < w_2 \\ p \in \mathcal{Q}}} \bigl(1 - g(p)\bigr)^{-1} \le K \left(\frac{\ln w_2}{\ln w_1}\right)^{\kappa}
+\qquad (2 \le w_1 < w_2),
+\]
+and set $r_d := \bigl|\bigcap_{p \mid d} \Omega_p\bigr| - g(d) X$ for squarefree $d \mid \Pi$. Let $D \ge y \ge 2$ and $s := \frac{\ln D}{\ln y}$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em,itemsep=3pt]
+\item \emph{Exponential error form~\cite{FriedlanderIwaniec2010, Merikoski2025}.} There exist a threshold $s_1(\kappa, K) \ge 9\kappa + 1$ and a constant $A_0 = A_0(\kappa, K) \ge 1$, depending only on $\kappa$ and $K$, such that for all $s \ge s_1(\kappa, K)$,
+\begin{equation}\label{eq:fl-exp}
+\Biggl|\mathcal{A} \setminus \bigcup_{p \in \mathcal{Q}} \Omega_p\Biggr|
+= X \prod_{p \in \mathcal{Q}} \bigl(1 - g(p)\bigr)\Bigl(1 + O_{\kappa,K}(e^{-s})\Bigr)
++ \theta \sum_{\substack{d \mid \Pi \\ d \le D}} |r_d|,
+\qquad |\theta| \le 1,
+\end{equation}
+where the relative error term has magnitude at most $A_0 e^{-s}$.
+\item \emph{Super-exponential error form~\cite{HalberstamRichert1974}.} There exists a threshold $s_2(\kappa, K) \ge 2$, depending only on $\kappa$ and $K$, such that for all $s \ge s_2(\kappa, K)$, the relative error in~\eqref{eq:fl-exp} can be sharpened to $O_{\kappa,K}\bigl(e^{-\frac{1}{2} s\ln s}\bigr)$ (equivalently $O_{\kappa,K}(s^{-s/2})$).
+\end{enumerate}
+In particular, for fixed $\kappa$ and $K$ and any tolerance $\delta \in (0,1/2]$, there exists $s_0(\delta)$---with $s_0(\delta) = \max(s_1(\kappa, K), \ln(A_0/\delta))$ in~\textup{(i)}, and $s_0(\delta) \asymp_{\kappa,K} \frac{\ln(2/\delta)}{\ln\ln(4/\delta)}$ in~\textup{(ii)}---such that for all $s \ge s_0(\delta)$ the relative error is at most $\delta$.
+\end{lemma}
+
+\subsection{Lattice counting in shifted Gaussian ideals and irrational pins}\label{subsec:lattice-lemmas}
+
+\begin{lemma}[Lattice points in shifted Gaussian ideals]\label{lem:ideal-count}
+Let $\mathfrak{d} = (\gamma) \subset \Zi$ be a nonzero ideal of norm $d = N(\gamma) \ge 1$, let $r \in \Zi$, and let $L \ge 1$. Then
+\begin{equation}\label{eq:ideal-count}
+\#\bigl(G_L \cap (r + \mathfrak{d})\bigr) = \frac{L^2}{d} + O\!\left(\frac{L}{\sqrt{d}} + 1\right),
+\end{equation}
+with an absolute implied constant.
+\end{lemma}
+
+\begin{proof}
+The lattice $\mathfrak{d} = \gamma \Zi$ is a rotated square lattice with orthogonal basis $\{\gamma, i\gamma\}$ of side length $\sqrt{d}$ and covolume $d$. To each point $z \in r + \mathfrak{d}$ associate its shifted fundamental square $Q_z := z + \{t_1 \gamma + t_2 i\gamma : t_1, t_2 \in [0,1)\}$, which has area $d$ and diameter $\sqrt{2d}$; the squares $Q_z$ are pairwise disjoint and tile $\R^2$.
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+\item \emph{Upper bound:} Every $z \in G_L \cap (r + \mathfrak{d})$ satisfies $Q_z \subseteq [-\sqrt{2d}, L + \sqrt{2d}]^2$, so comparing areas gives $d \cdot \#(G_L \cap (r + \mathfrak{d})) \le (L + 2\sqrt{2d})^2 = L^2 + 4\sqrt{2}\,L\sqrt{d} + 8d$.
+\item \emph{Lower bound:} If $L < 2\sqrt{2d}$, then $L^2 < 8d$, so $d \cdot \#(G_L \cap (r + \mathfrak{d})) \ge 0 > L^2 - 8d$. If $L \ge 2\sqrt{2d}$, consider the inner square $I := [\sqrt{2d}, L - \sqrt{2d}]^2$. Every $z \in r + \mathfrak{d}$ whose tile $Q_z$ intersects $I$ lies within distance $\sqrt{2d}$ of $I$, hence satisfies $z \in [0,L)^2 \cap \Z^2 = G_L$. Since these tiles cover $I$, comparing areas gives $d \cdot \#(G_L \cap (r + \mathfrak{d})) \ge (L - 2\sqrt{2d})^2 = L^2 - 4\sqrt{2}\,L\sqrt{d} + 8d$.
+\end{itemize}
+Combining both bounds and dividing by $d$ yields~\eqref{eq:ideal-count}.
+\end{proof}
+
+\begin{lemma}[Exact irrational-pin bound in $\Z^2$]\label{lem:irrational}
+Let $b \in \R^2 \setminus \Q^2$. Then every circle centered at $b$ contains at most two points of $\Z^2$. Consequently, for every finite subset $A \subseteq \Z^2$, $|D(A,\{b\})| \ge |A|/2$.
+\end{lemma}
+
+\begin{proof}
+Suppose three distinct points $z_1, z_2, z_3 \in \Z^2$ lie on a circle centered at $b = (b_x, b_y)$. Since a line meets a circle in at most two points, $z_1, z_2, z_3$ are not collinear. Writing $z_j = (x_j, y_j)$, the two perpendicular-bisector equations
+\[
+2(x_j - x_1) b_x + 2(y_j - y_1) b_y = (x_j^2 + y_j^2) - (x_1^2 + y_1^2) \qquad (j = 2, 3)
+\]
+form a $2 \times 2$ linear system with integer coefficients and nonzero determinant $4\det(z_2 - z_1, z_3 - z_1) \neq 0$. By Cramer's rule, $b \in \Q^2$, a contradiction. Thus every fiber of $a \mapsto |a - b|$ on $A$ has size at most $2$, giving $|D(A,\{b\})| \ge |A|/2$.
+\end{proof}
+
+\section{Dichotomy for All Two-Dimensional Lattices}\label{sec:dichotomy}
+
+In this section we prove Theorems~\ref{thm:dichotomy} and~\ref{thm:full-grid-all} in full generality.
+
+\subsection{Non-rational lattices (\texorpdfstring{$g(\Lambda) \in \{2,3\}$}{g(Lambda) in {2,3}}): Proof of Theorem~\ref{thm:dichotomy}(II)}\label{subsec:non-rational}
+
+The conic-dimension criterion below is elementary; we include a short self-contained proof so that the Gram-dimension dichotomy is completely explicit. Let $\Lambda = \Z e_1 + \Z e_2 \subset \R^2$ have Gram coefficients $(g_{11}, g_{12}, g_{22})$ and Gram dimension $g = g(\Lambda) \in \{1,2,3\}$. Identifying $z = x e_1 + y e_2 \in \Lambda$ with its integer coordinate vector $p = (x,y) \in \Z^2$, set $\ell_i := 2\langle e_i, b\rangle$ ($i = 1, 2$) for any $b \in \R^2$. Note that $b \mapsto (\ell_1, \ell_2)$ is an $\R$-linear bijection $\R^2 \to \R^2$, and
+\begin{equation}\label{eq:phi-b}
+\Phi_b(x,y) := \|z - b\|^2 - \|b\|^2 = g_{11} x^2 + g_{12} xy + g_{22} y^2 - \ell_1 x - \ell_2 y.
+\end{equation}
+
+\begin{lemma}[Conics through $k \le 5$ non-collinear points]\label{lem:conics}
+Let $p_1, \dots, p_k \in \R^2$ be $k \le 5$ pairwise distinct points, no three of which are collinear. Then the real vector space $\mathcal{C}(p_1, \dots, p_k)$ of polynomials of total degree at most $2$ in $(x,y)$ vanishing at every $p_j$ has dimension exactly $6 - k$.
+\end{lemma}
+
+\begin{proof}
+The space $\R[x,y]_{\le 2}$ of polynomials of total degree at most $2$ has dimension $6$, so it suffices to show that the $k$ point-evaluation functionals $\mathrm{ev}_{p_j} : \R[x,y]_{\le 2} \to \R$ are linearly independent. Fix $j \in \{1, \dots, k\}$. Partition the remaining $k - 1 \le 4$ points into at most two subsets of size at most $2$ (for $k = 1$, zero subsets). For each subset, choose a line passing through its points that avoids $p_j$: if the subset has two points, their unique connecting line avoids $p_j$ because no three points are collinear; if it has one point, choose any line through it avoiding $p_j$. The product of the defining linear polynomials of these at most two lines (taking the empty product to be $1$ when $k = 1$) has degree at most $2$, vanishes at every $p_i$ ($i \neq j$), and is nonzero at $p_j$. Hence the evaluation map $\R[x,y]_{\le 2} \to \R^k$ is surjective, and $\dim_{\R} \mathcal{C}(p_1, \dots, p_k) = 6 - k$.
+\end{proof}
+
+\begin{lemma}[$\Q$-decomposition of $\Phi_b$]\label{lem:q-decomp}
+Let $\mathcal{V} := \spans_{\Q}(g_{11}, g_{12}, g_{22})$ (dimension $g$) and $\mathcal{U}_b := \spans_{\Q}(g_{11}, g_{12}, g_{22}, \ell_1, \ell_2)$ (dimension $e \in [g, g+2]$). Choose a $\Q$-basis $\omega_1, \dots, \omega_g$ of $\mathcal{V}$ and extend it to a $\Q$-basis $\omega_1, \dots, \omega_e$ of $\mathcal{U}_b$. Writing
+\[
+\Phi_b(x,y) = \sum_{i=1}^e \omega_i F_i(x,y), \qquad F_i(x,y) = a_i x^2 + b_i xy + c_i y^2 - \lambda_{i1} x - \lambda_{i2} y \in \Q[x,y],
+\]
+with $a_i = b_i = c_i = 0$ for $i > g$, the following hold:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em,itemsep=2pt]
+\item the homogeneous quadratic parts $q_i := a_i x^2 + b_i xy + c_i y^2$ ($1 \le i \le g$) are $\R$-linearly independent;
+\item for every $i > g$, $F_i$ is a nonzero homogeneous linear form;
+\item for all $p, p' \in \Z^2$, $\Phi_b(p) = \Phi_b(p')$ if and only if $F_i(p) = F_i(p')$ for all $1 \le i \le e$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Expanding the five coefficients $(g_{11}, g_{12}, g_{22}, \ell_1, \ell_2)$ in the basis $\omega_1, \dots, \omega_e$ produces the polynomials $F_i \in \Q[x,y]$. For~(a), the columns of the rational $g \times 3$ matrix $(a_i, b_i, c_i)_{1 \le i \le g}$ are the coordinate vectors of $g_{11}, g_{12}, g_{22}$ in $\mathcal{V}$, which span $\mathcal{V}$; hence this matrix has rank $g$ over $\Q$, and therefore also over $\R$, so its rows are $\R$-linearly independent. For~(b), the columns of $(\lambda_{i1}, \lambda_{i2})_{i > g}$ span $\mathcal{U}_b / \mathcal{V}$, so every row is nonzero. For~(c), $\Phi_b(p) - \Phi_b(p') = \sum_{i=1}^e \omega_i(F_i(p) - F_i(p'))$ with $F_i(p) - F_i(p') \in \Q$, and $\omega_1, \dots, \omega_e$ are $\Q$-linearly independent.
+\end{proof}
+
+\begin{theorem}[Universal Circle Lemma for 2D lattices]\label{thm:circle-lemma}
+Let $\mathcal{S} \subset \R^2$ be a circle with arbitrary center $b \in \R^2$ and radius $r > 0$.
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em,itemsep=2pt]
+\item If $g(\Lambda) \ge 2$, then $|\mathcal{S} \cap \Lambda| \le 6 - g(\Lambda)$ (that is, at most $4$ points when $g(\Lambda) = 2$, and at most $3$ points when $g(\Lambda) = 3$). Equivalently, any circle containing $5$ points of $\Lambda$ forces $g(\Lambda) = 1$.
+\item If $e = \dim_{\Q}\mathcal{U}_b > g(\Lambda)$ (in particular, whenever $g(\Lambda) = 1$ and $b \notin \Q\Lambda$), then $|\mathcal{S} \cap \Lambda| \le 2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Let $p_1, \dots, p_k \in \Z^2$ be the coordinates of $k$ distinct points of $\mathcal{S} \cap \Lambda$, choosing $k := \min(5, |\mathcal{S} \cap \Lambda|)$. Because the coordinate map $\Z^2 \to \Lambda$ is an invertible linear map and a line intersects $\mathcal{S}$ in at most $2$ points, no three of $p_1, \dots, p_k$ are collinear. On $\mathcal{S}$ we have $\Phi_b \equiv r^2 - \|b\|^2$, so Lemma~\ref{lem:q-decomp}(c) forces $F_i(p_j) = c_i := F_i(p_1)$ for all $1 \le i \le e$ and $1 \le j \le k$.
+
+For~(2), if $e > g$, pick $i > g$. By Lemma~\ref{lem:q-decomp}(b), $F_i - c_i$ is a polynomial of exact degree $1$ vanishing at every $p_j$, so all points of $\mathcal{S} \cap \Lambda$ lie on a single line, giving $|\mathcal{S} \cap \Lambda| \le 2$. In particular, when $g = 1$ with $(g_{11}, g_{12}, g_{22}) = \lambda(a_0, b_0, c_0)$ and $b = \beta_1 e_1 + \beta_2 e_2 \notin \Q\Lambda$, we have
+\[
+\begin{pmatrix} \ell_1 \\ \ell_2 \end{pmatrix} = \lambda \begin{pmatrix} 2a_0 & b_0 \\ b_0 & 2c_0 \end{pmatrix} \begin{pmatrix} \beta_1 \\ \beta_2 \end{pmatrix} \notin \lambda\Q^2
+\]
+because the matrix has determinant $4 a_0 c_0 - b_0^2 = -\Delta_0 > 0$ and rational entries; thus $e > 1 = g$.
+
+For~(1), the $g$ polynomials $F_1 - c_1, \dots, F_g - c_g$ all belong to $\mathcal{C}(p_1, \dots, p_k)$ and are $\R$-linearly independent since their homogeneous quadratic parts are independent by Lemma~\ref{lem:q-decomp}(a). Lemma~\ref{lem:conics} yields $g \le \dim_{\R}\mathcal{C}(p_1, \dots, p_k) = 6 - k$, i.e., $k \le 6 - g$. When $g \ge 2$, we have $6 - g \le 4 < 5$; since $k = \min(5, |\mathcal{S} \cap \Lambda|) \le 4$, we must have $|\mathcal{S} \cap \Lambda| = k \le 6 - g$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:dichotomy}\textup{(II)}]
+For $g(\Lambda) \ge 2$, any finite $A \subset \Lambda$, and any $b \in \R^2$, Theorem~\ref{thm:circle-lemma}(1) shows that every positive distance value $r > 0$ is attained by at most $6 - g(\Lambda)$ points of $A$, while $r = 0$ is attained by at most $1 \le 6 - g(\Lambda)$ point. Hence $|D(A,\{b\})| \ge |A|/(6 - g(\Lambda)) \ge |A|/4$.
+
+To verify sharpness of $1/4$ for $g(\Lambda) = 2$, consider the rectangular lattice with $g_{12} = 0$ and $g_{11}/g_{22} \notin \Q$, $A = G_L(\Lambda)$, and midpoint pin $b = \frac{L-1}{2}(e_1 + e_2)$. Then $\|x e_1 + y e_2 - b\|^2 = g_{11}(x - \frac{L-1}{2})^2 + g_{22}(y - \frac{L-1}{2})^2$ depends only on $(|x - \frac{L-1}{2}|, |y - \frac{L-1}{2}|)$, giving $|D(G_L(\Lambda), \{b\})| = \lceil L/2 \rceil^2$, which equals $|A|/4$ for every even $L$.
+\end{proof}
+
+\begin{remark}[Irrational rhombi and complete classification of pins]\label{rem:rhombus}
+Theorem~\ref{thm:circle-lemma} admits no exceptions. In particular, an irrational rhombus with $\|x e_1 + y e_2\|^2 = x^2 + y^2 + 2\gamma xy$ ($\gamma \notin \Q$, so $g(\Lambda) = 2$) never produces more than $4$ lattice points on any circle: at $b = 0$, $F_1 = x^2 + y^2$ and $F_2 = xy$ yield the $4$-element orbit $\{\pm(x,y), \pm(y,x)\}$; at $b = \frac{L-1}{2}(e_1 + e_2)$, symmetry again gives $4$ equidistant points; and at the half-edge pin $b = \frac{1}{2}e_1$, the system $(x' - \frac{1}{2})^2 + y'^2 = (x - \frac{1}{2})^2 + y^2$ and $(x' - \frac{1}{2}) y' = (x - \frac{1}{2}) y$ admits over $\R^2$ the four solutions $\pm(x - \frac{1}{2}, y)$ and $\pm(y, x - \frac{1}{2})$, but the two coordinate-swapped solutions are ruled out over $\Z^2$ by half-integer parity ($x' - \frac{1}{2} \in \Z + \frac{1}{2}$ versus $y \in \Z$), leaving at most $2$ lattice points per circle. More generally, every pin $b \in \R^2$ falls into one of five exhaustive cases: $(g=3) \Rightarrow \le 3$; $(g=2, e=2) \Rightarrow \le 4$; $(g=2, e>2) \Rightarrow \le 2$; $(g=1, b \notin \Q\Lambda) \Rightarrow \le 2$; and $(g=1, b \in \Q\Lambda)$, which is handled next.
+\end{remark}
+
+\subsection{Rational lattices (\texorpdfstring{$g(\Lambda) = 1$}{g(Lambda) = 1}): Embedding into \texorpdfstring{$\OK$}{O\_K} and class-number-free tools}\label{subsec:ok-tools}
+
+Suppose now that $g(\Lambda) = 1$, so $(g_{11}, g_{12}, g_{22}) = \lambda(a_0, b_0, c_0)$ with $\lambda > 0$, $a_0, b_0, c_0 \in \Z$, $a_0 > 0$, and $\Delta_0 := b_0^2 - 4a_0 c_0 < 0$ (no primitivity assumption is needed). Let $K := \Q(\sqrt{\Delta_0})$ have fundamental discriminant $d_K$, write $\Delta_0 = f^2 d_K$ ($f \in \Z_{\ge 1}$), and let $\OK = \Z + \Z\omega$ and $\rho = 1 + |\omega| \ge 2$ be as in~\eqref{eq:ok-basis}. Set $\omega_\Delta := \frac{b_0 + \sqrt{\Delta_0}}{2} = u + f\omega$, where $u := b_0/2$ if $d_K \equiv 0 \pmod 4$ and $u := (b_0 - f)/2$ if $d_K \equiv 1 \pmod 4$; since $b_0^2 \equiv \Delta_0 = f^2 d_K \pmod 4$, we have $u \in \Z$ in both cases.
+
+\begin{lemma}[Similarity embedding into $\OK$]\label{lem:embed-R}
+The $\R$-linear map $\varphi : \R^2 \to \C$ defined by $\varphi(e_1) := a_0$ and $\varphi(e_2) := \omega_\Delta$ is a similarity satisfying $|\varphi(z)|^2 = \frac{a_0}{\lambda}\|z\|^2$ for all $z \in \R^2$. Setting $R := a_0 + 2|u| + 2f$, $L' := R L$, and $\tau_0 := |u| L + f L \omega \in \OK$, we have
+\begin{equation}\label{eq:embed-box}
+\varphi\bigl(G_L(\Lambda)\bigr) + \tau_0 \subseteq G_{L'}(\OK) := \bigl\{X + Y\omega : X, Y \in \Z,\ 0 \le X, Y < L'\bigr\}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For all $x, y \in \R$, the polynomial identity
+\[
+N(a_0 x + \omega_\Delta y) = \left(a_0 x + \frac{b_0}{2} y\right)^2 + \frac{|\Delta_0|}{4} y^2 = a_0\bigl(a_0 x^2 + b_0 xy + c_0 y^2\bigr) = \frac{a_0}{\lambda}\|x e_1 + y e_2\|^2
+\]
+confirms that $\varphi$ is a similarity. For $0 \le x, y < L$, $\varphi(x e_1 + y e_2) + \tau_0 = (a_0 x + u y + |u| L) + (f y + f L)\omega$ satisfies $0 \le a_0 x + u y + |u| L < (a_0 + 2|u|) L \le L'$ and $0 \le f y + f L < 2 f L \le L'$.
+\end{proof}
+
+Because similarities and translations preserve the number of distinct distances, Theorem~\ref{thm:dichotomy}(I) reduces via Lemma~\ref{lem:embed-R} (applied with $L' = RL$, $\alpha' = \alpha/R^2$, and $\beta' = 1/R^2$) to a two-density theorem on $G_L(\OK)$ (Theorem~\ref{thm:ok-twodensity} below). We next develop five self-contained arithmetic lemmas in $\OK$ that completely bypass the class group.
+
+\begin{lemma}[Residue-class counting in cyclic ideals]\label{lem:ok-residue}
+Let $\mathfrak{b} \subseteq \OK$ be a cyclic integral ideal of norm $m = N(\mathfrak{b})$ (as in \textup{\textbf{(F3)}}), and let $c \in \OK$. Then
+\begin{equation}\label{eq:ok-residue}
+\Bigl|\#\bigl\{a \in G_L(\OK) : a \equiv c \pmod{\mathfrak{b}}\bigr\} - \frac{L^2}{m}\Bigr| \le L.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By \textbf{(F3)}, $\Z \to \OK/\mathfrak{b}$ is surjective with kernel $m\Z$, so there exist $r, c' \in \Z$ with $\omega \equiv r \pmod{\mathfrak{b}}$ and $c \equiv c' \pmod{\mathfrak{b}}$. For $a = x + y\omega \in G_L(\OK)$, the congruence $a \equiv c \pmod{\mathfrak{b}}$ is equivalent to $x \equiv c' - r y \pmod m$. For each of the $L$ values $y \in \{0, \dots, L-1\}$, the number of solutions $x \in \{0, \dots, L-1\}$ equals $L/m + \theta_y$ with $|\theta_y| < 1$. Summing over $y$ yields~\eqref{eq:ok-residue}.
+\end{proof}
+
+\begin{lemma}[Ideal points in disks]\label{lem:ok-disk}
+For every nonzero integral ideal $\mathfrak{b} \subseteq \OK$ and every real $r > 0$,
+\begin{equation}\label{eq:ok-disk}
+\#\bigl\{v \in \mathfrak{b} : 0 < |v| \le r\bigr\} \le \frac{9 r^2}{N(\mathfrak{b})}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Set $\mu := \sqrt{N(\mathfrak{b})}$. By \textbf{(F2)}, every nonzero $v \in \mathfrak{b}$ has $|v| \ge \mu$, and any two distinct elements of $\mathfrak{b}$ are separated by at least $\mu$. If $r < \mu$, the set is empty. Otherwise, the open disks of radius $\mu/2$ centered at the counted points are pairwise disjoint and contained in the disk of radius $r + \mu/2 \le \frac{3}{2}r$ around $0$. Comparing areas gives $\# \le (\frac{3}{2}r)^2 / (\mu/2)^2 = 9r^2 / N(\mathfrak{b})$.
+\end{proof}
+
+\begin{lemma}[Denominator and numerator ideals]\label{lem:denom-ideal}
+For $\beta \in K$, define its denominator ideal $\mathfrak{d}_\beta := \{v \in \OK : v\beta \in \OK\}$. Then:
+\begin{enumerate}[label=\textup{(\alph*)},leftmargin=2.2em,itemsep=2pt]
+\item $\mathfrak{d}_{\beta + z} = \mathfrak{d}_\beta$ for every $z \in \OK$;
+\item if $\beta \neq 0$, then $\mathfrak{n}_\beta := \beta \mathfrak{d}_\beta$ is an integral ideal coprime to $\mathfrak{d}_\beta$, with $N(\mathfrak{n}_\beta) = N(\mathfrak{d}_\beta)|\beta|^2$;
+\item $V_{\mathfrak{d}_\beta} := N(\mathfrak{d}_\beta) \in \mathfrak{d}_\beta$, so $V_{\mathfrak{d}_\beta}\beta \in \OK$, and when $\beta \neq 0$ the principal ideal $(V_{\mathfrak{d}_\beta}\beta)$ factors as $(V_{\mathfrak{d}_\beta}\beta) = \bar{\mathfrak{d}}_\beta \mathfrak{n}_\beta$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Part~(a) is immediate. Writing the fractional ideal $(\beta) = \prod \mathfrak{p}^{e_{\mathfrak{p}}}$ by \textbf{(F1)}, we have $\mathfrak{d}_\beta = \prod_{e_{\mathfrak{p}} < 0} \mathfrak{p}^{-e_{\mathfrak{p}}}$ and $\mathfrak{n}_\beta = \prod_{e_{\mathfrak{p}} > 0} \mathfrak{p}^{e_{\mathfrak{p}}}$, giving~(b). Part~(c) follows from $\mathfrak{d}_\beta \bar{\mathfrak{d}}_\beta = (V_{\mathfrak{d}_\beta})$ in \textbf{(F1)}.
+\end{proof}
+
+\begin{lemma}[The Ratio Lemma---class-number-free and unit-free uniqueness]\label{lem:ratio}
+Let $b \in K$, set $\mathfrak{d} := \mathfrak{d}_b$, and let $a_1, a_2 \in \OK \setminus \{b\}$ satisfy
+\[
+\mathfrak{n}_{a_i - b} = \mathfrak{g}\,\mathfrak{u}_i \qquad (i = 1, 2),
+\]
+where $\mathfrak{g}, \mathfrak{u}_1, \mathfrak{u}_2 \subseteq \OK$ are integral ideals with $N(\mathfrak{u}_1) = N(\mathfrak{u}_2) = h$. Then there exists an algebraic integer $\xi \in \OK$ with $|\xi| = h$ such that
+\begin{equation}\label{eq:ratio-lemma}
+h(a_1 - b) = \xi(a_2 - b) \qquad\text{and}\qquad h - \xi \in \mathfrak{d}.
+\end{equation}
+In particular, if $a_1 \neq a_2$, then $1 \le N(\mathfrak{d}) \le |h - \xi|^2 \le 4 h^2$ and $|h - \xi| \ge 1$.
+\end{lemma}
+
+\begin{proof}
+Set $V_{\mathfrak{d}} := N(\mathfrak{d})$ and $\tilde{w}_i := V_{\mathfrak{d}}(a_i - b) \in \OK \setminus \{0\}$ ($i = 1, 2$). By Lemma~\ref{lem:denom-ideal}(a),(c), $\mathfrak{d}_{a_i - b} = \mathfrak{d}$ and $(\tilde{w}_i) = \bar{\mathfrak{d}}\mathfrak{g}\mathfrak{u}_i$, so $N(\tilde{w}_i) = V_{\mathfrak{d}} N(\mathfrak{g}) h$ and
+\[
+(\tilde{w}_1 \bar{\tilde{w}}_2) = \bar{\mathfrak{d}}\mathfrak{g}\mathfrak{u}_1 \cdot \mathfrak{d}\bar{\mathfrak{g}}\bar{\mathfrak{u}}_2 = (V_{\mathfrak{d}})\,(N\mathfrak{g})\,\mathfrak{u}_1\bar{\mathfrak{u}}_2.
+\]
+Therefore $\xi := \tilde{w}_1\bar{\tilde{w}}_2 / (V_{\mathfrak{d}} N(\mathfrak{g})) \in K$ generates the integral ideal $\mathfrak{u}_1 \bar{\mathfrak{u}}_2$, which implies $\xi \in \OK$ and $N(\xi) = N(\mathfrak{u}_1)N(\bar{\mathfrak{u}}_2) = h^2$, i.e., $|\xi| = h$. From $\tilde{w}_1 N(\tilde{w}_2) = (\tilde{w}_1\bar{\tilde{w}}_2) \tilde{w}_2$ we obtain $\tilde{w}_1 \cdot V_{\mathfrak{d}} N(\mathfrak{g}) h = V_{\mathfrak{d}} N(\mathfrak{g})\xi \tilde{w}_2$, so $h \tilde{w}_1 = \xi \tilde{w}_2$ and dividing by $V_{\mathfrak{d}}$ yields $h(a_1 - b) = \xi(a_2 - b)$. Rearranging gives $(h - \xi) b = h a_1 - \xi a_2 \in \OK$, hence $h - \xi \in \mathfrak{d}$ by definition of $\mathfrak{d} = \mathfrak{d}_b$. Finally, if $a_1 \neq a_2$, then $\xi \neq h$, so \textbf{(F2)} gives $N(\mathfrak{d}) \le N(h - \xi) = |h - \xi|^2 \le (h + |\xi|)^2 = 4h^2$ and $|h - \xi| \ge 1$.
+\end{proof}
+
+Notice that Lemma~\ref{lem:ratio} never requires $\mathfrak{d}, \mathfrak{g}, \mathfrak{u}_1$, or $\mathfrak{u}_2$ to be principal, and $\xi$ is uniquely determined as an element (automatically absorbing all units in $\OK^\times$, including the six units when $d_K = -3$).
+
+\begin{lemma}[Dual-lattice angular-separation energy bound in $\OK$]\label{lem:ok-energy}
+Let $b \in K$, set $\Lambda_b := \{u \in \OK : \Tr(2u\bar{b}) \in \Z\}$, $q_\Lambda := [\OK : \Lambda_b]$, and $t := \max(1, |b|/L)$. Then:
+\begin{enumerate}[label=\textup{(\arabic*)},leftmargin=2.2em,itemsep=2pt]
+\item $q_\Lambda < \infty$ and $q_\Lambda \ge \sqrt{N(\mathfrak{d}_b)} \big/ \bigl(2\sqrt{|d_K|}\bigr)$.
+\item For all $L \ge 2$, with $C_1(K) := 4\rho^2(\sqrt{|d_K|} + 1) + 480\rho^3(1 + \ln\rho)$,
+\begin{equation}\label{eq:ok-energy}
+E_b\bigl(G_L(\OK)\bigr) \le C_1(K)\,L^2\left(1 + \frac{\ln L}{q_\Lambda t}\right).
+\end{equation}
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1) The map $u \mapsto \Tr(2u\bar{b}) \bmod 1$ is a homomorphism from the finitely generated abelian group $\OK$ to $\Q/\Z$, so its image is finite cyclic of order $q_\Lambda = [\OK : \Lambda_b] < \infty$. Thus $\Tr(2 q_\Lambda \bar{b}\, u) \in \Z$ for all $u \in \OK$, i.e., $2 q_\Lambda \bar{b} \in \OK^\vee$. By \textbf{(F4)}, $2 q_\Lambda \sqrt{d_K}\,\bar{b} \in \OK$; taking complex conjugates (with $\overline{\sqrt{d_K}} = -\sqrt{d_K}$) gives $2 q_\Lambda \sqrt{d_K}\, b \in \OK$, so $2 q_\Lambda \sqrt{d_K} \in \mathfrak{d}_b \setminus \{0\}$. By \textbf{(F2)}, $N(\mathfrak{d}_b) \le N(2 q_\Lambda \sqrt{d_K}) = 4 q_\Lambda^2 |d_K|$.
+
+(2) The diagonal $z = z'$ contributes $L^2$ pairs. For $z \neq z'$, write $z' - z = k u$ uniquely with $k \in \Z \setminus \{0\}$ and $u \in \OK$ primitive ($\OK \cap \R u = \Z u$) with $\arg u \in [0,\pi)$. Since $\langle z_1, z_2\rangle = \operatorname{Re}(z_1\bar{z}_2) = \frac{1}{2}\Tr(z_1\bar{z}_2)$, the circle condition $|z - b| = |z' - b|$ is equivalent to $\langle u, z + z'\rangle = 2\langle u, b\rangle$, i.e., $\Tr(2u\bar{b}) = \Tr(u\overline{(z + z')}) \in \Z$, so $u \in \Lambda_b$.
+
+\emph{Angular arc.} If $b = 0$, then $t = 1$ and $\arg u \in [0,\pi)$ lies in an arc of length $\pi \le 2\pi\rho / t$. Assume $b \neq 0$. Since $|z + z'| < 2\rho L$ for $z, z' \in G_L(\OK)$, we have $|u||b||\cos(\arg u - \arg b)| = |\langle u, b\rangle| \le \rho L |u|$. If $|b|/L \ge 2\rho$, then $|\cos(\arg u - \arg b)| \le \frac{1}{2}$, confining $\arg u \pmod \pi$ to an interval of length at most $2\arcsin(\rho L / |b|) \le \pi\rho L / |b| = \pi\rho/t$; if $|b|/L < 2\rho$, the full circle $\R/\pi\Z$ has length $\pi \le 2\pi\rho / t$. Thus in all cases (including $b = 0$), $\arg u$ lies in an arc of $\R/\pi\Z$ of length at most $2\pi\rho / t$.
+
+\emph{Angular separation.} Partition $1 \le |u| < \rho L$ into dyadic scales $T \le |u| < 2T$ ($T = 2^j$; by \textbf{(F2)}, $|u| \ge 1$). Any two distinct primitive vectors $u_1, u_2 \in \Lambda_b$ in $[0,\pi)$ on this scale are $\R$-linearly independent, and the sublattice $\Z u_1 + \Z u_2 \subseteq \Lambda_b$ has index at least $q_\Lambda$ in $\OK$. Using $\covol(\OK) = \sqrt{|d_K|}/2$,
+\[
+4 T^2 \bigl|\sin(\arg u_1 - \arg u_2)\bigr| > |u_1||u_2|\bigl|\sin(\arg u_1 - \arg u_2)\bigr| \ge q_\Lambda\,\frac{\sqrt{|d_K|}}{2},
+\]
+so $|\arg u_1 - \arg u_2|_{\R/\pi\Z} > \frac{q_\Lambda \sqrt{|d_K|}}{8 T^2}$ regardless of the skewness of $\Lambda_b$. Inside an arc of length at most $2\pi\rho/t$, there are at most $1 + \frac{16\pi\rho T^2}{q_\Lambda t \sqrt{|d_K|}}$ admissible directions $u$ on scale $T$.
+
+\emph{Pairs per direction.} We have $1 \le |k| < \rho L / T$, giving at most $2\rho L / T$ values of $k$. For fixed $(u, k)$, $z$ lies on a line orthogonal to $u$. If $v_0 \in \OK$ is a primitive lattice vector along this orthogonal direction, then $\sqrt{d_K}\, v_0 \in \OK \cap \R u = \Z u$ (since $\sqrt{d_K} \in i\R_{>0} \cap \OK$ rotates $v_0$ onto $\R u$ and $u$ is primitive), whence $|v_0| \ge |u|/\sqrt{|d_K|} \ge T/\sqrt{|d_K|}$. Since the chord inside $G_L(\OK)$ has length at most $\rho L$, there are at most $\frac{\rho L \sqrt{|d_K|}}{T} + 1 \le \rho(\sqrt{|d_K|} + 1) L / T$ points $z$.
+
+\emph{Summation.} Summing over $T = 2^j < \rho L$, using $\sum_{j=0}^\infty 4^{-j} = 4/3$ and $\lfloor \log_2(\rho L) \rfloor + 1 \le 3(1 + \ln\rho)\ln L$ (valid for all $\rho \ge 2$ and $L \ge 2$ since $\ln L \ge \ln 2$ and $2/\ln 2 < 3$, $1/(\ln 2)^2 < 3$), we obtain
+\[
+E_b\bigl(G_L(\OK)\bigr) \le L^2 + 2\rho^2(\sqrt{|d_K|} + 1) L^2 \left(\frac{4}{3} + \frac{48\pi\rho(1 + \ln\rho)\ln L}{q_\Lambda t\sqrt{|d_K|}}\right)
+\le C_1(K)\,L^2\left(1 + \frac{\ln L}{q_\Lambda t}\right),
+\]
+since $1 + \frac{8}{3}\rho^2(\sqrt{|d_K|} + 1) \le 4\rho^2(\sqrt{|d_K|} + 1)$ and $96\pi(1 + 1/\sqrt{3}) \approx 475.72 < 480$.
+\end{proof}
+
+\subsection{Two-density pinned theorem in \texorpdfstring{$\OK$}{O\_K} (arbitrary class number)}\label{subsec:ok-main}
+
+\begin{theorem}[Two-density pinned bound in $\OK$]\label{thm:ok-twodensity}
+Let $K = \Q(\sqrt{d_K})$ be any imaginary quadratic field (of arbitrary class number $h_K \ge 1$). For all $\alpha, \beta \in (0,1]$, there exists $c = c(K,\alpha,\beta) > 0$ such that for every integer $L \ge 2$, every subset $A \subseteq G_L(\OK)$ with $|A| \ge \alpha L^2$, and every subset $B \subset \C$ with $|B| \ge \beta L^2$, there exists a pin $b \in B$ satisfying
+\begin{equation}\label{eq:ok-twodensity}
+|D(A,\{b\})| \ge c\,\frac{L^2}{\sqrt{\ln L}}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Set $n := L^2$. Since $|D(A,\{b\})| \ge 1$ for every $b \in B$ and $L \ge 2$, lowering $c$ covers $2 \le L < L_0(K,\alpha,\beta)$, so we may assume $L \ge L_0(K,\alpha,\beta)$ sufficiently large. For $b \in K$, define its height
+\[
+H_b := \max\Bigl(2,\ \sqrt{N(\mathfrak{d}_b)},\ |b|/L\Bigr).
+\]
+
+\medskip
+\noindent\textbf{Step 1: Irrational, far, and large-denominator pins.}
+If $B$ contains any $b \notin K = \Q\OK$, then Theorem~\ref{thm:circle-lemma}(2) implies that every circle centered at $b$ contains at most $2$ points of $\OK$, so $|D(A,\{b\})| \ge |A|/2 \ge \frac{\alpha}{2} L^2$. If $B$ contains $b \in K$ with $H_b \ge 2\sqrt{\ln L}$, then either $\sqrt{N(\mathfrak{d}_b)} \ge 2\sqrt{\ln L}$ (giving $q_\Lambda \ge \sqrt{\ln L}/\sqrt{|d_K|}$ by Lemma~\ref{lem:ok-energy}(1) and $t \ge 1$) or $t = |b|/L \ge 2\sqrt{\ln L}$ (with $q_\Lambda \ge 1$); in either case $q_\Lambda t \ge \sqrt{\ln L}/\sqrt{|d_K|}$. Lemma~\ref{lem:ok-energy}(2) and~\eqref{eq:cs-energy} then yield $E_b(G_L(\OK)) \le 2 C_1(K)\sqrt{|d_K|}\,L^2\sqrt{\ln L}$ and
+\[
+|D(A,\{b\})| \ge \frac{|A|^2}{E_b(G_L(\OK))} \ge \frac{\alpha^2}{2 C_1(K)\sqrt{|d_K|}}\,\frac{L^2}{\sqrt{\ln L}}.
+\]
+We may therefore assume that every $b \in B$ lies in $K$ and satisfies $H_b < 2\sqrt{\ln L}$ (which in particular implies that $B$ is finite).
+
+\medskip
+\noindent\textbf{Step 2: Height pigeonholing without element factorization.}
+Decompose $B$ into dyadic shells $B_H := \{b \in B : H \le H_b < 2H\}$ for $H = 2^j \in [2, 2\sqrt{\ln L})$. Since $\sum_{j=1}^\infty 2^{-j} = 1$, there exists $H = 2^j < 2\sqrt{\ln L}$ with $|B_H| \ge |B|/H \ge \beta n / H$. Within $B_H$:
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em,itemsep=2pt]
+\item \emph{Coset $b + \OK$:} Each $b \in B_H$ has $V_b := N(\mathfrak{d}_b) < 4H^2$ and $b \in V_b^{-1}\OK$ by Lemma~\ref{lem:denom-ideal}(c). For each integer $1 \le V_{\mathrm{int}} < 4H^2$, the quotient $V_{\mathrm{int}}^{-1}\OK / \OK$ has $V_{\mathrm{int}}^2$ elements, giving strictly fewer than $(4H^2)^3 = 64 H^6$ cosets $b + \OK$. By Lemma~\ref{lem:denom-ideal}(a), the denominator ideal $\mathfrak{d}_b$ depends only on the coset $b + \OK$.
+\item \emph{Spatial cell:} Writing $b = x_b + y_b\omega$ with $x_b, y_b \in \R$, the bounds $|b| < 2 H L$, $\operatorname{Im}(\omega) = \sqrt{|d_K|}/2 \ge \sqrt{3}/2$, and $|\operatorname{Re}(\omega)| \le 1/2$ imply $|y_b| < \frac{4}{\sqrt{3}} H L < 4 H L$ and $|x_b| \le |b| + \frac{1}{2}|y_b| < 4 H L$. Hence $B_H$ is covered by $(8H)^2 = 64 H^2$ translates of the fundamental box $P_L := \{x + y\omega : 0 \le x, y < L\}$.
+\end{enumerate}
+By the pigeonhole principle over at most $64 H^6 \cdot 64 H^2 = 4096 H^8$ classes, there exists $B' \subseteq B_H$ contained in a single coset $b_0 + \OK$ and a single translate of $P_L$, of cardinality
+\begin{equation}\label{eq:ok-M}
+M := |B'| \ge \frac{\beta n}{4096 H^9}.
+\end{equation}
+All $b \in B'$ share the same denominator ideal $\mathfrak{d} := \mathfrak{d}_{b_0}$ of integer norm $V_{\mathfrak{d}} := N(\mathfrak{d}) < 4H^2$, and all differences $b - b'$ ($b, b' \in B'$) lie in $\OK$ with $|b - b'| < \rho L$. For $z \in \OK$ and $b \in B'$, set
+\begin{equation}\label{eq:ok-wb}
+\tilde{w}_b(z) := V_{\mathfrak{d}}(z - b) \in \OK, \qquad N\bigl(\tilde{w}_b(z)\bigr) = V_{\mathfrak{d}}^2 |z - b|^2,
+\end{equation}
+so that whenever $z \neq b$ we have $(\tilde{w}_b(z)) = \bar{\mathfrak{d}}\,\mathfrak{n}_{b,z}$ with $\mathfrak{n}_{b,z} := \mathfrak{n}_{z - b}$ integral and coprime to $\mathfrak{d}$ (Lemma~\ref{lem:denom-ideal}). For all $z \in G_L(\OK)$ and $b \in B'$, we have $N(\tilde{w}_b(z)) < 16 H^4 (\rho + 2)^2 H^2 L^2 < 1024(\rho + 2)^2 (\ln L)^3 L^2 \le L^3$ for $L \ge L_0(K,\alpha,\beta)$, and distinct norms correspond bijectively to distinct distances $|z - b|$.
+
+\medskip
+\noindent\textbf{Step 3: Chiral one- and two-pin sieve over $\F_p$-homomorphisms.}
+Let $K_0 \ge 1$ be the absolute constant from~\eqref{eq:sieve-dim-all}. Set
+\[
+\delta := \frac{\alpha^2}{112}, \qquad \Xi := \frac{9 \cdot 4096\, e^7 \rho^2}{\beta}, \qquad C_* := \max\!\left(100,\ \frac{4}{\delta}(9 + \ln\Xi)\right),
+\]
+\[
+W := C_* \ln(2H), \qquad k := \lfloor W \rfloor, \qquad D_0 := L^{1/10}, \qquad y := L^{\eta},
+\]
+where $\eta := 1/(10 s_0)$ and $s_0 = s_0(\delta) \ge s_1(2, K_0)$ is chosen via Lemma~\ref{lem:fund-sieve}(i) (with $\kappa = 2$ and absolute constant $K_0$) so that the relative sieve error $O_{2,K_0}(e^{-s_0})$ is at most $\delta$. Note that $W \ge 100\ln 4 > 138$, $k \ge W/2$, and $W \ll_{K,\alpha,\beta} \ln\ln L < y$ for $L \ge L_0(K,\alpha,\beta)$. Define
+\[
+\mathcal{P} := \bigl\{p \text{ prime} : W < p \le y,\ \chi(p) = 1,\ p \nmid V_{\mathfrak{d}}\bigr\},
+\qquad
+S_b := \bigl\{a \in G_L(\OK) : \mathfrak{p}_p \nmid \tilde{w}_b(a)\ \forall p \in \mathcal{P}\bigr\},
+\]
+so that $P := \prod_{p \in \mathcal{P}} (1 - 1/p) \ge c_K / \sqrt{\ln L}$ by Lemma~\ref{lem:mertens}.
+
+For every $p \in \mathcal{P}$, $V_{\mathfrak{d}}$ is invertible modulo $p$ and $V_{\mathfrak{d}} b \in \OK$, so via $\OK / \mathfrak{p}_p \cong \F_p$ the divisibility $\mathfrak{p}_p \mid \tilde{w}_b(a)$ defines a single residue class $a \equiv c_{b,p} \pmod{\mathfrak{p}_p}$. For distinct $b, b' \in B'$ with $t_0 := b - b' \in \OK \setminus \{0\}$, the classes $c_{b,p}$ and $c_{b',p}$ coincide modulo $\mathfrak{p}_p$ if and only if $V_{\mathfrak{d}} t_0 \in \mathfrak{p}_p$, i.e., $\mathfrak{p}_p \mid t_0$ (since $V_{\mathfrak{d}} \notin \mathfrak{p}_p$). For any squarefree $d$ composed of primes in $\mathcal{P}$, the ideal $\mathfrak{p}_d := \prod_{p \mid d} \mathfrak{p}_p$ is cyclic by \textbf{(F3)}, so Lemma~\ref{lem:ok-residue} gives
+\begin{align*}
+\#\bigl\{a \in G_L(\OK) : \mathfrak{p}_d \mid \tilde{w}_b(a)\bigr\} &= \frac{n}{d} + \theta_1 L, \\
+\#\bigl\{a \in G_L(\OK) : \mathfrak{p}_p \mid \tilde{w}_b(a)\tilde{w}_{b'}(a)\ \forall p \mid d\bigr\} &= n \prod_{p \mid d} g_2(p) + \theta_2\, 2^{\omega(d)} L,
+\end{align*}
+with $|\theta_1|, |\theta_2| \le 1$ and $g_2(p) = 1/p$ if $\mathfrak{p}_p \mid t_0$, $g_2(p) = 2/p$ otherwise. Both $g_1(p) = 1/p$ and $g_2(p)$ satisfy the sieve condition of Lemma~\ref{lem:fund-sieve}(i) with $\kappa = 2$ and absolute constant $K_0$ (by~\eqref{eq:sieve-dim-all}, since $p > W > 100$). The remainder sums over $d \le D_0 = L^{1/10}$ are bounded by $L \sum_{d \le D_0} \tau(d) \le L^{1.1}(1 + \ln L) \le E_1 := L^{6/5}$ for $L \ge L_0$. Setting $F(t_0) := \prod_{p \in \mathcal{P},\, \mathfrak{p}_p \mid t_0} (1 - 1/p)^{-1}$ and using $1 - 2/p < (1 - 1/p)^2$, Lemma~\ref{lem:fund-sieve}(i) gives
+\begin{equation}\label{eq:ok-sieve-bounds}
+(1 - \delta) n P - E_1 \le |S_b| \le (1 + \delta) n P + E_1,
+\qquad
+|S_b \cap S_{b'}| \le (1 + \delta) n P^2 F(t_0) + E_1.
+\end{equation}
+
+Expanding $F(v)^k = \sum_{d:\, \mathfrak{p}_d \mid v} g_k(d)$ with $g_k(p) := (1 - 1/p)^{-k} - 1 \le 7k/p$ (for $p > W \ge k \ge 2$, since $-\ln(1-1/p) \le 2/p$ and $e^x - 1 \le 3.2x$ on $[0,2]$) and applying Lemma~\ref{lem:ok-disk} with radius $r = \rho L$ yields $\#\{v \in \mathfrak{p}_d : 0 < |v| \le \rho L\} \le 9\rho^2 n / d$, hence
+\[
+\sum_{\substack{v \in \OK \\ 0 < |v| \le \rho L}} F(v)^k
+\le 9\rho^2 n \prod_{p \in \mathcal{P}} \left(1 + \frac{g_k(p)}{p}\right)
+\le 9\rho^2 n \exp\!\left(7k \sum_{p > W} \frac{1}{p^2}\right)
+\le 9\rho^2 e^7 n.
+\]
+For fixed $b \in B'$, the $M - 1$ differences $b - b'$ are distinct elements of $\OK$ with $0 < |b - b'| < \rho L$. By H\"older's inequality and~\eqref{eq:ok-M}, since $\ln(\Xi H^9) \le (9 + \ln\Xi)\ln(2H)$ and $k \ge W/2 \ge \frac{2}{\delta}(9 + \ln\Xi)\ln(2H)$,
+\begin{equation}\label{eq:ok-holder}
+\frac{1}{M}\sum_{\substack{b' \in B' \\ b' \neq b}} F(b - b')
+\le \left(\frac{9\rho^2 e^7 n}{M}\right)^{1/k}
+\le \bigl(\Xi H^9\bigr)^{1/k}
+\le e^{\delta/2} \le 1 + \delta.
+\end{equation}
+For $T(a) := \sum_{b \in B'} \ind_{S_b}(a)$, expanding the variance with~\eqref{eq:ok-sieve-bounds} and~\eqref{eq:ok-holder} gives
+\[
+\sum_{a \in G_L(\OK)} \bigl(T(a) - M P\bigr)^2 \le (4\delta + \delta^2) n M^2 P^2 + 2 n M P + 4 M^2 E_1 \le 7\delta\, n M^2 P^2
+\]
+for $L \ge L_0(K,\alpha,\beta)$ (since $M \gg \beta n (\ln L)^{-9/2}$, $P \gg_K (\ln L)^{-1/2}$, so $2/(MP) \le \delta$ and $4 E_1 \le \delta n P^2$). By Cauchy--Schwarz over $A$ ($|A| \le n$) with $\sqrt{7\delta} = \alpha/4$,
+\begin{equation}\label{eq:ok-T-lower}
+\sum_{a \in A} T(a) \ge |A| M P - \frac{\alpha}{4} n M P \ge \frac{3}{4}\alpha n M P.
+\end{equation}
+
+\medskip
+\noindent\textbf{Step 4: Expectation of $\ln h$, Markov, and Ratio Lemma uniqueness.}
+For $w = \tilde{w}_b(a) \neq 0$, define
+\[
+h(w) := \prod_{\substack{p \le W,\, \chi(p) = 1 \\ p \nmid V_{\mathfrak{d}}}} p^{v_p(N(w))},
+\qquad \ln h(w) = \sum_{\substack{p \le W,\, \chi(p) = 1 \\ p \nmid V_{\mathfrak{d}}}} \sum_{\mathfrak{p} \in \{\mathfrak{p}_p, \bar{\mathfrak{p}}_p\}} \sum_{j \ge 1} (\ln p)\,\ind(\mathfrak{p}^j \mid w).
+\]
+Fix $b \in B'$, such a prime $p$, $\mathfrak{p} \mid p$, and $j \ge 1$. Because $p \nmid V_{\mathfrak{d}}$, $V_{\mathfrak{d}}$ is invertible modulo $p^j$, so $\mathfrak{p}^j \mid \tilde{w}_b(a)$ defines a single residue class modulo the cyclic ideal $\mathfrak{p}^j$, and for every $d$ from $\mathcal{P}$ (coprime to $p$), $\mathfrak{p}^j \mathfrak{p}_d$ is cyclic of norm $p^j d$ with counting error at most $L$ by Lemma~\ref{lem:ok-residue}:
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+\item If $p^j \le L^{1/20}$, the upper bound of Lemma~\ref{lem:fund-sieve}(i) gives $\#\{a \in S_b : \mathfrak{p}^j \mid \tilde{w}_b(a)\} \le (1 + \delta)\frac{n}{p^j} P + D_0 L \le \frac{2 n P}{p^j} + L^{1.1}$.
+\item For the tail $p^j > L^{1/20}$, let $j_0$ be minimal with $p^{j_0} > L^{1/20}$. By Lemma~\ref{lem:ok-residue}, at most $n/p^{j_0} + L \le 2 L^{39/20}$ points $a \in G_L(\OK)$ satisfy $\mathfrak{p}^{j_0} \mid \tilde{w}_b(a)$, and each such $a$ with $\tilde{w}_b(a) \neq 0$ contributes at most $(\ln p)\, v_{\mathfrak{p}}(\tilde{w}_b(a)) \le \ln N(\tilde{w}_b(a)) \le 3\ln L$.
+\end{itemize}
+By Mertens' first theorem~\cite{IwaniecKowalski2004, Tenenbaum2015} (and explicitly $\sum_{p \le W} \frac{\ln p}{p - 1} \le \ln W + 1$ using $\sum_{p \le W} \frac{\ln p}{p} < \ln W$ from Rosser--Schoenfeld~\cite{RosserSchoenfeld1962} together with $\sum_p \frac{\ln p}{p(p-1)} < 0.76 < 1$), there is an absolute constant $C_{\mathrm{M}} \ge 1$ (indeed $C_{\mathrm{M}} = 5$ suffices for $W > 138$) such that for $L \ge L_0(K,\alpha,\beta)$,
+\[
+\sum_{\substack{a \in S_b \\ \tilde{w}_b(a) \neq 0}} \ln h\bigl(\tilde{w}_b(a)\bigr)
+\le 4 n P \sum_{p \le W} \frac{\ln p}{p - 1} + O\bigl(W (\ln W)(\ln L) L^{39/20}\bigr)
+\le C_{\mathrm{M}}\, n P \ln(2W).
+\]
+Summing over $b \in B'$ and applying Markov's inequality with $K_\alpha := 4 C_{\mathrm{M}} / \alpha$, at most $\frac{\alpha}{4} n M P$ pairs $(a,b) \in A \times B'$ with $a \in S_b$ and $\tilde{w}_b(a) \neq 0$ violate $h(\tilde{w}_b(a)) \le (2W)^{K_\alpha} = (2 C_* \ln(2H))^{K_\alpha}$. Excluding also the at most $M = o(\alpha n M P)$ pairs with $a = b$ from~\eqref{eq:ok-T-lower} and averaging over $b \in B'$ produces a single pin $b \in B'$ for which
+\[
+A_{\mathrm{good}} := \bigl\{a \in A \cap S_b : \tilde{w}_b(a) \neq 0,\ h(\tilde{w}_b(a)) \le (2W)^{K_\alpha}\bigr\}
+\]
+satisfies $|A_{\mathrm{good}}| \ge \frac{2\alpha}{5} n P$.
+
+Fix any norm $m_0 = N(\tilde{w}_b(a))$ attained on $A_{\mathrm{good}}$, so $N(\mathfrak{n}_{b,a}) = m_1 := m_0 / V_{\mathfrak{d}} \le L^3$. Consider the prime-ideal factorization of the integral ideal $\mathfrak{n}_{b,a}$, which is coprime to $\mathfrak{d}$:
+\begin{enumerate}[label=(\alph*),leftmargin=2.2em,itemsep=2pt]
+\item inert primes $p$ contribute $(p)^{v_p(m_1)/2}$ and ramified primes $p$ contribute $\mathfrak{p}^{v_p(m_1)}$, uniquely determined by $m_1$;
+\item split primes $p \mid V_{\mathfrak{d}} = N(\mathfrak{d})$: since $\mathfrak{n}_{b,a}$ is coprime to $\mathfrak{d}$, if both $\mathfrak{p}_p, \bar{\mathfrak{p}}_p \mid \mathfrak{d}$ then $v_p(m_1) = 0$, while if exactly one divides $\mathfrak{d}$ the factor over $p$ is forced onto its conjugate;
+\item split primes $p \in \mathcal{P}$: since $\mathfrak{p}_p \nmid \tilde{w}_b(a)$, only $\bar{\mathfrak{p}}_p^{v_p(m_1)}$ can occur;
+\item split primes $p > y$ with $p \nmid V_{\mathfrak{d}}$: since $m_1 \le L^3$, $\sum_{p > y} v_p(m_1) \le 3/\eta$, allowing at most $2^{3/\eta}$ allocations;
+\item split primes $p \le W$ with $p \nmid V_{\mathfrak{d}}$: their product forms an integral ideal $\mathfrak{u}_a$ whose norm $h = h(m_0) \le (2W)^{K_\alpha}$ depends only on $m_0$ (as $p \nmid V_{\mathfrak{d}}$ implies $v_p(m_1) = v_p(m_0)$).
+\end{enumerate}
+Hence $\mathfrak{n}_{b,a} = \mathfrak{g}\,\mathfrak{u}_a$ where $\mathfrak{g}$ lies among at most $2^{3/\eta}$ fixed integral ideals. For any two points $a_1, a_2 \in A_{\mathrm{good}}$ sharing $(m_0, \mathfrak{g})$, Lemma~\ref{lem:ratio} produces $\xi \in \OK$ with $|\xi| = h$, $h(a_1 - b) = \xi(a_2 - b)$, and $h - \xi \in \mathfrak{d}$. Choose $H_0 = H_0(K,\alpha,\beta) \ge 10\rho$ so large that
+\begin{equation}\label{eq:ok-H0}
+H > 2\rho\,(2 C_* \ln(2H))^{K_\alpha} \qquad \text{for all } H \ge H_0.
+\end{equation}
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+\item \emph{Case 1 ($H < H_0$):} Here $h \le h_0 := (2 C_* \ln(2 H_0))^{K_\alpha} = O_{K,\alpha,\beta}(1)$. Fixing $a_2$, each $a_1$ is uniquely determined by $\xi$, and by Lemma~\ref{lem:ok-disk} there are at most $9 h_0^2$ elements $\xi \in \OK$ with $|\xi| = h$, giving at most $9 h_0^2$ points.
+\item \emph{Case 2 ($H \ge H_0$ and $\sqrt{N(\mathfrak{d})} \ge H$):} If $a_1 \neq a_2$, Lemma~\ref{lem:ratio} gives $H^2 \le N(\mathfrak{d}) \le 4 h^2$, contradicting $H > 2h$ from~\eqref{eq:ok-H0}. Thus at most $1$ point occurs.
+\item \emph{Case 3 ($H \ge H_0$ and $\sqrt{N(\mathfrak{d})} < H$):} Then $|b|/L = H_b \ge H \ge 10\rho$. For $z_0 := \frac{L}{2}(1 + \omega)$, every $a \in G_L(\OK)$ has $|a - z_0| \le \rho L/2$, while $|b - z_0| \ge H L - \rho L/2 \ge 0.95 H L$. Hence $\arg(a - b)$ deviates from $\arg(z_0 - b)$ by at most $\arcsin(\frac{\rho}{1.9 H}) \le \frac{\rho}{H}$, giving $|\arg\xi| = |\arg\frac{a_1 - b}{a_2 - b}| \le 2\rho/H$ and $|\xi - h| \le 2\rho h / H < 1$ by~\eqref{eq:ok-H0}. By \textbf{(F2)}, $\xi = h$, so $a_1 = a_2$: again at most $1$ point occurs.
+\end{itemize}
+Therefore each norm $m_0$ is attained by at most $\mu := 2^{3/\eta}\max(1, 9 h_0^2)$ points of $A_{\mathrm{good}}$, whence
+\[
+|D(A,\{b\}) \setminus \{0\}| \ge \frac{|A_{\mathrm{good}}|}{\mu} \ge \frac{2\alpha c_K}{5\mu}\,\frac{L^2}{\sqrt{\ln L}}. \qedhere
+\]
+\end{proof}
+
+\subsection{Proofs of Theorem~\ref{thm:dichotomy}(I), Theorem~\ref{thm:full-grid-all}, and optimality}\label{subsec:ok-deductions}
+
+\begin{proof}[Proof of Theorem~\ref{thm:dichotomy}\textup{(I)} (lower bound)]
+Applying the similarity $\varphi$ and shift $\tau_0$ of Lemma~\ref{lem:embed-R} maps $A$ and $B$ into sets $A' = \varphi(A) + \tau_0 \subseteq G_{RL}(\OK)$ and $B' = \varphi(B) + \tau_0 \subset \C$ with $|A'| \ge (\alpha/R^2)(RL)^2$ and $|B'| = (1/R^2)(RL)^2$. Theorem~\ref{thm:ok-twodensity} gives a pin $b \in B$ with
+\[
+|D(A,\{b\})| = |D(A', \{\varphi(b) + \tau_0\})| \ge c(K, \alpha/R^2, 1/R^2)\,\frac{(RL)^2}{\sqrt{\ln(RL)}} \ge c(\Lambda,\alpha)\,\frac{L^2}{\sqrt{\ln L}}. \qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:full-grid-all}]
+We treat $\Lambda = \OK$ first, then deduce the general rational lattice.
+
+\emph{Case 1: $\Lambda = \OK$.} By lowering $c_K$ to handle finitely many $2 \le L < L_0(K)$, assume $L \ge L_0(K)$. If $b \notin K$ or $H_b \ge 2\sqrt{\ln L}$, Step~1 of Theorem~\ref{thm:ok-twodensity} with $\alpha = 1$ already gives $|D(G_L(\OK), \{b\})| \gg_K L^2/\sqrt{\ln L}$. Otherwise $b \in K$ with $H_b < 2\sqrt{\ln L}$, $V_{\mathfrak{d}} = N(\mathfrak{d}_b)$, $\tilde{w}_b(a) = V_{\mathfrak{d}}(a - b)$, and $N(\tilde{w}_b(a)) \le L^3$ for $a \in G_L(\OK)$. Apply the lower bound of Lemma~\ref{lem:fund-sieve}(i) to \emph{all} split primes $\mathcal{P}_0 := \{p \le y_0 : \chi(p) = 1,\ p \nmid V_{\mathfrak{d}}\}$ with $D_0 = L^{1/10}$ and $y_0 = L^{\eta_0}$ (by the first inequality of~\eqref{eq:sieve-dim} in Lemma~\ref{lem:mertens}, $g_1(p) = 1/p \le 1/2 < 1$ satisfies the sieve dimension condition with $\kappa = 1$ and absolute constant $K_1$ even if $p = 2$ splits; choose $\eta_0$ small enough so that $s = 1/(10\eta_0) \ge s_1(1, K_1)$ makes the relative sieve error at most $1/2$). By Lemma~\ref{lem:ok-residue}, the remainder sum is at most $D_0 L = L^{1.1}$. Excluding at most one point $a = b$, at least
+\[
+\frac{1}{2} L^2 \prod_{p \in \mathcal{P}_0} \left(1 - \frac{1}{p}\right) - L^{1.1} - 1 \ge \frac{c_K}{3}\,\frac{L^2}{\sqrt{\ln L}}
+\]
+points $a \in G_L(\OK)$ survive with $\tilde{w}_b(a) \neq 0$. For each surviving point, every prime ideal factor of $\mathfrak{n}_{b,a}$ over $p \le y_0$ is uniquely forced by $m_0 = N(\tilde{w}_b(a))$ and $\mathfrak{d}_b$, while primes $p > y_0$ allow at most $2^{3/\eta_0}$ allocations. Hence the principal ideal $(\tilde{w}_b(a)) = \bar{\mathfrak{d}}_b \mathfrak{n}_{b,a}$ has at most $2^{3/\eta_0}$ possibilities for each norm $m_0$, determining $\tilde{w}_b(a)$ (and thus $a$) up to at most $|\OK^\times| \le 6$ units. Dividing yields $|D(G_L(\OK), \{b\})| \ge \frac{c_K}{18 \cdot 2^{3/\eta_0}} L^2 / \sqrt{\ln L}$.
+
+\emph{Case 2: General rational lattice $\Lambda$.} Let $\varphi$, $a_0$, $u$, $f$, $R = a_0 + 2|u| + 2f$, and $\omega_\Delta = u + f\omega$ be as in Lemma~\ref{lem:embed-R}. Because $|D(G_L(\Lambda), \{b\})| \ge 1$ for every $b \in \R^2$, lowering $c_\Lambda$ covers all $2 \le L < 2R$. Assume $L \ge 2R$, and set $N_0 := a_0 f$, $L'' := \lfloor L/R \rfloor \ge 2$, and $s := |u| L'' a_0 \in \varphi(\Lambda)$. For all $0 \le X, Y < L''$, the identity
+\[
+s + N_0(X + Y\omega) = \bigl(f X - u Y + |u| L''\bigr) a_0 + (a_0 Y)\,\omega_\Delta
+\]
+has integer coefficients $f X - u Y + |u| L'' \in [0, (f + 2|u|) L'') \subseteq [0, L)$ and $a_0 Y \in [0, a_0 L'') \subseteq [0, L)$, so $s + N_0 G_{L''}(\OK) \subseteq \varphi(G_L(\Lambda))$. By Case~1 applied to the rescaled pin $b'' := (\varphi(b) - s)/N_0$,
+\[
+|D(G_L(\Lambda), \{b\})| \ge \bigl|D\bigl(G_{L''}(\OK), \{b''\}\bigr)\bigr| \ge c_K\,\frac{(L'')^2}{\sqrt{\ln L''}} \ge c_\Lambda\,\frac{L^2}{\sqrt{\ln L}}. \qedhere
+\]
+\end{proof}
+
+We finish Section~\ref{sec:dichotomy} by recording the matching upper bound establishing the optimality of Theorem~\ref{thm:dichotomy}(I).
+
+\begin{proposition}[Optimality upper bound for all rational lattices]\label{prop:ok-upper}
+For every rational lattice $\Lambda \subset \R^2$ ($g(\Lambda) = 1$), there exists $C_\Lambda > 0$ such that for all $L \ge 2$ and all $A, B \subseteq G_L(\Lambda)$,
+\begin{equation}\label{eq:ok-upper}
+|D(A,B)| \le C_\Lambda\,\frac{L^2}{\sqrt{\ln L}}.
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Every squared distance between points of $G_L(\Lambda)$ has the form $\lambda m$ where $m = a_0 x^2 + b_0 xy + c_0 y^2 \le C_\Lambda' L^2 =: X$ for some $x, y \in (-L, L) \cap \Z$. By Lemma~\ref{lem:embed-R}, $a_0 m = N(a_0 x + \omega_\Delta y)$ is the norm of an element of $\OK$, so $v_p(m)$ is even for every inert prime $p \nmid a_0$ ($\chi(p) = -1$). Define the multiplicative indicator $f(m) \in \{0,1\}$ by $f(m) = 1$ if and only if $v_p(m)$ is even for all primes $p \nmid a_0$ with $\chi(p) = -1$. Then $f(p) = 0$ for every inert prime $p \nmid a_0$, and by the two-sided Mertens estimate~\eqref{eq:mertens-K} of Lemma~\ref{lem:mertens} (using $\sum_{p \le X} 1/p = \ln\ln X + O(1)$ and $\sum_{p \le X,\, \chi(p) = -1} 1/p = \frac{1}{2}\ln\ln X + O_K(1)$),
+\[
+\sum_{p \le X} \frac{f(p)}{p} \le \sum_{\substack{p \le X \\ \chi(p) \neq -1}} \frac{1}{p} + \sum_{p \mid a_0} \frac{1}{p} = \frac{1}{2}\ln\ln X + O_\Lambda(1).
+\]
+Applying the Hall--Tenenbaum bound~\eqref{eq:hall-tenenbaum}~\cite{Tenenbaum2015} yields
+\[
+|D(A,B)| \le 1 + \sum_{1 \le m \le X} f(m) \ll_\Lambda \frac{X}{\ln X}\exp\!\left(\frac{1}{2}\ln\ln X\right) \ll_\Lambda \frac{L^2}{\sqrt{\ln L}},
+\]
+matching the sharper asymptotic of Bernays~\cite{Bernays1912}.
+\end{proof}
+
+
+\section{Exceptional-Set Optimality and Polynomial Density Dependence on \texorpdfstring{$\Z^2$}{Z2}}\label{sec:poly}
+
+In this section we establish the quantitative refinements on the square integer grid $\Z^2$: Theorem~\ref{thm:almost-all-poly}, Corollary~\ref{cor:almost-all}, and Proposition~\ref{prop:symmetric}.
+
+\subsection{Combined denominator-and-distance angular separation}\label{subsec:qt-energy}
+
+We begin with a unified single-pin circle-energy bound on $G_L$ that exploits both the rational denominator and the far-field distance simultaneously, independent of any skewness in the associated dual sublattice.
+
+\begin{lemma}[Combined $q_b t$-energy bound]\label{lem:qt-energy}
+Let $L \ge 2$ and let $b = U/V \in \Q^2$ with $U, V \in \Zi$, $V \neq 0$, and $\gcd_{\Zi}(U,V) = 1$. Let $q_b \in \Z_{\ge 1}$ be the smallest positive integer such that $2 q_b b \in \Z^2$ (so $q_b = q' = q/\gcd(q,2)$, where $q = q_{\Q}(b)$ is the primitive rational denominator of $b$), and set $t := \max(1, |b|/L)$. Then $q_b \ge |V|/2$ and
+\begin{equation}\label{eq:qt-energy}
+E_b(G_L) \le 1000 L^2 \left(1 + \frac{\ln L}{q_b t}\right).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since $2 q_b U / V = 2 q_b b \in \Zi$, we have $V \mid 2 q_b U$ in $\Zi$. Because $\gcd_{\Zi}(U,V) = 1$, it follows that $V \mid 2 q_b$ in $\Zi$, hence $|V| \le 2 q_b$, i.e., $q_b \ge |V|/2$.
+
+In $E_b(G_L) = \#\{(z, z') \in G_L^2 : |z - b| = |z' - b|\}$, the diagonal $z = z'$ contributes exactly $L^2$ pairs. For each off-diagonal pair $z \neq z'$, write $z' - z = k u$ uniquely with $k \in \Z \setminus \{0\}$ and a primitive lattice vector $u = (u_x, u_y) \in \Z^2$ in the upper half-plane ($u_y > 0$, or $u_y = 0$ and $u_x = 1$), so that $\theta(u) := \arg(u) \in [0,\pi)$. The equal-distance relation $|z - b|^2 = |z' - b|^2$ is equivalent to $(z' - z) \cdot (z + z' - 2b) = 0$; cancelling $k \neq 0$ yields
+\begin{equation}\label{eq:bisector-dot}
+2b \cdot u = (z + z') \cdot u \in \Z.
+\end{equation}
+Therefore $u$ lies in the sublattice $\Lambda_b := \{u \in \Z^2 : 2b \cdot u \in \Z\}$. Writing $2b = (r_1/q_b, r_2/q_b)$ with $\gcd(r_1, r_2, q_b) = 1$ (by minimality of $q_b$), B\'ezout's identity implies that the group homomorphism $\Z^2 \to \R/\Z$, $u \mapsto 2b \cdot u \pmod 1$, has image $\frac{1}{q_b}\Z / \Z$ of exact order $q_b$. Hence $\Lambda_b$ has index $[\Z^2 : \Lambda_b] = q_b$.
+
+Next, we restrict $\theta(u) \in [0,\pi)$ to a short interval of length at most $9/t$ in $\R/\pi\Z$. If $b = 0$, then $t = 1$ and every direction $\theta(u)$ trivially lies in $[0,\pi)$ of length $\pi < 9 = 9/t$. Assume now that $b \neq 0$, and let $\theta_0 := \arg(b^\perp) \in [0,\pi)$. Since $z, z' \in [0,L)^2$, we have $|z + z'| \le 2\sqrt{2}\,L$, so~\eqref{eq:bisector-dot} implies
+\[
+|b| |u| |\sin(\theta(u) - \theta_0)| = |b \cdot u| = \frac{1}{2}\bigl|(z + z') \cdot u\bigr| \le \sqrt{2}\,L |u|,
+\]
+and hence $|\sin(\theta(u) - \theta_0)| \le \sqrt{2}\,L / |b|$. If $t = |b|/L > 2\sqrt{2}$, then $|\sin(\theta(u) - \theta_0)| \le \sqrt{2}/t < 1/2$; using $|\sin x| \ge \frac{2}{\pi}|x|$ on $[-\pi/2, \pi/2]$, it follows that $\theta(u)$ lies in a single interval in $\R/\pi\Z$ centered at $\theta_0$ of total length at most $\frac{\pi\sqrt{2}}{t} < \frac{9}{t}$. If instead $t \le 2\sqrt{2}$, the full circle $\R/\pi\Z$ has length $\pi \le \frac{2\sqrt{2}\pi}{t} < \frac{9}{t}$. Thus in all cases (including $b = 0$), every admissible direction $\theta(u)$ lies in an interval $I_b \subseteq \R/\pi\Z$ of length at most $9/t$.
+
+Partition $1 \le |u| \le \sqrt{2}\,L$ into dyadic scales $T \le |u| < 2T$ with $T = 2^j \in [1, \sqrt{2}\,L]$. If $u_1, u_2 \in \Lambda_b$ are two distinct primitive vectors in the upper half-plane on this scale, then $u_1, u_2$ are linearly independent over $\R$, and because $[\Z^2 : \Lambda_b] = q_b$, the determinant $\det(u_1, u_2)$ is a nonzero integer multiple of $q_b$, so $|\det(u_1, u_2)| \ge q_b$. Using $|\det(u_1, u_2)| = |u_1||u_2||\sin(\theta(u_1) - \theta(u_2))| < 4T^2|\sin(\theta(u_1) - \theta(u_2))|$, we obtain the angular separation
+\[
+\bigl|\theta(u_1) - \theta(u_2)\bigr|_{\R/\pi\Z} \ge \bigl|\sin(\theta(u_1) - \theta(u_2))\bigr| > \frac{q_b}{4T^2},
+\]
+independently of how skewed $\Lambda_b$ may be. Inside an interval $I_b$ of length at most $9/t$, any subset with pairwise circular distance strictly greater than $q_b/(4T^2)$ has cardinality at most $1 + \frac{9/t}{q_b/(4T^2)} = 1 + \frac{36 T^2}{q_b t}$.
+
+For each fixed primitive vector $u$ with $T \le |u| < 2T$, the nonzero integer $k$ satisfies $1 \le |k| = |z' - z|/|u| \le \sqrt{2}\,L/T$ (at most $2\sqrt{2}\,L/T$ choices), and for fixed $k$ the relation $2 z \cdot u = 2b \cdot u - k|u|^2$ confines $z \in G_L$ to a line orthogonal to $u$ with spacing $|u| \ge T$ inside $[0,L)^2$ (diameter $\sqrt{2}\,L$), leaving at most $\frac{\sqrt{2}\,L}{T} + 1 \le \frac{2\sqrt{2}\,L}{T} < \frac{3L}{T}$ choices for $z$ (since $T \le \sqrt{2}\,L$). Thus each admissible direction $u$ on scale $T$ contributes at most $(2\sqrt{2}\,L/T)(3L/T) = 6\sqrt{2}\,L^2/T^2 \le 9L^2/T^2$ off-diagonal pairs. Summing over all $T = 2^j \le \sqrt{2}\,L$ and using $\lfloor \log_2(\sqrt{2}\,L) \rfloor + 1 \le 2.9 \ln L$ for all $L \ge 2$ (at $L = 2$: $2/\ln 2 \approx 2.8854 < 2.9$; at $L = 3$: $3/\ln 3 \approx 2.731 < 2.9$; for $L \ge 4$: $\frac{\ln L}{\ln 2} + 1.5 \le 2.53\ln L$), we conclude that
+\begin{align*}
+E_b(G_L) &\le L^2 + \sum_{\substack{T = 2^j \\ 1 \le T \le \sqrt{2}\,L}} \left(1 + \frac{36 T^2}{q_b t}\right) \frac{9 L^2}{T^2} \\
+&\le L^2 + 12 L^2 + \frac{324 L^2}{q_b t}\bigl(\lfloor \log_2(\sqrt{2}\,L) \rfloor + 1\bigr)
+\le 1000 L^2 \left(1 + \frac{\ln L}{q_b t}\right),
+\end{align*}
+since $13 < 1000$ and $324 \cdot 2.9 = 939.6 < 1000$.
+\end{proof}
+
+\subsection{Pre-truncation and unified two-regime moment engine}\label{subsec:moment-engine}
+
+We now establish three elementary analytic lemmas that eliminate the exponential $1/\alpha$ blowup without invoking any external multiplicative-function black box. Throughout this section, for $b = U/V \in \Q^2$ ($U, V \in \Zi$, $\gcd_{\Zi}(U,V) = 1$) we write $w_b(z) := V z - U \in \Zi$, and for any squarefree integer $d \ge 1$ composed of split primes $p \equiv 1 \pmod 4$, we denote $\pi_d := \prod_{p \mid d} \pi_p \in \Zi$ (which has norm $N(\pi_d) = d$).
+
+\begin{lemma}[Prime-by-prime divisor bound]\label{lem:tau-sq}
+For every positive integer $d \ge 1$ whose prime divisors all satisfy $p \equiv 1 \pmod 4$,
+\begin{equation}\label{eq:tau-sq}
+\tau(d)^2 \le 2\sqrt{d}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since $d \mapsto \tau(d)^2 / \sqrt{d}$ is multiplicative, it suffices to bound $\prod_{p \equiv 1(4)} \max_{e \ge 0} \frac{(e+1)^2}{p^{e/2}}$. For every prime $p \ge 17$, we have $\sqrt{p} > 4$, and induction on $e \ge 0$ gives $(e+1)^2 \le 4^e \le p^{e/2}$ (checking $e = 0, 1$ directly and noting $\frac{(e+2)^2}{(e+1)^2} \le \frac{9}{4} < 4$ for $e \ge 1$), so the local maximum equals $1$. The only primes $p \equiv 1 \pmod 4$ below $17$ are $p = 5$ (maximum at $e = 2$: $3^2/5 = 9/5 = 1.8$, since $4/\sqrt{5} < 1.79$, $16/5^{3/2} < 1.44$, and $(e+1)^2/5^{e/2}$ decreases strictly for $e \ge 2$) and $p = 13$ (maximum at $e = 1$: $2^2/\sqrt{13} = 4/\sqrt{13} < 1.11$, since $9/13 < 1$). Their product is $\frac{9}{5} \cdot \frac{4}{\sqrt{13}} = \frac{36}{5\sqrt{13}} = 1.99692\dots < 2$.
+\end{proof}
+
+\begin{lemma}[Super-polylogarithmic tail removal for $h(w_b(a)) > L^{1/20}$]\label{lem:tail-drop}
+Let $b = U/V \in \Q^2$ with $\gcd_{\Zi}(U,V) = 1$, let $W \ge 20000$ satisfy $W L^{1/(40W)} \le L^{1/10}$, set
+\[
+\mathcal{Q}_W := \bigl\{p \text{ prime} : p \le W,\ p \equiv 1 \pmod 4,\ p \nmid N(V)\bigr\},
+\]
+and for $w \in \Zi \setminus \{0\}$ define its $\mathcal{Q}_W$-smooth norm part
+\begin{equation}\label{eq:h-def-poly}
+h(w) := \prod_{p \in \mathcal{Q}_W} p^{v_p(N(w))}.
+\end{equation}
+Then
+\begin{equation}\label{eq:tail-drop}
+\#\bigl\{a \in G_L : w_b(a) \neq 0 \text{ and } h(w_b(a)) > L^{1/20}\bigr\}
+\ll W L^2 \exp\!\left(-\frac{\ln L}{40 W}\right) + W L,
+\end{equation}
+with an absolute implied constant. In particular, if $W \le \frac{\ln L}{100 \ln\ln L}$ and $L$ is sufficiently large, the right-hand side of~\eqref{eq:tail-drop} is $O(L^2 (\ln L)^{-3/2})$.
+\end{lemma}
+
+\begin{proof}
+Let $a \in G_L$ satisfy $w := w_b(a) \neq 0$ and $h(w) = \prod_{p \in \mathcal{Q}_W} p^{e_p} > L^{1/20}$. Since $|\mathcal{Q}_W| \le W$, the pigeonhole principle yields at least one prime $p \in \mathcal{Q}_W$ with $p^{e_p} > L^{1/(20 W)}$. Because $p = \pi_p \bar{\pi}_p$ and $e_p = v_p(N(w)) = v_{\pi_p}(w) + v_{\bar{\pi}_p}(w)$, at least one conjugate factor $\pi \in \{\pi_p, \bar{\pi}_p\}$ satisfies $v_\pi(w) \ge \lceil e_p / 2 \rceil$, hence $p^{v_\pi(w)} > L^{1/(40 W)}$. Setting $j_0(p) := \lceil \frac{\ln L}{40 W \ln p} \rceil \ge 1$, we have $\pi^{j_0(p)} \mid w$ and
+\[
+L^{1/(40 W)} \le p^{j_0(p)} \le p \cdot L^{1/(40 W)} \le W L^{1/(40 W)} \le L^{1/10}.
+\]
+Since $p \nmid N(V)$, $V$ is invertible modulo $\pi^{j_0(p)}$, so the condition $\pi^{j_0(p)} \mid w_b(a)$ defines a single shifted ideal coset of norm $p^{j_0(p)}$ in $G_L$. By Lemma~\ref{lem:ideal-count},
+\[
+\#\bigl\{a \in G_L : \pi^{j_0(p)} \mid w_b(a)\bigr\}
+\ll \frac{L^2}{p^{j_0(p)}} + \frac{L}{\sqrt{p^{j_0(p)}}} + 1
+\ll L^2 \exp\!\left(-\frac{\ln L}{40 W}\right) + L.
+\]
+Summing over all $|\mathcal{Q}_W| \le W$ primes and both choices $\pi \in \{\pi_p, \bar{\pi}_p\}$ yields~\eqref{eq:tail-drop}. When $W \le \frac{\ln L}{100 \ln\ln L}$, we have $\exp(-\frac{\ln L}{40 W}) \le (\ln L)^{-5/2}$ and $W \le \ln L$, giving $O(L^2 (\ln L)^{-3/2})$.
+\end{proof}
+
+\begin{lemma}[Unified two-regime moment engine on $h(w_b(a)) \le L^{1/20}$]\label{lem:moment-engine}
+Under the hypotheses of Lemma~\ref{lem:tail-drop}, let $D := L^{1/2}$, let $y := L^\eta > W$ be such that
+\[
+s := \frac{\ln D}{\ln y} = \frac{1}{2\eta} \ge \max\bigl(s_1(1/2, K_2),\ \ln A_0\bigr),
+\]
+where $s_1(1/2, K_2)$ and $A_0 = A_0(1/2, K_2) \ge 1$ are the absolute constants from Lemma~\ref{lem:fund-sieve}\textup{(i)} (with $K_2$ from~\eqref{eq:sieve-dim}). Define
+\[
+\mathcal{P} := \bigl\{p \text{ prime} : W < p \le y,\ p \equiv 1 \pmod 4,\ p \nmid N(V)\bigr\},
+\qquad
+P := \prod_{p \in \mathcal{P}} \left(1 - \frac{1}{p}\right),
+\]
+and $S_b := \{a \in G_L : \pi_p \nmid w_b(a) \text{ for all } p \in \mathcal{P}\}$. Then there exist absolute constants $C_3, C_5 \ge 1$ such that, setting $\lambda := \frac{1}{\ln(2W)}$,
+\begin{align}
+\sum_{\substack{a \in S_b,\ w_b(a) \neq 0 \\ h(w_b(a)) \le L^{1/20}}} h\bigl(w_b(a)\bigr)^{\lambda}
+&\le C_3 n P \ln(2W) + O(L^{1.35}), \label{eq:mom-tilted} \\
+\sum_{\substack{a \in S_b,\ w_b(a) \neq 0 \\ h(w_b(a)) \le L^{1/20}}} \tau\bigl(h(w_b(a))\bigr)
+&\le C_5 n P \bigl(\ln(2W)\bigr)^2 + O(L^{1.35}). \label{eq:mom-tau}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Let $d \le L^{1/20}$ be any positive $\mathcal{Q}_W$-smooth integer with prime factorization $d = \prod_{p \in \mathcal{Q}_W} p^{e_p}$. If $h(w) = d$, then $d \mid N(w) = w\bar{w}$. For each $p \mid d$, letting $u_p := v_{\pi_p}(w)$ and $v_p := v_{\bar{\pi}_p}(w)$ (so $u_p + v_p \ge e_p$), and setting $a_p := \min(u_p, e_p)$ and $b_p := e_p - a_p = \max(0, e_p - u_p) \le v_p$, the ideal $\mathfrak{d} := \prod_{p \mid d} (\pi_p)^{a_p}(\bar{\pi}_p)^{b_p} \subset \Zi$ has exact norm $N(\mathfrak{d}) = d$ and satisfies $\mathfrak{d} \mid w$. Since there are exactly $\prod_{p \mid d} (e_p + 1) = \tau(d)$ ideals $\mathfrak{d} \subset \Zi$ of norm $d$, the union bound gives
+\begin{equation}\label{eq:ideal-union}
+\#\bigl\{a \in S_b : h(w_b(a)) = d\bigr\}
+\le \sum_{\substack{\mathfrak{d} \subset \Zi \\ N(\mathfrak{d}) = d}} \#\bigl\{a \in S_b : \mathfrak{d} \mid w_b(a)\bigr\}.
+\end{equation}
+
+Fix such an ideal $\mathfrak{d}$ of norm $d \le L^{1/20}$. For every squarefree $d' \le D = L^{1/2}$ composed of primes in $\mathcal{P}$, the ideals $\mathfrak{d}$, $(\pi_{d'})$, and $(V)$ are pairwise coprime because $\mathcal{Q}_W$, $\mathcal{P}$, and the prime divisors of $N(V)$ are pairwise disjoint. By the Chinese remainder theorem and Lemma~\ref{lem:ideal-count}, the joint condition $\mathfrak{d} \pi_{d'} \mid w_b(a)$ selects a single residue class modulo $\mathfrak{d} \pi_{d'}$ of norm $d d' \le L^{11/20}$, containing $\frac{n}{d d'} + O(\frac{L}{\sqrt{d d'}} + 1)$ points in $G_L$. Applying the upper bound of Lemma~\ref{lem:fund-sieve}(i) (with $\kappa = 1/2$, $K = K_2$, level $D = L^{1/2}$, and $s \ge \max(s_1(1/2, K_2), \ln A_0)$, so that $1 + A_0 e^{-s} \le 2$), we obtain
+\[
+\#\bigl\{a \in S_b : \mathfrak{d} \mid w_b(a)\bigr\}
+\le 2\,\frac{n P}{d} + O\!\left(\sum_{d' \le L^{1/2}} \left(\frac{L}{\sqrt{d d'}} + 1\right)\right)
+= 2\,\frac{n P}{d} + O\!\left(\frac{L^{5/4}}{\sqrt{d}} + L^{1/2}\right).
+\]
+Inserting this into~\eqref{eq:ideal-union} and summing against any nonnegative weight $f(d)$ yields
+\begin{equation}\label{eq:master-moment}
+\sum_{\substack{a \in S_b,\ w_b(a) \neq 0 \\ h(w_b(a)) \le L^{1/20}}} f\bigl(h(w_b(a))\bigr)
+\le 2 n P \sum_{\substack{d \le L^{1/20} \\ p \mid d \Rightarrow p \in \mathcal{Q}_W}} \frac{f(d)\,\tau(d)}{d}
++ O\!\left(\sum_{\substack{d \le L^{1/20} \\ p \mid d \Rightarrow p \in \mathcal{Q}_W}} f(d)\,\tau(d)\left(\frac{L^{5/4}}{\sqrt{d}} + L^{1/2}\right)\right).
+\end{equation}
+
+\emph{Case 1: $f(d) = d^\lambda$ with $\lambda = \frac{1}{\ln(2W)}$.} Since $W \ge 20000$, we have $\lambda < 1/10$, so $d^\lambda \le d^{1/10}$, while Lemma~\ref{lem:tau-sq} gives $\tau(d) \le \sqrt{2}\,d^{1/4}$. Hence $f(d)\tau(d) \ll d^{7/20}$, and the remainder in~\eqref{eq:master-moment} is
+\[
+O\!\left(\sum_{d \le L^{1/20}} d^{7/20}\left(\frac{L^{5/4}}{\sqrt{d}} + L^{1/2}\right)\right)
+= O\bigl(L^{5/4 + 17/400} + L^{1/2 + 27/400}\bigr) = O(L^{1.35}).
+\]
+For the main term, extend the sum to all $\mathcal{Q}_W$-smooth $d \ge 1$; since $p^{1-\lambda} \ge 5^{0.9} > 4.25 > 2$, each local geometric series converges absolutely:
+\[
+\sum_{p \mid d \Rightarrow p \in \mathcal{Q}_W} \frac{d^\lambda\,\tau(d)}{d}
+= \prod_{p \in \mathcal{Q}_W} \left(\sum_{e=0}^\infty \frac{e+1}{p^{(1-\lambda)e}}\right)
+= \prod_{p \in \mathcal{Q}_W} \left(1 - \frac{1}{p^{1-\lambda}}\right)^{-2}.
+\]
+For every $p \in \mathcal{Q}_W$, setting $x_p := p^{-(1-\lambda)} \le 5^{-0.9} < 1/2$ gives $-\ln(1 - x_p) \le x_p + x_p^2$, while $0 < \lambda \ln p < 1$ implies $p^\lambda - 1 \le (e - 1)\lambda \ln p \le \frac{2\ln p}{\ln(2W)}$. Therefore, by Lemma~\ref{lem:mertens} and Chebyshev's estimate $\sum_{p \le W} (\ln p)/p \ll \ln(2W)$~\cite{IwaniecKowalski2004},
+\[
+\sum_{p \in \mathcal{Q}_W} \bigl(-\ln(1 - x_p)\bigr)
+\le \sum_{p \in \mathcal{Q}_W} \frac{1}{p} + \frac{2}{\ln(2W)} \sum_{p \le W} \frac{\ln p}{p} + \sum_{p \ge 5} \frac{1}{p^{1.8}}
+= \frac{1}{2}\ln\ln(2W) + O(1).
+\]
+Multiplying by $2$ and exponentiating establishes~\eqref{eq:mom-tilted}.
+
+\emph{Case 2: $f(d) = \tau(d)$.} By Lemma~\ref{lem:tau-sq}, $\tau(d)^2 \le 2\sqrt{d}$, so the remainder in~\eqref{eq:master-moment} is
+\[
+O\!\left(\sum_{d \le L^{1/20}} \sqrt{d}\left(\frac{L^{5/4}}{\sqrt{d}} + L^{1/2}\right)\right)
+= O\bigl(L^{5/4 + 1/20} + L^{1/2 + 3/40}\bigr) = O(L^{1.35}).
+\]
+For the main term, using the elementary identity $\sum_{e=0}^\infty (e+1)^2 x^e = \frac{1+x}{(1-x)^3} \le (1-x)^{-4}$ (equivalent to $1 - x^2 \le 1$) for $x = 1/p \in (0,1)$ together with Lemma~\ref{lem:mertens},
+\[
+\sum_{p \mid d \Rightarrow p \in \mathcal{Q}_W} \frac{\tau(d)^2}{d}
+= \prod_{p \in \mathcal{Q}_W} \frac{1 + 1/p}{(1 - 1/p)^3}
+\le \prod_{\substack{5 \le p \le W \\ p \equiv 1 \pmod 4}} \left(1 - \frac{1}{p}\right)^{-4}
+\ll \bigl(\ln(2W)\bigr)^2,
+\]
+which proves~\eqref{eq:mom-tau}.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:almost-all-poly}, Corollary~\ref{cor:almost-all}, and Proposition~\ref{prop:symmetric}}\label{subsec:proof-poly}
+
+\begin{proof}[Proof of Theorem~\ref{thm:almost-all-poly}]
+We first prove~\eqref{eq:exceptional-bound} with $c(\alpha,\varepsilon) = \frac{c_0 \alpha^{11}}{1 + (\ln\ln(4/\varepsilon))^2}$ using only the $O(e^{-s})$ form of Lemma~\ref{lem:fund-sieve}(i), and then give the refinement to $c_\gamma(\alpha,\varepsilon)$ under Lemma~\ref{lem:fund-sieve}(ii).
+
+Fix $\alpha, \varepsilon \in (0,1]$. We will specify an absolute constant $c_0 \in (0, 1/4000]$ independent of $\alpha, \varepsilon, L$ at the end of the proof. Assume for contradiction that for some $L \ge L_0(\alpha,\varepsilon) \ge 10^5$ and some $A \subseteq G_L$ with $|A| \ge \alpha n$ ($n := L^2$), we have $|\mathcal{E}(A; c(\alpha,\varepsilon))| \ge \varepsilon L^2$. Pick a finite subset $B \subseteq \mathcal{E}(A; c(\alpha,\varepsilon))$ of cardinality $|B| = \lceil \varepsilon L^2 \rceil \ge \varepsilon n$.
+
+\medskip
+\noindent\textbf{Step 1: Exclusion of irrational and high-height pins.}
+If $B$ contains an irrational pin $b \in \R^2 \setminus \Q^2$, Lemma~\ref{lem:irrational} gives $|D(A,\{b\}) \setminus \{0\}| \ge \frac{\alpha}{2} L^2 - 1 \ge \frac{\alpha}{4} L^2 \ge c(\alpha,\varepsilon) L^2 / \sqrt{\ln L}$, contradicting $b \in \mathcal{E}(A; c(\alpha,\varepsilon))$. If $B$ contains a rational pin $b = U/V \in \Q^2$ ($\gcd_{\Zi}(U,V) = 1$) of height $H_b \ge 2\sqrt{\ln L}$, then either $q_b \ge |V|/2 \ge \sqrt{\ln L}$ (with $t \ge 1$) or $t = |b|/L \ge 2\sqrt{\ln L}$ (with $q_b \ge 1$), so in both cases $q_b t \ge \sqrt{\ln L}$. Lemma~\ref{lem:qt-energy} yields $E_b(G_L) \le 2000 L^2 \sqrt{\ln L}$, and~\eqref{eq:cs-energy} gives
+\[
+|D(A,\{b\}) \setminus \{0\}| \ge \frac{\alpha^2}{2000}\,\frac{L^2}{\sqrt{\ln L}} - 1 \ge \frac{\alpha^2}{4000}\,\frac{L^2}{\sqrt{\ln L}} \ge c(\alpha,\varepsilon)\,\frac{L^2}{\sqrt{\ln L}},
+\]
+again a contradiction. Hence every $b \in B$ lies in $\Q^2$ and satisfies $H_b < 2\sqrt{\ln L}$.
+
+\medskip
+\noindent\textbf{Step 2: $\varepsilon$-weighted dyadic height pigeonholing.}
+Normalize $b = U_b / V_b$ uniquely for each $b \in B$ with $\gcd_{\Zi}(U_b, V_b) = 1$ and $V_b$ in the first quadrant ($\operatorname{Re}(V_b) > 0$, $\operatorname{Im}(V_b) \ge 0$). Partitioning $B$ into dyadic shells $B_H := \{b \in B : H \le H_b < 2H\}$ for $H = 2^j \in [2, 2\sqrt{\ln L})$ and using $\sum_{j \ge 1} 2^{-j} = 1$, there exists $H = 2^j \in [2, 2\sqrt{\ln L})$ with $|B_H| \ge |B|/H \ge \varepsilon n / H$. Within $B_H$:
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em,itemsep=2pt]
+\item $|V_b| < 2H$ with $\operatorname{Re}(V_b) \in [1, 2H)$ and $\operatorname{Im}(V_b) \in [0, 2H)$ leaves at most $4H^2$ choices for $V_b$;
+\item for fixed $V$, there are $N(V) = |V|^2 < 4H^2$ residue classes for $U_b \bmod V$;
+\item $|b| < 2HL$ confines $b$ to $[-2HL, 2HL)^2$, covered by $(4H)^2 = 16H^2$ squares of side length $L$.
+\end{enumerate}
+Pigeonholing over these at most $256 H^6$ cells yields a subset $B' \subseteq B_H$ sharing a common denominator $V$, a common residue class $U_b \equiv U_0 \pmod V$, and a common $L \times L$ square $Q_0$, of cardinality
+\begin{equation}\label{eq:poly-M}
+M := |B'| \ge \frac{\varepsilon n}{256 H^7}.
+\end{equation}
+Fixing $b_0 = U_0 / V \in B'$, every $b \in B'$ has the form $b = b_0 + v_b$ with $v_b \in \Zi$ and $U_b = U_0 + V v_b$, and $|b - b'| \le \sqrt{2}\,L$ for all $b, b' \in B'$. Moreover, for all $z \in G_L$, $b \in B'$, and $L \ge 10^5$, we have $|V| < 4\sqrt{\ln L}$ and $|z - b| \le \sqrt{2}\,L + 2HL < 6 L \sqrt{\ln L}$, so
+\begin{equation}\label{eq:poly-norm-L3}
+N\bigl(w_b(z)\bigr) \le (4\sqrt{\ln L})^2 (6 L \sqrt{\ln L})^2 = 576 L^2 (\ln L)^2 \le L^3,
+\end{equation}
+since $576(\ln 10^5)^2 \approx 76347.5 < 10^5$.
+
+\medskip
+\noindent\textbf{Step 3: Chiral sieve at level $D = L^{1/2}$ with polynomial $2^{3/\eta}$.}
+Set $C_0 := 5$, $\delta := \frac{\alpha^2}{32 C_0} = \frac{\alpha^2}{160}$, and $C_\alpha := \frac{100}{\delta} = \frac{16000}{\alpha^2}$. Let $s_1 := \max(s_1(1/2, K_2), s_1(1, K_2))$ and $A_0 := \max(A_0(1/2, K_2), A_0(1, K_2)) \ge 1$ be the absolute constants in Lemma~\ref{lem:fund-sieve}(i) for $\kappa \in \{1/2, 1\}$ and $K = K_2$ from~\eqref{eq:sieve-dim}. Define the absolute constant $C_6 := \max(s_1, \ln(160 A_0))$ and set
+\begin{equation}\label{eq:poly-params}
+\begin{aligned}
+W &:= C_\alpha \ln\!\left(\frac{2H}{\varepsilon}\right), \qquad k := \lfloor W \rfloor, \qquad D := L^{1/2}, \\
+s &:= 2\ln(1/\alpha) + C_6, \qquad \eta := \frac{1}{2s}, \qquad y := L^\eta.
+\end{aligned}
+\end{equation}
+Then $s \ge \max(s_1, \ln(160 A_0)) \ge \max(s_1(1/2, K_2), \ln A_0)$, so Lemma~\ref{lem:fund-sieve}(i) yields relative sieve error at most $A_0 e^{-s} \le A_0 \cdot \frac{\alpha^2}{160 A_0} = \delta$ for both $\kappa = 1/2$ and $\kappa = 1$, and Lemma~\ref{lem:moment-engine} applies directly. The large-prime branching factor satisfies the polynomial bound
+\begin{equation}\label{eq:poly-branch}
+2^{3/\eta} = 2^{6s} = 2^{6 C_6} \cdot 2^{12\ln(1/\alpha)} = 2^{6 C_6}\,\alpha^{-12\ln 2} \qquad (12\ln 2 = 8.317766\dots < 8.32).
+\end{equation}
+Since $H \ge 2$ and $\varepsilon \in (0,1]$, we have $W \ge 16000\ln 4 > 22000$ and $k = \lfloor W \rfloor \ge \frac{50}{\delta}\ln(2H/\varepsilon)$, while $H < 2\sqrt{\ln L}$ gives $W \ll_{\alpha,\varepsilon} \ln\ln L < \min(y, \frac{\ln L}{100 \ln\ln L})$ for $L \ge L_0(\alpha,\varepsilon)$. In particular, $1/(40W) < 1/20$ and $W \le L^{1/20}$, so the hypothesis $W L^{1/(40W)} \le L^{1/10}$ of Lemmas~\ref{lem:tail-drop} and~\ref{lem:moment-engine} holds for all $L \ge L_0(\alpha,\varepsilon)$.
+
+Define $\mathcal{P}$, $P$, and $S_b$ as in Lemma~\ref{lem:moment-engine}; by Lemma~\ref{lem:mertens}, $P \gg (\ln y)^{-1/2} \ge (\ln L)^{-1/2}$. For a single pin $b \in B'$, the condition $\pi_p \mid w_b(a)$ ($p \in \mathcal{P}$) selects one residue class modulo $\pi_p$ ($g_1(p) = 1/p$). For two distinct pins $b, b' \in B'$ with $t_0 := b - b' = v_b - v_{b'} \in \Zi \setminus \{0\}$, the two forbidden residue classes coincide modulo $\pi_p$ if and only if $\pi_p \mid t_0$, giving $g_2(p) = 1/p$ if $\pi_p \mid t_0$ and $g_2(p) = 2/p$ otherwise. By the Chinese remainder theorem and Lemma~\ref{lem:ideal-count}, the two-pin remainder sum at level $D = L^{1/2}$ is
+\[
+\sum_{d \le L^{1/2}} 2^{\omega(d)}\left(\frac{L}{\sqrt{d}} + 1\right) \ll L\sqrt{D}\ln D + D\ln D \ll L^{5/4}\ln L.
+\]
+Setting $F(t_0) := \prod_{p \in \mathcal{P},\, \pi_p \mid t_0} (1 - 1/p)^{-1}$ and using $1 - 2/p < (1 - 1/p)^2$, Lemma~\ref{lem:fund-sieve}(i) yields
+\begin{equation}\label{eq:poly-12-pin}
+\begin{aligned}
+(1 - \delta) n P - O(L^{5/4}\ln L) &\le |S_b| \le (1 + \delta) n P + O(L^{5/4}\ln L), \\
+|S_b \cap S_{b'}| &\le (1 + \delta) n P^2 F(b - b') + O(L^{5/4}\ln L).
+\end{aligned}
+\end{equation}
+
+We next bound the $k$-th moment of $F(v)$ over $0 < |v| \le 2L$. Expanding $F(v)^k = \sum_{d \text{ sqf},\, \pi_d \mid v} g_k(d)$ (with $\pi_d = \prod_{p \mid d} \pi_p$) and $g_k(p) := (1 - 1/p)^{-k} - 1$, every $p > W \ge k \ge 2$ satisfies $1/p < 1/2$, $-\ln(1 - 1/p) \le 2/p$, and $2k/p < 2$, hence $g_k(p) \le e^{2k/p} - 1 \le 7k/p$. For each squarefree $d \le 4L^2$, writing $v = \pi_d u$ with $0 < |u| \le R := 2L/\sqrt{d} \ge 1$ leaves at most $(2\lfloor R \rfloor + 1)^2 \le (3R)^2 = 36 n / d$ choices for $u \in \Zi$. Using $\sum_{p > W} p^{-2} \le \sum_{j = k+1}^\infty \frac{1}{j(j-1)} = \frac{1}{k}$, we get
+\[
+\sum_{\substack{v \in \Zi \\ 0 < |v| \le 2L}} F(v)^k
+\le 36 n \prod_{p \in \mathcal{P}} \left(1 + \frac{g_k(p)}{p}\right)
+\le 36 n \exp\!\left(7k \sum_{p > W} \frac{1}{p^2}\right)
+\le 36 e^7 n.
+\]
+For any fixed $b \in B'$, the $M - 1$ differences $b - b'$ ($b' \in B' \setminus \{b\}$) are pairwise distinct with $0 < |b - b'| \le \sqrt{2}\,L \le 2L$. Since $9216 e^7 H^7 \le (2H)^{25}$ for all $H \ge 2$ (at $H = 2$: $9216 e^7 \cdot 128 < 1.3 \times 10^9 < 4^{25}$) and $\varepsilon^{-1} \le \varepsilon^{-25}$ for all $\varepsilon \in (0,1]$, H\"older's inequality with~\eqref{eq:poly-M} gives
+\begin{equation}\label{eq:poly-holder}
+\frac{1}{M}\sum_{\substack{b' \in B' \\ b' \neq b}} F(b - b')
+\le \left(\frac{36 e^7 n}{M}\right)^{1/k}
+\le \left(\frac{9216 e^7 H^7}{\varepsilon}\right)^{1/k}
+\le \left(\frac{2H}{\varepsilon}\right)^{25/k}
+\le e^{\delta/2} \le 1 + \delta.
+\end{equation}
+Define $T(a) := \sum_{b \in B'} \ind_{S_b}(a)$. Expanding $\sum_{a \in G_L} (T(a) - MP)^2$ via~\eqref{eq:poly-12-pin} and~\eqref{eq:poly-holder}, noting $(1 + \delta)^2 - 2(1 - \delta) + 1 = 4\delta + \delta^2 \le 5\delta = C_0 \delta$, $\frac{1}{MP} \ll_\varepsilon L^{-2}(\ln L)^4 = o(1)$, and $\frac{L^{5/4}\ln L}{n P^2} \ll L^{-3/4}(\ln L)^2 = o(1)$, we obtain for $L \ge L_0(\alpha,\varepsilon)$:
+\[
+\sum_{a \in G_L} \bigl(T(a) - M P\bigr)^2 \le 2 C_0 \delta\, n M^2 P^2.
+\]
+By Cauchy--Schwarz on $A$ ($|A| \le n$) and $\delta = \frac{\alpha^2}{32 C_0}$, we have $|A| M P - \sum_{a \in A} T(a) \le \frac{\alpha}{4} n M P$, whence
+\begin{equation}\label{eq:poly-T-sum}
+\sum_{a \in A} T(a) \ge \frac{3}{4}\,\alpha n M P.
+\end{equation}
+
+\medskip
+\noindent\textbf{Step 4: Two-regime moment completion.}
+Set $A_\alpha := \ln(2/\alpha) \ge \ln 2$ and $E_\varepsilon := \ln\ln(4/\varepsilon) \ge \ln\ln 4 > 0.32$. By Lemma~\ref{lem:tail-drop}, the total number of pairs $(a, b) \in A \times B'$ with either $w_b(a) = 0$ (at most $M$ pairs) or $h(w_b(a)) > L^{1/20}$ is at most
+\begin{equation}\label{eq:poly-tail-loss}
+M + O\!\left(M W L^2 \exp\!\left(-\frac{\ln L}{40 W}\right) + M W L\right) = o(\alpha n M P)
+\end{equation}
+for $L \ge L_0(\alpha,\varepsilon)$ (since $W \ll_{\alpha,\varepsilon} \ln\ln L < \frac{\ln L}{100 \ln\ln L}$).
+
+Because $H \ge 2$ and $\varepsilon \in (0,1]$, we have $\ln\ln(2H) \ge \ln\ln 4 > 0.32$ and $\ln(2H/\varepsilon) \le \ln(2H) + \ln(4/\varepsilon) \le 2\max(\ln(2H), \ln(4/\varepsilon))$, whence $\ln\ln(2H/\varepsilon) \le \ln 2 + \ln\ln(2H) + E_\varepsilon$. Therefore
+\[
+\ln(2W) = \ln(32000) + 2\ln(1/\alpha) + \ln\ln(2H/\varepsilon) \le 20\bigl(A_\alpha + E_\varepsilon + \ln\ln(2H)\bigr).
+\]
+With the absolute constant $C_3$ of Lemma~\ref{lem:moment-engine}, there exists an absolute constant $C_8 \ge 1$ such that
+\begin{equation}\label{eq:C8-bound}
+\ln 4 + \frac{1}{2}\ln(2W)\,\ln\!\left(\frac{8 C_3}{\alpha}\ln(2W)\right)
+\le 3 C_8 \Bigl(A_\alpha^2 + E_\varepsilon^2 + \bigl(\ln\ln(2H)\bigr)^2\Bigr).
+\end{equation}
+Choose an absolute constant $C_9 \ge 10 C_8$ so large that $3 C_8 (\ln\ln(2H))^2 \le \frac{1}{3}\ln H$ for all $H \ge \exp(C_9)$, and define the subexponential height threshold
+\begin{equation}\label{eq:H0-subexp}
+H_0(\alpha, \varepsilon) := \exp\!\Bigl(C_9 \bigl(A_\alpha^2 + E_\varepsilon^2 + 1\bigr)\Bigr).
+\end{equation}
+We now split into two exhaustive regimes according to $H$ versus $H_0(\alpha,\varepsilon)$:
+
+\begin{itemize}[leftmargin=1.8em,itemsep=4pt]
+\item \emph{Regime I: Large heights $H \ge H_0(\alpha,\varepsilon)$.}
+Summing~\eqref{eq:mom-tilted} of Lemma~\ref{lem:moment-engine} over all $b \in B'$ (with $L^{1.35} = o(nP)$) gives
+\[
+\sum_{b \in B'} \sum_{\substack{a \in S_b,\ w_b(a) \neq 0 \\ h(w_b(a)) \le L^{1/20}}} h\bigl(w_b(a)\bigr)^{\lambda}
+\le 2 C_3 n M P \ln(2W) \qquad \left(\lambda = \frac{1}{\ln(2W)}\right).
+\]
+By Markov's inequality, at most $\frac{\alpha}{4} n M P$ pairs violate $h(w_b(a))^\lambda \le \frac{8 C_3}{\alpha}\ln(2W)$, i.e.,
+\begin{equation}\label{eq:markov-I}
+h\bigl(w_b(a)\bigr) \le \left(\frac{8 C_3}{\alpha}\ln(2W)\right)^{\ln(2W)}.
+\end{equation}
+For every pair satisfying~\eqref{eq:markov-I}, bounds~\eqref{eq:C8-bound} and~\eqref{eq:H0-subexp} imply
+\[
+\ln\bigl(4\sqrt{h(w_b(a))}\bigr) \le 3 C_8(A_\alpha^2 + E_\varepsilon^2) + 3 C_8\bigl(\ln\ln(2H)\bigr)^2
+\le \left(\frac{3}{10} + \frac{1}{3}\right)\ln H < \ln H,
+\]
+so $4\sqrt{h(w_b(a))} < H$ (and $H \ge e^{10} > 10$). Subtracting the tail loss~\eqref{eq:poly-tail-loss} and the at most $\frac{\alpha}{4} n M P$ Markov exceptions to~\eqref{eq:markov-I} from~\eqref{eq:poly-T-sum}, and averaging over $b \in B'$, we obtain a single pin $b \in B'$ for which the set $A_{\mathrm{good}} := \{a \in A \cap S_b : w_b(a) \neq 0,\ 4\sqrt{h(w_b(a))} < H\}$ satisfies $|A_{\mathrm{good}}| \ge \frac{1}{5}\alpha n P$.
+
+Fix any norm $m_0 = N(w_b(a)) \in [1, L^3]$. Every prime $p = 2$, every inert prime $p \equiv 3 \pmod 4$, every split prime $p \mid N(V)$ (since $\gcd_{\Zi}(w_b(a), V) = 1$), and every prime $p \in \mathcal{P}$ (since $\pi_p \nmid w_b(a)$) has its prime-ideal factorization in $(w_b(a))$ uniquely determined by $m_0$. By~\eqref{eq:poly-norm-L3}, split primes $p > y = L^\eta$ contribute at most $3/\eta$ prime factors counted with multiplicity, allowing at most $2^{3/\eta}$ assignments. Fix one such assignment and choose a single generator $g \in \Zi$ for the ideal product of all prime-ideal factors outside $\mathcal{Q}_W$. Then every $a \in A_{\mathrm{good}}$ with norm $m_0$ and this assignment satisfies $w_b(a) = g u$ with $u \in \Zi$, $\gcd_{\Zi}(g, V) = 1$, and $N(u) = h = h(w_b(a))$ (absorbing any unit $\pm 1, \pm i$ into $u$).
+\begin{itemize}[leftmargin=1.5em,itemsep=2pt]
+\item \emph{Case I(a) ($|V| \ge H$):} Since $g u = w_b(a) \equiv -U_b \pmod V$ and $\gcd_{\Zi}(g, V) = 1$, all candidates $u$ lie in the same residue class modulo $V$. Any two distinct $u_1 \neq u_2$ would satisfy $|u_1 - u_2| \ge |V| \ge H$, contradicting $|u_1 - u_2| \le 2\sqrt{h} < H$.
+\item \emph{Case I(b) ($|V| < H$):} Since $H_b = \max(2, |V|, |b|/L) \ge H \ge 10$, we must have $|b| \ge H L$. Let $z_0 := (L/2, L/2)$. For every $a \in G_L$, $|a - z_0| \le L/\sqrt{2}$, while $|b - z_0| \ge (H - 1/\sqrt{2}) L \ge \frac{9}{10} H L$. Thus $\arg(a - b)$ deviates from $\arg(z_0 - b)$ by at most $\arcsin\bigl(\frac{L/\sqrt{2}}{(9/10)HL}\bigr) \le \arcsin(1/H) \le 2/H$, confining all $\{a - b : a \in G_L\}$ to a single sector of angular width at most $4/H$. As $V$ and $g$ are fixed, all candidates $u = (V/g)(a - b)$ lie on $|u| = \sqrt{h}$ inside a single arc of angular width at most $4/H$, so any two candidates satisfy $|u_1 - u_2| \le \sqrt{h} \cdot \frac{4}{H} < 1$, forcing $u_1 = u_2$.
+\end{itemize}
+Hence each norm $m_0$ accounts for at most $2^{3/\eta}$ points of $A_{\mathrm{good}}$. By~\eqref{eq:poly-branch},
+\begin{equation}\label{eq:regime-I-final}
+|D(A,\{b\}) \setminus \{0\}| \ge \frac{|A_{\mathrm{good}}|}{2^{3/\eta}} \ge \frac{\alpha n P}{5 \cdot 2^{6 C_6} \alpha^{-12\ln 2}} \gg \alpha^{1 + 12\ln 2}\,\frac{L^2}{\sqrt{\ln L}}.
+\end{equation}
+
+\item \emph{Regime II: Small heights $H < H_0(\alpha,\varepsilon)$.}
+By~\eqref{eq:H0-subexp}, $\ln(2H/\varepsilon) = \ln H + \ln(2/\varepsilon) < C_9(A_\alpha^2 + E_\varepsilon^2 + 1) + \ln(2/\varepsilon)$, so taking logarithms of $2W = \frac{32000}{\alpha^2}\ln(2H/\varepsilon)$ yields the bound
+\begin{equation}\label{eq:log2W-small}
+\ln(2W) \ll A_\alpha + E_\varepsilon = \ln(2/\alpha) + \ln\ln(4/\varepsilon).
+\end{equation}
+Summing~\eqref{eq:mom-tau} of Lemma~\ref{lem:moment-engine} over $b \in B'$ (with $L^{1.35} = o(nP)$) gives
+\[
+\sum_{b \in B'} \sum_{\substack{a \in S_b,\ w_b(a) \neq 0 \\ h(w_b(a)) \le L^{1/20}}} \tau\bigl(h(w_b(a))\bigr)
+\le 2 C_5 n M P \bigl(\ln(2W)\bigr)^2.
+\]
+By Markov's inequality, at most $\frac{\alpha}{4} n M P$ pairs violate
+\begin{equation}\label{eq:markov-II}
+\tau\bigl(h(w_b(a))\bigr) \le \frac{8 C_5}{\alpha}\bigl(\ln(2W)\bigr)^2 \ll \frac{1}{\alpha}\bigl(A_\alpha + E_\varepsilon\bigr)^2.
+\end{equation}
+Subtracting~\eqref{eq:poly-tail-loss} and the at most $\frac{\alpha}{4} n M P$ Markov exceptions to~\eqref{eq:markov-II} from~\eqref{eq:poly-T-sum}, and averaging over $b \in B'$, yields a single pin $b \in B'$ with $|A_{\mathrm{good}}| \ge \frac{1}{5}\alpha n P$ on which~\eqref{eq:markov-II} holds. For each fixed norm $m_0 \in [1, L^3]$ and each of the at most $2^{3/\eta}$ large-prime assignments, $w_b(a) = g u$ has $N(u) = h = h(w_b(a))$. Because every prime dividing $h$ satisfies $p \equiv 1 \pmod 4$,~\eqref{eq:r2-formula} gives exactly $r_2(h) = 4\tau(h)$ Gaussian integers $u \in \Zi$ with $N(u) = h$. Dividing by $4\tau(h) \cdot 2^{3/\eta}$ and inserting~\eqref{eq:poly-branch} and~\eqref{eq:markov-II} gives
+\begin{equation}\label{eq:regime-II-final}
+|D(A,\{b\}) \setminus \{0\}| \ge \frac{|A_{\mathrm{good}}|}{4\tau(h) \cdot 2^{3/\eta}}
+\gg \frac{\alpha^{2 + 12\ln 2}}{\bigl(\ln(2/\alpha) + \ln\ln(4/\varepsilon)\bigr)^2}\,\frac{L^2}{\sqrt{\ln L}}.
+\end{equation}
+Since $(A_\alpha + E_\varepsilon)^2 \le 2(A_\alpha^2 + 1)(1 + E_\varepsilon^2)$ and $2 + 12\ln 2 = 10.317766\dots < 11$, we have $\frac{\alpha^{2 + 12\ln 2}}{A_\alpha^2 + 1} \gg \alpha^{11}$ uniformly over $\alpha \in (0,1]$.
+\end{itemize}
+
+In both regimes~\eqref{eq:regime-I-final} and~\eqref{eq:regime-II-final}, we obtain a pin $b \in B' \subseteq B \subseteq \mathcal{E}(A; c(\alpha,\varepsilon))$ satisfying
+\[
+|D(A,\{b\}) \setminus \{0\}| \ge \frac{c_0\,\alpha^{11}}{1 + (\ln\ln(4/\varepsilon))^2}\,\frac{L^2}{\sqrt{\ln L}} = c(\alpha,\varepsilon)\,\frac{L^2}{\sqrt{\ln L}}
+\]
+for a suitable absolute constant $c_0 \in (0, 1/4000]$, contradicting $B \subseteq \mathcal{E}(A; c(\alpha,\varepsilon))$. This establishes~\eqref{eq:exceptional-bound}.
+
+Finally, under the super-exponential error form of Lemma~\ref{lem:fund-sieve}(ii)~\cite{HalberstamRichert1974}, achieving relative sieve error at most $\delta = \alpha^2 / 160$ (together with $s \ge \max(s_1(1/2, K_2), \ln A_0)$ for Lemma~\ref{lem:moment-engine}) requires only $s \asymp \frac{\ln(2/\alpha)}{\ln\ln(4/\alpha)} + O(1)$. Hence the large-prime branching factor shrinks to
+\[
+2^{3/\eta} = 2^{6s} = \exp\!\left(O\!\left(\frac{\ln(2/\alpha)}{\ln\ln(4/\alpha)}\right)\right) = \alpha^{-o(1)}.
+\]
+Dividing by $2^{3/\eta} = \alpha^{-o(1)}$ in~\eqref{eq:regime-I-final} and~\eqref{eq:regime-II-final} replaces $\alpha^{2 + 12\ln 2}/(A_\alpha^2 + 1)$ by $\alpha^2 \cdot \alpha^{+o(1)} \gg_\gamma \alpha^{2 + \gamma}$ for every $\gamma > 0$, yielding~\eqref{eq:nearly-quadratic}.
+\end{proof}
+
+\begin{remark}[Choice of sieve level in Theorem~\ref{thm:almost-all-poly}]\label{rem:sieve-level}
+The exponent $11$ under the pure $O(e^{-s})$ form is an artifact of fixing the convenient sieve level $D = L^{1/2}$ and norm bound $L^3$. Since Lemma~\ref{lem:ideal-count} permits any level $D = L^{2 - \sigma}$ (remainder $O(L\sqrt{D} + D)$) while~\eqref{eq:poly-norm-L3} gives $N(w_b(z)) = L^{2 + o(1)}$, optimizing the level would already lower the pure $O(e^{-s})$ exponent toward $2 + 2\ln 2 + \gamma \approx 3.39 + \gamma$, whereas Lemma~\ref{lem:fund-sieve}(ii) reaches $\alpha^{2+\gamma}$ directly.
+\end{remark}
+
+\begin{proof}[Proof of Corollary~\ref{cor:almost-all}]
+Part~(i) is immediate: $|B \cap \mathcal{E}(A; c(\alpha,\varepsilon))| \le |\mathcal{E}(A; c(\alpha,\varepsilon))| < \varepsilon L^2 = \varepsilon |B|$.
+
+For~(ii), apply part~(i) with $\varepsilon = 1/2$ and set $c_0' := \frac{c_0}{1 + (\ln\ln 8)^2}$ (respectively $c_0'(\gamma) := \frac{c_0(\gamma)}{1 + (\ln\ln 8)^2}$), yielding at least $|B|/2$ pins satisfying~\eqref{eq:poly-single-pin} for all $L \ge L_0(\alpha) := L_0(\alpha, 1/2)$. For the finitely many $2 \le L < L_0(\alpha)$, every pin satisfies $|D(A,\{b\})| \ge 1$ since $|A| \ge \alpha L^2 > 0$, so lowering the constant to $c'(\alpha) > 0$ covers all $L \ge 2$.
+
+For~(iii), the first assertion follows from Theorem~\ref{thm:phase-transition}(i) (proved independently in Section~\ref{sec:obstructions}): for any fixed $c > 0$ and any sequence $\beta(L) \to 0$, there exist $A, B_0 \subseteq G_L$ with $|A| = (1 - o(1))L^2$, $|B_0| \ge \beta(L) L^2$, and $|D(A, B_0)| = o(L^2 / \sqrt{\ln L})$, so for all sufficiently large $L$ every $b \in B_0$ satisfies $|D(A,\{b\}) \setminus \{0\}| \le |D(A, B_0)| < c L^2 / \sqrt{\ln L}$, giving $B_0 \subseteq \mathcal{E}(A; c)$ and $|\mathcal{E}(A; c)| \ge \beta(L) L^2$. Similarly, the second assertion follows directly from Theorem~\ref{thm:phase-transition}(ii): for every fixed $\varepsilon \in (0, \varepsilon_0]$ and $L \ge L_1(\varepsilon)$, every $b \in B_0$ satisfies $|D(A,\{b\}) \setminus \{0\}| \le |D(A, B_0)|$, so $B_0 \subseteq \mathcal{E}(A; c)$ with $c = 2 C_1 (\ln\ln(1/\varepsilon))^{-(\ln 2 - 1/2) + \eta(\varepsilon)}$, yielding $|\mathcal{E}(A; c)| \ge |B_0| \ge \varepsilon L^2$ (after adjusting the absolute constant $C_1$).
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:symmetric}]
+Fix any vector $v = (v_x, v_y) \in \Z^2 \setminus \{0\}$ with $\|v\|_\infty = \max(|v_x|, |v_y|) \le L/k$, in any of the four sign quadrants. All $k + 1$ translates $A, A + v, \dots, A + kv$ lie inside the integer rectangle
+\[
+\bigl[\min(0, k v_x),\ L - 1 + \max(0, k v_x)\bigr] \times \bigl[\min(0, k v_y),\ L - 1 + \max(0, k v_y)\bigr] \cap \Z^2,
+\]
+whose width is $L + k|v_x| \le 2L$ and whose height is $L + k|v_y| \le 2L$, so this rectangle contains at most $4L^2$ lattice points. Because $k = \lfloor 4/\alpha \rfloor + 1 > 4/\alpha$, we have
+\[
+\sum_{j=0}^k |A + j v| = (k + 1)|A| \ge (k + 1)\alpha L^2 > 4 L^2.
+\]
+By the pigeonhole principle, there exist $0 \le j_1 < j_2 \le k$ with $(A + j_1 v) \cap (A + j_2 v) \neq \emptyset$, so $j v \in A - A$ for $j := j_2 - j_1 \in \{1, \dots, k\}$.
+
+Now let $1 \le m \le (L/k)^2$ be any integer with $r_2(m) > 0$, and pick $v \in \Z^2$ with $\|v\|^2 = m$. Then $\|v\|_\infty \le \sqrt{m} \le L/k$, so the preceding argument yields $j \in \{1, \dots, k\}$ such that $j^2 m = \|j v\|^2$ occurs as a squared distance between two points of $A$. Since each squared distance $s$ has at most $k$ preimages $m = s / j^2$ ($1 \le j \le k$), we obtain
+\[
+|D(A,A)| \ge \frac{1}{k}\,R\!\left(\left(\frac{L}{k}\right)^2\right).
+\]
+Applying Lemma~\ref{lem:landau} yields $|D(A,A)| \gg \frac{L^2}{k^3 \sqrt{\ln L}} \gg \alpha^3 \frac{L^2}{\sqrt{\ln L}}$ for all $L \ge L_0(\alpha)$.
+\end{proof}
+
+\section{Explicit Single-Pin Circle-Energy Bounds}\label{sec:energy}
+
+While Lemma~\ref{lem:qt-energy} suffices for Step~1 of Theorem~\ref{thm:almost-all-poly}, it is of independent interest to obtain sharp, completely explicit single-pin circle-energy estimates valid for all $L \ge 2$ in terms of the primitive rational denominator $q$ and the far-field distance $R$. In this section we prove Theorems~\ref{thm:gauss-shrinkage} and~\ref{thm:far-field} and their corollaries, and record exact evaluations in the extreme far-field directions.
+
+\subsection{Denominator shrinkage via Gauss-reduced bases (Theorem~\ref{thm:gauss-shrinkage})}\label{subsec:gauss}
+
+A naive annulus count of primitive vectors in the sublattice $\Lambda = \{w \in \Z^2 : P \cdot w \equiv 0 \pmod{q'}\}$ fails for skewed lattices: for $P = (1,0)$, the annulus $[q', q'+1)$ contains $\Theta(\sqrt{q'})$ primitive vectors of $\Lambda$ rather than $O(1)$. Summing directly over a Gauss-reduced basis eliminates this difficulty completely and avoids all divisor factors $\tau(q)$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:gauss-shrinkage}]
+Let $P := (p_1, p_2) \in \Z^2$ with $\gcd(p_1, p_2, q) = 1$, and set $q' := q/\gcd(q,2)$, so that $q/2 \le q' \le q$. For $z_1, z_2 \in G_L$, write $\Delta := z_1 - z_2$ and $S := z_1 + z_2$. The diagonal $\Delta = 0$ contributes exactly $L^2$ pairs to $E_b(G_L)$. For $\Delta \neq 0$, the identity
+\[
+|z_1 - b|^2 - |z_2 - b|^2 = \Delta \cdot S - \frac{2 P \cdot \Delta}{q}
+\]
+shows that $|z_1 - b| = |z_2 - b|$ is equivalent to $\Delta \cdot (q S - 2 P) = 0$.
+
+Write $\Delta = g (u,v)$ with $g := \gcd(\Delta_x, \Delta_y) \ge 1$ and $\gcd(u,v) = 1$. Since $q S - 2 P \in \Z^2$ is orthogonal to the primitive vector $(u,v)$, there exists $t \in \Z$ such that $q S - 2 P = t(-v, u)$. For $S \in \Z^2$ to exist, $t$ must solve the congruence
+\begin{equation}\label{eq:t-cong}
+2 P + t(-v, u) \equiv 0 \pmod q.
+\end{equation}
+Taking the dot product with $(u,v)$ yields the necessary condition $2 P \cdot (u,v) \equiv 0 \pmod q$, which is equivalent to $P \cdot (u,v) \equiv 0 \pmod{q'}$. Conversely, whenever $S_0 := P \cdot (u,v)$ satisfies $2 S_0 \equiv 0 \pmod q$, choose integers $a, c$ with $a u + c v = 1$ and set $t := -2(a p_2 - c p_1)$. Then
+\[
+t u = -2(1 - c v) p_2 + 2 c u p_1 = -2 p_2 + 2 c S_0 \equiv -2 p_2 \pmod q,
+\]
+\[
+-t v = 2 a v p_2 - 2(1 - a u) p_1 = -2 p_1 + 2 a S_0 \equiv -2 p_1 \pmod q,
+\]
+so~\eqref{eq:t-cong} is satisfied, and because $\gcd(u,v) = 1$ the solution $t \bmod q$ is unique.
+
+Define the sublattice $\Lambda := \{w \in \Z^2 : P \cdot w \equiv 0 \pmod{q'}\}$. Because $\gcd(p_1, p_2, q') = 1$, $\Lambda$ has index $[\Z^2 : \Lambda] = q'$. Let $\{e_1, e_2\}$ be a \emph{Gauss-reduced basis} of $\Lambda$ (obtained by repeatedly replacing the longer vector by $e_2 - \operatorname{round}((e_1 \cdot e_2)/\|e_1\|^2) e_1$ and swapping, which terminates since $\|e_1\|^2 \in \Z_{\ge 1}$ strictly decreases), so that
+\begin{equation}\label{eq:gauss-basis}
+\lambda_1 := \|e_1\| \le \lambda_2 := \|e_2\|, \qquad |e_1 \cdot e_2| \le \frac{1}{2}\lambda_1^2, \qquad q' = |\det(e_1, e_2)| \le \lambda_1 \lambda_2.
+\end{equation}
+For all $m_1, m_2 \in \Z$, writing $x := |m_1|\lambda_1$ and $y := |m_2|\lambda_2$, we have $|m_1 m_2|\lambda_1^2 \le x y$ (as $\lambda_1 \le \lambda_2$), and hence the uniform diagonalized norm lower bound
+\begin{equation}\label{eq:gauss-norm}
+\|m_1 e_1 + m_2 e_2\|^2 \ge x^2 + y^2 - 2|m_1 m_2||e_1 \cdot e_2| \ge x^2 + y^2 - x y \ge \frac{1}{2}\bigl(m_1^2 \lambda_1^2 + m_2^2 \lambda_2^2\bigr).
+\end{equation}
+
+Now consider a fixed primitive vector $w = (u,v) = m_1 e_1 + m_2 e_2 \in \Lambda$ of length $r := \|w\| \le \sqrt{2}\,L$. Since $\Delta = g w \in (-L,L)^2$, we have $1 \le g < \sqrt{2}\,L / r$ (counting both signs $\pm w$ separately, or taking $g \in \Z \setminus \{0\}$ with $|g| \le \sqrt{2}\,L / r$ for at most $\frac{2\sqrt{2}\,L}{r} + 1$ values). For each fixed $g$, the unique class $t \bmod q$ confines $S = \frac{2P + t(-v, u)}{q}$ to an arithmetic progression along a line with step $(-v, u)$ of length $r$ inside $[0, 2L)^2$ (diameter $2\sqrt{2}\,L$), giving at most $\frac{2\sqrt{2}\,L}{r} + 1$ solutions $S$. Thus each primitive vector $w \in \Lambda$ with $r \le \sqrt{2}\,L$ contributes at most
+\begin{equation}\label{eq:single-w-contrib}
+\left(\frac{2\sqrt{2}\,L}{r} + 1\right)^2 = \frac{8 L^2}{r^2} + \frac{4\sqrt{2}\,L}{r} + 1
+\end{equation}
+off-diagonal pairs (where we generously sum over all $w \in \Lambda \setminus \{0\}$ with $r \le \sqrt{2}\,L$, dropping primitivity for $m_2 \neq 0$).
+
+\emph{Case $m_2 = 0$.} A vector $m_1 e_1$ can be primitive in $\Z^2$ only if $|m_1| = 1$. Since $\lambda_1 \ge 1$ and $L \ge 2$, these at most two vectors contribute at most
+\begin{equation}\label{eq:m2-zero}
+2\left(\frac{8L^2}{\lambda_1^2} + \frac{4\sqrt{2}\,L}{\lambda_1} + 1\right) \le 16 L^2 + 8\sqrt{2}\,L + 2 \le 25 L^2.
+\end{equation}
+
+\emph{Case $m_2 \neq 0$.} By~\eqref{eq:gauss-norm} and $r \le \sqrt{2}\,L$, we have $|m_1|\lambda_1 \le 2L$ and $1 \le |m_2| \le 2L / \lambda_2$. Set $M := |m_2| \lambda_2$. We bound the three terms of~\eqref{eq:single-w-contrib} separately:
+
+\begin{enumerate}[label=(\arabic*),leftmargin=2.2em,itemsep=3pt]
+\item \emph{Leading term $8L^2/r^2$.} By~\eqref{eq:gauss-norm}, $8L^2/r^2 \le 16 L^2 / (m_1^2 \lambda_1^2 + M^2)$. Comparison with an integral gives
+\[
+\sum_{m_1 \in \Z} \frac{1}{m_1^2 \lambda_1^2 + M^2} \le \frac{1}{M^2} + 2\int_0^\infty \frac{dx}{x^2 \lambda_1^2 + M^2} = \frac{1}{M^2} + \frac{\pi}{\lambda_1 M}.
+\]
+Summing over $1 \le |m_2| \le 2L/\lambda_2$ (using $\sum_{m=1}^\infty m^{-2} = \pi^2/6 < 2$ and $\sum_{m=1}^{\lfloor 2L/\lambda_2 \rfloor} m^{-1} \le 1 + \ln(2L)$) yields
+\begin{equation}\label{eq:gauss-lead}
+8L^2 \sum_{w} \frac{1}{r^2} \le 16 L^2 \left(\frac{4}{\lambda_2^2} + \frac{2\pi(1 + \ln(2L))}{\lambda_1 \lambda_2}\right) \le 64 L^2 + \frac{32\pi L^2 (1 + \ln(2L))}{q'}.
+\end{equation}
+
+\item \emph{Middle term $4\sqrt{2}\,L/r$.} By~\eqref{eq:gauss-norm}, $4\sqrt{2}\,L/r \le 8L/\sqrt{m_1^2 \lambda_1^2 + M^2}$. Since $f(x) = (x^2\lambda_1^2 + M^2)^{-1/2}$ is decreasing on $[0,\infty)$, the substitution $u = x\lambda_1 / M$ gives
+\[
+\sum_{|m_1| \le 2L/\lambda_1} \frac{1}{\sqrt{m_1^2\lambda_1^2 + M^2}} \le \frac{1}{M} + 2\int_0^{2L/\lambda_1} \frac{dx}{\sqrt{x^2\lambda_1^2 + M^2}} = \frac{1}{M} + \frac{2}{\lambda_1}\arsinh\!\left(\frac{2L}{M}\right).
+\]
+Summing over $1 \le |m_2| \le N := 2L/\lambda_2$ and using $\int_0^1 \arsinh(1/t)\,dt = 2\arsinh(1) = 2\ln(1 + \sqrt{2})$ (verified by integration by parts: $\bigl[t\arsinh(1/t) + \ln(t + \sqrt{1+t^2})\bigr]_0^1 = 2\ln(1+\sqrt{2})$), we obtain
+\begin{align*}
+\sum_{1 \le |m_2| \le N} \arsinh\!\left(\frac{2L}{|m_2|\lambda_2}\right)
+&\le 2 \int_0^N \arsinh\!\left(\frac{N}{x}\right) dx
+= 2 N \int_0^1 \arsinh\!\left(\frac{1}{t}\right) dt \\
+&= \frac{8 \ln(1 + \sqrt{2})\,L}{\lambda_2}.
+\end{align*}
+Multiplying by $8L$ gives
+\begin{equation}\label{eq:gauss-mid}
+4\sqrt{2}\,L \sum_{w} \frac{1}{r} \le \frac{16 L(1 + \ln(2L))}{\lambda_2} + \frac{128\ln(1+\sqrt{2})\,L^2}{\lambda_1\lambda_2} \le 24 L^2 + \frac{113 L^2}{q'},
+\end{equation}
+where we used $\lambda_1\lambda_2 \ge q'$, $128\ln(1+\sqrt{2}) = 112.8158\dots < 113$, $\lambda_2 \ge 1$, and $h(L) := 24 L^2 - 16 L(1 + \ln(2L)) > 0$ for all $L \ge 2$ (as $h(2) > 19$, $h'(2) > 41$, and $h''(L) = 48 - 16/L > 0$).
+
+\item \emph{Constant term $1$.} The number of pairs $(m_1, m_2)$ with $|m_1| \le 2L/\lambda_1$ and $1 \le |m_2| \le 2L/\lambda_2$ is at most
+\begin{equation}\label{eq:gauss-const}
+\left(\frac{4L}{\lambda_1} + 1\right)\left(\frac{4L}{\lambda_2} + 1\right)
+= \frac{16 L^2}{\lambda_1 \lambda_2} + \frac{4L}{\lambda_1} + \frac{4L}{\lambda_2} + 1
+\le \frac{16 L^2}{q'} + 4 L^2 + 1
+\end{equation}
+(since $8L \le 4L^2$ for $L \ge 2$).
+\end{enumerate}
+
+Summing the diagonal $L^2$ together with~\eqref{eq:m2-zero}, \eqref{eq:gauss-lead}, \eqref{eq:gauss-mid}, and~\eqref{eq:gauss-const}, we arrive at
+\begin{align*}
+E_b(G_L) &\le 118 L^2 + 1 + \frac{32\pi(1 + \ln 2) + 129}{q'} L^2 + \frac{32\pi \ln L}{q'} L^2 \\
+&\le 118 L^2 + 1 + \frac{299.214 L^2}{q'} + \frac{100.531 L^2 \ln L}{q'}.
+\end{align*}
+The gap to $400(L^2 + L^2\ln L / q')$ is
+\begin{align*}
+282 L^2 - \frac{299.214 L^2}{q'} + \frac{299.469 L^2 \ln L}{q'} - 1
+&\ge \left(282 - \frac{299.214 - 299.469 \ln 2}{q'}\right) L^2 - 1 \\
+&\ge 190.36 L^2 - 1 > 0
+\end{align*}
+for all $L \ge 2$ and $q' \ge 1$. Because $q' \ge q/2$, the second inequality in~\eqref{eq:thm-gauss-shrinkage} follows immediately.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:gauss-shrinkage}]
+Part~(i) is Lemma~\ref{lem:irrational}. For~(ii), when $L \ge 3$ and $q \ge \sqrt{\ln L}$, Theorem~\ref{thm:gauss-shrinkage} gives $E_b(G_L) \le 800 L^2(1 + \sqrt{\ln L}) \le 1600 L^2 \sqrt{\ln L}$ (since $\sqrt{\ln 3} > 1$), and~\eqref{eq:cs-energy} yields $|D(A,\{b\})| \ge \frac{\alpha^2}{1600} L^2 / \sqrt{\ln L}$. For~(iii), $q \ge \ln L$ gives $E_b(G_L) \le 1600 L^2$, whence $|D(A,\{b\})| \ge \frac{\alpha^2}{1600} L^2$.
+\end{proof}
+
+\subsection{Far-field collapse via Pick's theorem (Theorem~\ref{thm:far-field})}\label{subsec:far-field}
+
+\begin{proof}[Proof of Theorem~\ref{thm:far-field}]
+Center the grid at $c := (\frac{L-1}{2}, \frac{L-1}{2}) \in [0,L)^2$ by setting $G_L' := G_L - c \subset [-L/2, L/2]^2$ and $b' := b - c$. Because $c \in [0,L)^2$, we have $R' := \|b'\| \ge R = \dist(b, [0,L)^2) \ge 2L$. For any $z_1, z_2 \in G_L'$, we have $\|z_1 + z_2\| \le \sqrt{2}\,L$ and $v := z_2 - z_1 \in \Z^2$ with $\|v\| \le \sqrt{2}\,L$.
+
+For each off-diagonal pair $z_1 \neq z_2$ with $|z_1 - b'| = |z_2 - b'|$, write $v = d w$ with $d \ge 1$ and $w \in \Z^2$ primitive. From $(z_2 - z_1) \cdot (z_1 + z_2 - 2b') = 0$, we obtain $w \cdot (z_1 + z_2) = 2 w \cdot b'$. Setting $u := b' / R'$ and $\theta_0 := L / (\sqrt{2}\,R)$, we deduce the sector condition
+\begin{equation}\label{eq:sector-cond}
+|w \cdot u| = \frac{|w \cdot (z_1 + z_2)|}{2 R'} \le \frac{\sqrt{2}\,L \|w\|}{2 R'} \le \theta_0 \|w\|.
+\end{equation}
+
+For each dyadic scale $K = 2^j$ with $1 \le K \le \sqrt{2}\,L$, define
+\[
+W_K := \bigl\{w \in \Z^2 \text{ primitive} : K \le \|w\| < 2K,\ |w \cdot u| \le \theta_0 \|w\|\bigr\}.
+\]
+Every $w \in W_K$ belongs to the centrally symmetric rectangle
+\[
+B_K := \bigl\{x \in \R^2 : |x \cdot u^\perp| \le 2K,\ |x \cdot u| \le 2\theta_0 K\bigr\},
+\qquad \Area(B_K) = 16 \theta_0 K^2.
+\]
+Let $\Pi_K := \conv(B_K \cap \Z^2)$. We bound $|W_K|$ by Pick's theorem:
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+\item \emph{Case A: $B_K \cap \Z^2$ has rank at most $1$.} All lattice points in $B_K$ lie on a single line through the origin, which contains at most $2$ primitive vectors; hence $|W_K| \le 2$.
+\item \emph{Case B: $B_K \cap \Z^2$ has rank $2$.} By central symmetry of $B_K$, $\Pi_K$ contains four points $\pm e_1, \pm e_2$ with linearly independent $e_1, e_2 \in \Z^2$. The inscribed parallelogram $\conv(\pm e_1, \pm e_2) \subseteq \Pi_K$ has area $2|\det(e_1, e_2)| \ge 2$, so $\Area(\Pi_K) \ge 2$. By Pick's theorem for the lattice polygon $\Pi_K$ with $I \ge 0$ interior and $B_{\partial}$ boundary lattice points, $\Area(\Pi_K) = I + \frac{B_{\partial}}{2} - 1$, which implies $B_{\partial} \le 2\Area(\Pi_K) + 2$ and hence
+\begin{align*}
+|W_K| \le |\Pi_K \cap \Z^2| &= I + B_{\partial} = \Area(\Pi_K) + \frac{B_{\partial}}{2} + 1 \\
+&\le 2\Area(\Pi_K) + 2 \le 3\Area(\Pi_K) \le 3\Area(B_K) = 48 \theta_0 K^2,
+\end{align*}
+using $2 \le \Area(\Pi_K)$ in the penultimate step.
+\end{itemize}
+In both cases, $|W_K| \le 2 + 48 \theta_0 K^2$.
+
+For each fixed $w \in W_K$, we count ordered pairs $(z_1, z_2)$ with $z_2 - z_1 = d w$ ($d \ge 1$). Since $d\|w\| < \sqrt{2}\,L$, we have $1 \le d \le \lfloor \sqrt{2}\,L/K \rfloor$. For fixed $d$, $z_1$ lies on the line $w \cdot z_1 = w \cdot b' - \frac{1}{2} d\|w\|^2$; consecutive lattice points on this line are spaced by $\|w\| \ge K$ inside $G_L'$ (diameter $\sqrt{2}\,L$), giving at most $\frac{\sqrt{2}\,L}{K} + 1$ choices for $z_1$. Setting $X := \sqrt{2}\,L/K \ge 1$, the contribution of each $w \in W_K$ is at most $X(X + 1) \le 2 X^2 = 4L^2/K^2$.
+
+Summing over $K_j = 2^j$ for $0 \le j \le J := \lfloor \log_2(\sqrt{2}\,L) \rfloor$, we obtain
+\begin{align*}
+E_b(G_L) - L^2 &\le \sum_{j=0}^J \bigl(2 + 48\theta_0 K_j^2\bigr)\frac{4L^2}{K_j^2} \\
+&\le 8L^2 \sum_{j=0}^\infty 4^{-j} + 192 \theta_0 L^2 (J + 1)
+= \frac{32}{3} L^2 + 96\sqrt{2}\,\frac{L^3}{R}(J + 1).
+\end{align*}
+For every $L \ge 2$, $\log_2 L \ge 1$ implies $J + 1 \le \log_2(2\sqrt{2}\,L) = \log_2 L + \frac{3}{2} \le \frac{5}{2}\log_2 L = \frac{5}{2\ln 2}\ln L$. Since $96\sqrt{2}\cdot \frac{5}{2\ln 2} \approx 489.667 < 490$ and $1 + \frac{32}{3} < 12$, we conclude that
+\[
+E_b(G_L) \le 12 L^2 + 490\,\frac{L^3 \ln L}{R}. \qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:far-field}]
+Inequality~\eqref{eq:cor-far-field} follows directly from~\eqref{eq:cs-energy} and Theorem~\ref{thm:far-field}. For~(i), when $L \ge 3$ and $R \ge \max(2L, L\sqrt{\ln L})$, we have $\sqrt{\ln L} > 1$, so $12 L^2 + 490 L^3 \ln L / R \le (12 + 490) L^2 \sqrt{\ln L} = 502 L^2 \sqrt{\ln L}$. For~(ii), $R \ge \max(2L, L\ln L)$ gives $E_b(G_L) \le 502 L^2$.
+\end{proof}
+
+We also record two exact evaluations in extreme far-field directions showing that the constant-order term $12 L^2$ in Theorem~\ref{thm:far-field} lies within a constant factor of the exact far-field energy $2 L^2 - L$.
+
+\begin{proposition}[Exact far-field energies on irrational and diagonal rays]\label{prop:far-exact}
+Let $L \ge 2$.
+\begin{enumerate}[label=\textup{(\roman*)},leftmargin=2.2em,itemsep=2pt]
+\item If $b = (R, \sqrt{2}\,R)$ with rational $R \ge 2L$, then $E_b(G_L) = L^2$.
+\item If $b = (R, R)$ with $R > L^2$, then $E_b(G_L) = 2L^2 - L$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For any $z_1 = (x_1, y_1)$ and $z_2 = z_1 + v$ in $G_L$ with $v = (v_x, v_y) \neq 0$, the condition $|z_1 + v - b|^2 = |z_1 - b|^2$ expands to
+\begin{equation}\label{eq:exact-bisector}
+2 v \cdot (z_1 - b) + |v|^2 = 0.
+\end{equation}
+For~(i), when $b = (R, \sqrt{2}\,R)$ with $R \in \Q$, the irrationality of $\sqrt{2}$ forces the coefficient $-2 R v_y$ of $\sqrt{2}$ in~\eqref{eq:exact-bisector} to vanish, so $v_y = 0$. Equation~\eqref{eq:exact-bisector} then reduces to $2 v_x (x_1 - R) + v_x^2 = 0$, whence $x_1 = R - v_x/2$. Since $|v_x| < L$ and $R \ge 2L$, we get $x_1 > \frac{3}{2} L > L$, contradicting $x_1 \in [0,L)$. Hence no off-diagonal pairs exist and $E_b(G_L) = L^2$.
+
+For~(ii), let $b = (R, R)$ with $R > L^2$. Rewriting~\eqref{eq:exact-bisector} as $2 R (v_x + v_y) = 2 v \cdot z_1 + |v|^2$, note that $|2 v \cdot z_1 + |v|^2| = |(z_2 - z_1) \cdot (z_1 + z_2)| = ||z_2|^2 - |z_1|^2| \le 2(L-1)^2 < 2L^2 < 2R$. Since $v_x + v_y \in \Z$, this forces $v_x + v_y = 0$, and then $2 v_x (x_1 - y_1) + 2 v_x^2 = 0$, i.e., $v_x = y_1 - x_1$. Thus $z_2 = (y_1, x_1)$ is the unique reflection of $z_1$ across the diagonal $x = y$, contributing $L^2 - L$ off-diagonal pairs in addition to the $L^2$ diagonal pairs.
+\end{proof}
+
+\section{Density Phase Transition and Weighting Obstructions}\label{sec:obstructions}
+
+In this section we prove Theorems~\ref{thm:phase-transition} and~\ref{thm:r2-obstruction}. Both constructions exploit the Erd\H{o}s--Kac factor-of-$2$ tilt between the distribution of $\omega_M(\|a\|^2)$ for a uniform lattice point $a \in G_L$ (mean $\sim 2\mu$) and the distribution of $\omega_M(m)$ for a uniform representable integer $m \le X$ (mean $\sim \mu$).
+
+\subsection{Proof of Theorem~\ref{thm:phase-transition} (Single-box density phase transition)}\label{subsec:phase-proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:phase-transition}]
+We prove~(i) first and then deduce~(ii) by fixing $z_1$ and $M$ in terms of $\varepsilon$.
+
+\medskip
+\noindent\textbf{Part~(i): Vanishing density $\beta(L) \to 0$.}
+Let $\beta : \N \to (0,1]$ satisfy $\lim_{L \to \infty} \beta(L) = 0$. Define
+\begin{equation}\label{eq:z1-M-def}
+z_1 := \frac{1}{2} \min\bigl(\ln(1/\beta(L)),\ \ln L\bigr), \qquad
+M := \prod_{\substack{5 \le p \le z_1 \\ p \equiv 1 \pmod 4}} p.
+\end{equation}
+Because $\beta(L) \to 0$, we have $z_1 \to \infty$ as $L \to \infty$ (whenever $\beta(L) < L^{-1}$, the cap $\frac{1}{2}\ln L$ takes effect automatically). By the prime number theorem in arithmetic progressions modulo $4$ (see~\cite{IwaniecKowalski2004, Tenenbaum2015}), $\ln M = (\frac{1}{2} + o(1)) z_1 \le (\frac{1}{4} + o(1)) \min(\ln(1/\beta(L)), \ln L)$, so for all sufficiently large $L$,
+\begin{equation}\label{eq:M-bounds-box}
+M^2 \le \frac{1}{4 \beta(L)} \qquad\text{and}\qquad M \le L^{1/3}.
+\end{equation}
+
+\emph{Step 1: Construction of $B_0$ and $A$.}
+Set $B_0 := M\Z^2 \cap [0,L)^2 \subseteq G_L$. By~\eqref{eq:M-bounds-box},
+\[
+|B_0| = \left\lceil \frac{L}{M} \right\rceil^2 \ge \frac{L^2}{M^2} \ge 4 \beta(L) L^2 \ge \beta(L) L^2.
+\]
+For $m \in \Z_{\ge 0}$, define $\omega_M(m) := \#\{p \mid M : p \mid m\}$ (with $\omega_M(0) = \omega(M)$). By Lemma~\ref{lem:mertens},
+\begin{equation}\label{eq:mu-k0-def}
+\mu := \sum_{\substack{5 \le p \le z_1 \\ p \equiv 1 \pmod 4}} \frac{1}{p} = \frac{1}{2}\ln\ln z_1 + O(1) \to \infty, \qquad
+k_0 := \bigl\lfloor 2\mu - \mu^{3/4} \bigr\rfloor.
+\end{equation}
+Define $A := \{a \in G_L : \omega_M(\|a\|^2) \ge k_0\}$.
+
+\emph{Step 2: Density of $A$ via Chebyshev's inequality.}
+For each prime $p \mid M$ ($p \equiv 1 \pmod 4$), the congruence $x^2 + y^2 \equiv 0 \pmod p$ defines the union of two distinct lines through the origin in $(\Z/p\Z)^2$, containing exactly $2p - 1$ points out of $p^2$; thus the local divisibility density is $\rho(p) := \frac{2p - 1}{p^2} = \frac{2}{p} - \frac{1}{p^2}$. For distinct primes $p_1, p_2 \mid M$, partitioning $[0,L)^2$ into complete $p_1 p_2 \times p_1 p_2$ period blocks leaves a boundary strip of at most $2 p_1 p_2 L$ points, so under the uniform distribution on $G_L$,
+\[
+\mathbb{P}\bigl(p \mid \|a\|^2\bigr) = \rho(p) + O\!\left(\frac{p}{L}\right), \qquad
+\mathbb{P}\bigl(p_1 p_2 \mid \|a\|^2\bigr) = \rho(p_1)\rho(p_2) + O\!\left(\frac{p_1 p_2}{L}\right).
+\]
+Since $\sum_{p_1, p_2 \le z_1} p_1 p_2 / L \le z_1^4 / L \le (\ln L)^4 / L = o(1)$, we obtain
+\begin{align*}
+\mathbb{E}\bigl[\omega_M(\|a\|^2)\bigr] &= \sum_{p \mid M} \rho(p) + o(1) = 2\mu - O(1), \\
+\Var\bigl(\omega_M(\|a\|^2)\bigr) &= \sum_{p \mid M} \rho(p)\bigl(1 - \rho(p)\bigr) + o(1) \le 2\mu + o(1).
+\end{align*}
+By Chebyshev's inequality,
+\begin{equation}\label{eq:cheby-density}
+\frac{|G_L \setminus A|}{L^2} \le \frac{2\mu + o(1)}{\bigl(\mu^{3/4} - O(1)\bigr)^2} \ll \mu^{-1/2},
+\end{equation}
+so $|A| = (1 - o(1)) L^2$.
+
+\emph{Step 3: Congruence invariance and Rankin--Landau upper bound.}
+For every $a \in A$ and $b_0 \in B_0 \subseteq M\Z^2$, we have $a - b_0 \equiv a \pmod M$, hence $m := \|a - b_0\|^2 \equiv \|a\|^2 \pmod M$. Therefore $p \mid m \iff p \mid \|a\|^2$ for every $p \mid M$, giving $\omega_M(m) = \omega_M(\|a\|^2) \ge k_0$, together with $0 \le m \le 2L^2 =: X$ and $r_2(m) > 0$.
+
+Using $2^{\omega_M(m)} = \sum_{d \mid M,\, d \mid m} 1$ together with~\eqref{eq:r2-mult} (every divisor $d \mid M$ is composed solely of primes $p \equiv 1 \pmod 4$), Rankin's trick gives
+\begin{align}
+|D(A, B_0)| &\le 1 + \#\bigl\{1 \le m \le X : r_2(m) > 0,\ \omega_M(m) \ge k_0\bigr\} \nonumber \\
+&\le 1 + 2^{-k_0} \sum_{\substack{1 \le m \le X \\ r_2(m) > 0}} 2^{\omega_M(m)}
+= 1 + 2^{-k_0} \sum_{d \mid M} R(X / d). \label{eq:rankin-identity}
+\end{align}
+By~\eqref{eq:M-bounds-box}, every $d \mid M$ satisfies $d \le M \le L^{1/3} \le X^{1/6}$, so $X/d \ge X^{5/6}$ and $\sqrt{\ln(X/d)} \ge \frac{1}{2}\sqrt{\ln X}$. Lemma~\ref{lem:landau} gives $R(X/d) \le 2 C_{\mathrm{Lan}} \frac{X}{d\sqrt{\ln X}}$, and using $\sum_{d \mid M} \frac{1}{d} = \prod_{p \mid M} (1 + \frac{1}{p}) \le e^\mu$, we deduce that
+\begin{equation}\label{eq:rankin-final}
+|D(A, B_0)| \le 1 + 2 C_{\mathrm{Lan}}\,\frac{2 L^2}{\sqrt{\ln(2L^2)}}\,2^{-k_0} e^\mu
+\ll \frac{L^2}{\sqrt{\ln L}}\,\exp\!\Bigl(-(2\ln 2 - 1)\mu + (\ln 2)\mu^{3/4}\Bigr).
+\end{equation}
+Since $\mu = \frac{1}{2}\ln\ln z_1 + O(1)$ by~\eqref{eq:mu-k0-def} and $\ln z_1 = \min(\ln\ln(1/\beta(L)), \ln\ln L) + O(1)$ by~\eqref{eq:z1-M-def}, we obtain
+\begin{align*}
+\exp\!\Bigl(-(2\ln 2 - 1)\mu + (\ln 2)\mu^{3/4}\Bigr)
+&= (\ln z_1)^{-(\ln 2 - 1/2 - o(1))} \\
+&= \Bigl(\min\bigl(\ln\ln(1/\beta(L)),\ \ln\ln L\bigr)\Bigr)^{-(\ln 2 - 1/2 - o(1))},
+\end{align*}
+establishing~\eqref{eq:phase-bound}. When $\beta(L) = (\ln L)^{-c}$ for fixed $c > 0$, we have $\min(1/\beta(L), L) = (\ln L)^c$ for large $L$, whence $\ln\ln((\ln L)^c) = \ln\ln\ln L + o(1)$, giving the factor $(\ln\ln\ln L)^{-(\ln 2 - 1/2 - o(1))}$.
+
+\medskip
+\noindent\textbf{Part~(ii): Fixed small density $\varepsilon \in (0, \varepsilon_0]$.}
+For any fixed $\varepsilon \in (0, \varepsilon_0]$ with $\varepsilon_0 > 0$ sufficiently small, set $z_1 := \frac{1}{2}\ln(1/\varepsilon)$ and $M := \prod_{5 \le p \le z_1,\, p \equiv 1(4)} p$. By the prime number theorem in arithmetic progressions modulo~$4$, $\ln M = (\frac{1}{4} + o_\varepsilon(1))\ln(1/\varepsilon)$, so choosing $\varepsilon_0$ small enough ensures $M^2 \le 1/(4\varepsilon)$ and $\mu = \frac{1}{2}\ln\ln z_1 + O(1) = \frac{1}{2}\ln\ln\ln(1/\varepsilon) + O(1)$ large enough that the right-hand side of~\eqref{eq:cheby-density} is at most $1/2$. Then for all $L \ge L_1(\varepsilon) := \max(M^3, z_1^5)$ (so $M \le L^{1/3}$ and $z_1^4/L \le 1/z_1 = o_\varepsilon(1)$), the exact same sets $B_0 = M\Z^2 \cap [0,L)^2$ and $A = \{a \in G_L : \omega_M(\|a\|^2) \ge k_0\}$ satisfy $|B_0| \ge L^2/M^2 \ge 4\varepsilon L^2 \ge \varepsilon L^2$ and, by~\eqref{eq:cheby-density},
+\[
+|A| \ge \Bigl(1 - C_1\bigl(\ln\ln\ln(1/\varepsilon)\bigr)^{-1/2}\Bigr) L^2 \ge \frac{1}{2} L^2.
+\]
+Finally,~\eqref{eq:rankin-final} with $\ln z_1 = \ln\ln(1/\varepsilon) - \ln 2$ yields
+\[
+|D(A, B_0)| \le C_1\,\frac{L^2}{\sqrt{\ln L}}\,(\ln z_1)^{-(\ln 2 - 1/2 - o_\varepsilon(1))}
+\le C_1'\,\frac{L^2}{\sqrt{\ln L} \cdot \bigl(\ln\ln(1/\varepsilon)\bigr)^{\ln 2 - 1/2 - \eta(\varepsilon)}}
+\]
+with $\eta(\varepsilon) \to 0$ as $\varepsilon \to 0^+$, proving~\eqref{eq:phase-fixed-eps} (after renaming $\max(C_1, C_1')$ to $C_1$).
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:r2-obstruction} (Failure of global \texorpdfstring{$1/r_2$}{1/r2}-weighting)}\label{subsec:r2-proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:r2-obstruction}]
+Choose $L_0$ sufficiently large so that for all $L \ge L_0$, the quantity $z_1 := \frac{9}{10}\ln\ln L$ satisfies $z_1 \ge 5$, $\ln\ln\ln L > 1$, and $M := \prod_{5 \le p \le z_1,\, p \equiv 1(4)} p$ satisfies $M \le \sqrt{\ln L} \le L$ and $M \le (2 M^2 L^2)^{1/6}$ (by the prime number theorem in arithmetic progressions modulo $4$, $\ln M = (\frac{9}{20} + o(1))\ln\ln L < \frac{1}{2}\ln\ln L$).
+
+Set $B := M G_L = M\Z^2 \cap [0, M L)^2 \subset [0, L\sqrt{\ln L}]^2 \cap \Z^2$ (so $|B| = L^2$), $\mu := \sum_{p \mid M} 1/p = \frac{1}{2}\ln\ln z_1 + O(1) = \frac{1}{2}\ln\ln\ln\ln L + O(1)$, $k_0 := \lfloor 2\mu - \mu^{3/4} \rfloor$, and $A := \{a \in G_L : \omega_M(\|a\|^2) \ge k_0\}$. Exactly as in Step~2 of Theorem~\ref{thm:phase-transition} (since $z_1^4/L = o(1)$), we have $|A| = (1 - o(1)) L^2$.
+
+\medskip
+\noindent\textbf{Part 1: Five-line sieve-free upper bound on $W(A,B)$.}
+For every pair $(a, b) \in A \times B$ with $a \neq b$, set $w := a - b \in \Z^2 \setminus \{0\}$. Since $a \in [0,L)^2$ and $b \in [0, M L)^2$, we have $|w_x|, |w_y| \le M L$, so $1 \le \|w\|^2 \le 2 M^2 L^2 =: X$. Moreover, $M \mid b$ implies $w \equiv a \pmod M$, so $\|w\|^2 \equiv \|a\|^2 \pmod M$ and $\omega_M(\|w\|^2) = \omega_M(\|a\|^2) \ge k_0$.
+
+Fix any $w = (w_x, w_y) \in \Z^2 \setminus \{0\}$. If $a - b = w$ with $a \in A \subseteq G_L$ and $b \in B \subset M\Z^2$, then $b = a - w$ is uniquely determined by $a$, while $a = b + w \equiv w \pmod M$ lies in $[0,L)^2$. Because $L \ge M$, each coordinate $[0, L-1] \cap (w_j + M\Z)$ contains at most $\lceil L/M \rceil \le 2L/M$ integers, yielding the pointwise vector-multiplicity bound
+\begin{equation}\label{eq:vec-mult-sub}
+\#\bigl\{(a, b) \in A \times B : a - b = w\bigr\} \le \left\lceil \frac{L}{M} \right\rceil^2 \le \frac{4 L^2}{M^2}.
+\end{equation}
+Summing first over $w = a - b$ and grouping by $m := \|w\|^2$ cancels $r_2(m)$ \emph{identically} (as $\#\{w \in \Z^2 : \|w\|^2 = m\} = r_2(m)$):
+\begin{align}
+W(A, B) &= \sum_{\substack{w \in \Z^2 \setminus \{0\} \\ 1 \le \|w\|^2 \le X,\ \omega_M(\|w\|^2) \ge k_0}} \frac{\#\{(a, b) \in A \times B : a - b = w\}}{r_2(\|w\|^2)} \nonumber \\
+&\le \frac{4 L^2}{M^2} \sum_{\substack{1 \le m \le X \\ r_2(m) > 0,\ \omega_M(m) \ge k_0}} \sum_{\substack{w \in \Z^2 \\ \|w\|^2 = m}} \frac{1}{r_2(m)} \nonumber \\
+&= \frac{4 L^2}{M^2}\cdot \#\bigl\{1 \le m \le X : r_2(m) > 0,\ \omega_M(m) \ge k_0\bigr\}. \label{eq:W-exact-cancel}
+\end{align}
+Applying the Rankin--Landau bound~\eqref{eq:rankin-identity} to $X = 2 M^2 L^2$ (where $d \le M \le X^{1/6}$ implies $X/d \ge X^{5/6}$ and $\sqrt{\ln(X/d)} \ge \frac{1}{2}\sqrt{\ln L}$), the factor $M^2$ cancels out completely, and using $\ln z_1 = \ln\ln\ln L + O(1)$ gives
+\begin{align}
+W(A, B) &\le \frac{4 L^2}{M^2}\cdot 2^{-k_0} \sum_{d \mid M} 2 C_{\mathrm{Lan}}\,\frac{2 M^2 L^2}{d \sqrt{\ln L}}
+\le 16 C_{\mathrm{Lan}}\,\frac{L^4}{\sqrt{\ln L}}\,2^{-k_0} e^\mu \nonumber \\
+&\ll \frac{L^4}{\sqrt{\ln L}}\,\exp\!\Bigl(-(2\ln 2 - 1)\mu + (\ln 2)\mu^{3/4}\Bigr)
+\ll \frac{L^4}{\sqrt{\ln L}\cdot (\ln\ln\ln L)^{\ln 2 - 1/2 - o(1)}}. \label{eq:W-M2-cancel}
+\end{align}
+This proves~\eqref{eq:r2-obstruction}.
+
+\medskip
+\noindent\textbf{Part 2: Optimal distance lower bound $|D(A,B)| \gg L^2 / \sqrt{\ln L}$.}
+Pick any element $a_0 \in A$. Because $B = M G_L$, scaling distances by $1/M$ yields the exact identity $|D(\{a_0\}, B)| = |D(G_L, \{a_0 / M\})|$. Applying Theorem~\ref{thm:full-grid-all} (for $\Lambda = \Z^2$) to the single pin $b_* := a_0 / M \in \Q^2$ immediately gives
+\[
+|D(A, B)| \ge |D(\{a_0\}, B)| = |D(G_L, \{b_*\})| \ge c_{\Z^2}\,\frac{L^2}{\sqrt{\ln L}}. \qedhere
+\]
+\end{proof}
+
+\begin{remark}[How Theorems~\ref{thm:dichotomy} and~\ref{thm:almost-all-poly} bypass both obstructions]\label{rem:obstructions}
+The sublattice $B = M G_L$ in Theorem~\ref{thm:r2-obstruction} highlights the boundary between success and failure:
+\begin{itemize}[leftmargin=2em,itemsep=2pt]
+\item Restricting $B = M G_L$ to the single grid cell $[0, L)^2$ produces a subset $B_0$ of vanishing density $1/M^2 \to 0$, where Theorem~\ref{thm:phase-transition}(i) proves that $|D(A, B_0)| = o(L^2/\sqrt{\ln L})$. By contrast, Theorem~\ref{thm:almost-all-poly} retains all $L^2$ points of $B$ across the height shell $H_b \asymp M$ (where $V = 1$ and $M_{\mathrm{cell}} \gg L^2 / H^7$), and pairs the chiral sieve on $w_b(a) = a - b$ with the angular arc compression $|u_1 - u_2| \le 4\sqrt{h}/H < 1$ of Case~I(b) to break the factor-of-$2$ tilt at every prime $p \mid M$.
+\item In the single-box setting $A, B_0 \subseteq G_L$ with $|A| \ge \alpha L^2$ and $|B_0| \ge \beta L^2$, the condition $\beta = \Omega(1)$ is necessary and sufficient for a uniform lower bound $|D(A, B_0)| \ge c(\alpha,\beta) L^2 / \sqrt{\ln L}$ over all such pairs $(A, B_0)$: necessity follows from Theorem~\ref{thm:phase-transition}(i), and sufficiency from Theorem~\ref{thm:almost-all-poly} (taking $\varepsilon = \beta/2$ to obtain at least $|B_0|/2$ good pins in $B_0$, and analogously for every rational lattice via Theorem~\ref{thm:ok-twodensity}).
+\end{itemize}
+\end{remark}
+
+\section{Concluding Remarks and Open Problems}\label{sec:open}
+
+We conclude with four open problems suggested by our results.
+
+\begin{problem}[Optimal density and exceptional-set exponents across all rational lattices]\label{prob:alpha-exp}
+On $\Z^2$, Theorem~\ref{thm:almost-all-poly} establishes the nearly quadratic density constant $c_\gamma(\alpha,\varepsilon) = c_0(\gamma)\alpha^{2+\gamma}/(1 + (\ln\ln(4/\varepsilon))^2)$ for every $\gamma > 0$, matching the Cauchy--Schwarz exponent $\alpha^2$ of Corollaries~\ref{cor:gauss-shrinkage} and~\ref{cor:far-field} up to $\alpha^\gamma$, while Corollary~\ref{cor:almost-all}(iii) shows that the doubly-logarithmic decay scale $\ln\ln(1/\varepsilon)$ is unavoidable with exponent at least $\ln 2 - \frac{1}{2} = 0.193147\dots$ (compared to $2$ in Theorem~\ref{thm:almost-all-poly}). Can the $\alpha^\gamma$ factor be removed (or improved toward $\alpha^1$), what is the sharp exponent of $\ln\ln(1/\varepsilon)$, and can the pre-truncation and two-regime moment engine of Section~\ref{sec:poly} be extended from $\Z^2$ to arbitrary rational lattices $\Lambda$ ($g(\Lambda) = 1$) in Theorem~\ref{thm:dichotomy}(I) to achieve polynomial dependence on $\alpha$ and an exceptional set of size less than $\varepsilon L^2$ for every $\varepsilon > 0$?
+\end{problem}
+
+\begin{problem}[Arbitrary aspect ratios in lattice parallelograms]\label{prob:aspect}
+In~\cite{Le2026a}, a one-sided lower bound with a $(\ln L)^{-\varepsilon}$ loss was obtained for dense subsets of rank-two lattice parallelograms of arbitrary aspect ratio $\rho = L_2 / L_1 \ge 1$. Can the methods of Sections~\ref{sec:dichotomy} and~\ref{sec:poly} be extended to highly eccentric boxes $G_{L_1, L_2}(\Lambda)$ across all aspect ratios $\rho \ge 1$ without losing a $(\ln(L_1 L_2))^{-\varepsilon}$ factor?
+\end{problem}
+
+\begin{problem}[Sharp constants in Theorems~\ref{thm:full-grid-all}, \ref{thm:gauss-shrinkage}, and~\ref{thm:far-field}]\label{prob:constants}
+Determining the sharp asymptotic constants in the single-pin circle energy $E_b(G_L)$ (comparing our explicit bounds $400$ and $490$ in Theorems~\ref{thm:gauss-shrinkage} and~\ref{thm:far-field}) and the optimal universal constant $c_\Lambda$ in Theorem~\ref{thm:full-grid-all} remains open.
+\end{problem}
+
+\begin{problem}[General bipartite Erd\H{o}s distinct distances]\label{prob:erdos661}
+Both the lattice circle-energy geometry and the chiral sieve in $\OK$ rely essentially on $A$ being a dense subset of $G_L(\Lambda)$. The unrestricted bipartite Erd\H{o}s problem (Problem~\#661)---whether every pair of $n$-point sets $A, B \subset \R^2$ satisfies $|D(A,B)| \gg n / \sqrt{\ln n}$, or even improves upon Mathialagan's $\Omega(n/\ln n)$ bound~\cite{Mathialagan2021}---remains wide open.
+\end{problem}
+
+\section*{Acknowledgments}
+Generative AI language models were used to assist with proof exploration, numerical sanity checks, LaTeX typesetting, and drafting the accompanying Lean~4 cores noted in Remark~\ref{rem:lean-scope}. The author checked all mathematical arguments and assumes full responsibility for all statements, proofs, and references.
+
+\begin{thebibliography}{99}
+
+\bibitem{BalogWooley2000}
+A.~Balog and T.~D.~Wooley, \emph{Sums of two squares in short intervals}, Canad.\ J.\ Math.\ \textbf{52} (2000), no.~4, 673--694, \href{https://doi.org/10.4153/CJM-2000-029-6}{doi:10.4153/CJM-2000-029-6}.
+
+\bibitem{Bernays1912}
+P.~Bernays, \emph{\"Uber die Darstellung von positiven, ganzen Zahlen durch die primitiven, bin\"aren quadratischen Formen einer nicht-quadratischen Diskriminante}, Ph.D.\ dissertation, Georg-August-Universit\"at G\"ottingen, 1912.
+
+\bibitem{CillerueloSharirSheffer2014}
+J.~Cilleruelo, M.~Sharir, and A.~Sheffer, \emph{A note on distinct distances in rectangular lattices}, Discrete Math.\ \textbf{336} (2014), 37--40, \href{https://doi.org/10.1016/j.disc.2014.07.021}{doi:10.1016/j.disc.2014.07.021}.
+
+\bibitem{CrootEtAl2026}
+E.~Croot, J.~Mao, C.~Pohoata, A.~Sheffer, and C.~H.~Yip, \emph{A combinatorial large sieve for Sidon sets, distances, and norm forms}, preprint (2026), \href{https://arxiv.org/abs/2606.17487}{arXiv:2606.17487}.
+
+\bibitem{ElekesSharir2011}
+G.~Elekes and M.~Sharir, \emph{Incidences in three dimensions and distinct distances in the plane}, Combin.\ Probab.\ Comput.\ \textbf{20} (2011), no.~4, 571--608, \href{https://doi.org/10.1017/S0963548311000137}{doi:10.1017/S0963548311000137}.
+
+\bibitem{Erdos1946}
+P.~Erd\H{o}s, \emph{On sets of distances of $n$ points}, Amer.\ Math.\ Monthly \textbf{53} (1946), 248--250, \href{https://doi.org/10.1080/00029890.1946.11991674}{doi:10.1080/00029890.1946.11991674}.
+
+\bibitem{ErdosGuy1970}
+P.~Erd\H{o}s and R.~K.~Guy, \emph{Distinct distances between lattice points}, Elem.\ Math.\ \textbf{25} (1970), 121--123.
+
+\bibitem{FriedlanderIwaniec2010}
+J.~Friedlander and H.~Iwaniec, \emph{Opera de Cribro}, American Mathematical Society Colloquium Publications, vol.~57, American Mathematical Society, Providence, RI, 2010.
+
+\bibitem{Grayzel2026}
+B.~Grayzel, \emph{Solution to a problem of Erd\H{o}s concerning distances and points}, preprint (2026), \href{https://arxiv.org/abs/2601.09102}{arXiv:2601.09102}.
+
+\bibitem{GuthKatz2015}
+L.~Guth and N.~H.~Katz, \emph{On the Erd\H{o}s distinct distances problem in the plane}, Ann.\ of Math.\ (2) \textbf{181} (2015), no.~1, 155--190, \href{https://doi.org/10.4007/annals.2015.181.1.2}{doi:10.4007/annals.2015.181.1.2}.
+
+\bibitem{HalberstamRichert1974}
+H.~Halberstam and H.-E.~Richert, \emph{Sieve Methods}, London Mathematical Society Monographs, no.~4, Academic Press, London--New York, 1974.
+
+\bibitem{IwaniecKowalski2004}
+H.~Iwaniec and E.~Kowalski, \emph{Analytic Number Theory}, American Mathematical Society Colloquium Publications, vol.~53, American Mathematical Society, Providence, RI, 2004.
+
+\bibitem{Landau1908}
+E.~Landau, \emph{\"Uber die Einteilung der positiven ganzen Zahlen in vier Klassen nach der Mindestzahl der zu ihrer additiven Zusammensetzung erforderlichen Quadrate}, Arch.\ Math.\ Phys.\ (3) \textbf{13} (1908), 305--312.
+
+\bibitem{Le2026a}
+L.~T.~Le, \emph{Optimal One-Sided Distinct Distances for Dense Subsets of Rank-Two Lattices}, preprint, Zenodo (2026), \href{https://doi.org/10.5281/zenodo.24649528}{doi:10.5281/zenodo.24649528}.
+
+\bibitem{Le2026b}
+L.~T.~Le, \emph{Bipartite Energy Transfer, Irrational Gap Products, and Verified Lean 4 Cores for the Erd\H{o}s Distinct-Distances Problem}, preprint, Zenodo (2026), \href{https://doi.org/10.5281/zenodo.24649574}{doi:10.5281/zenodo.24649574}.
+
+\bibitem{LyallMagyar2020}
+N.~Lyall and \'A.~Magyar, \emph{Distances and trees in dense subsets of $\Z^d$}, Israel J.\ Math.\ \textbf{240} (2020), no.~2, 769--790, \href{https://doi.org/10.1007/s11856-020-2079-8}{doi:10.1007/s11856-020-2079-8}.
+
+\bibitem{Magyar2008}
+\'A.~Magyar, \emph{On distance sets of large sets of integer points}, Israel J.\ Math.\ \textbf{164} (2008), no.~1, 251--263, \href{https://doi.org/10.1007/s11856-008-0028-z}{doi:10.1007/s11856-008-0028-z}.
+
+\bibitem{Mathialagan2021}
+S.~Mathialagan, \emph{On bipartite distinct distances in the plane}, Electron.\ J.\ Combin.\ \textbf{28} (2021), no.~4, \#P4.33, \href{https://doi.org/10.37236/9687}{doi:10.37236/9687}.
+
+\bibitem{Merikoski2025}
+J.~Merikoski, \emph{On Gaussian primes in sparse sets}, Compos.\ Math.\ \textbf{161} (2025), no.~2, 181--243, \href{https://doi.org/10.1112/s0010437x24007632}{doi:10.1112/s0010437x24007632}.
+
+\bibitem{RosserSchoenfeld1962}
+J.~B.~Rosser and L.~Schoenfeld, \emph{Approximate formulas for some functions of prime numbers}, Illinois J.\ Math.\ \textbf{6} (1962), no.~1, 64--94, \href{https://doi.org/10.1215/ijm/1255631807}{doi:10.1215/ijm/1255631807}.
+
+\bibitem{Tenenbaum2015}
+G.~Tenenbaum, \emph{Introduction to Analytic and Probabilistic Number Theory}, 3rd ed., Graduate Studies in Mathematics, vol.~163, American Mathematical Society, Providence, RI, 2015.
+
+\bibitem{Williams1974}
+K.~S.~Williams, \emph{Mertens' theorem for arithmetic progressions}, J.\ Number Theory \textbf{6} (1974), 353--359, \href{https://doi.org/10.1016/0022-314X(74)90032-8}{doi:10.1016/0022-314X(74)90032-8}.
+
+\end{thebibliography}
+
+\end{document}

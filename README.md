@@ -1,17 +1,35 @@
-# Distinct Distances for Dense Lattice Subsets, Bipartite Energy Transfer, and Verified Lean 4 Cores (Erdős Problem #661)
+# Distinct Distances for Two-Dimensional Lattices, Bipartite Energy Transfer, and Verified Lean 4 Cores (Erdős Problem #661)
 
 [![Paper 1 DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24649528.svg)](https://doi.org/10.5281/zenodo.24649528)
 [![Paper 2 DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24649574.svg)](https://doi.org/10.5281/zenodo.24649574)
+[![Paper 3 DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24666289.svg)](https://doi.org/10.5281/zenodo.24666289)
 [![License: CC BY 4.0](https://img.shields.io/badge/License-CC%20BY%204.0-lightgrey.svg)](https://creativecommons.org/licenses/by/4.0/)
 
 **Author:** Leon Thanh Le  
-**Date:** November 29, 2026
+**Last updated:** November 30, 2026
 
-This repository hosts the two companion preprints, reproducible LaTeX sources, and nine independently compiled Lean 4.33.1 formalization files archived on Zenodo concerning the bipartite (one-sided) Erdős distinct-distances problem ([Erdős Problem #661](https://www.erdosproblems.com/661)).
+This repository hosts three preprints, reproducible LaTeX sources, and thirteen independently compiled Lean 4.33.1 formalization files archived on Zenodo concerning the bipartite (one-sided) Erdős distinct-distances problem ([Erdős Problem #661](https://www.erdosproblems.com/661)).
 
 ---
 
 ## Published Preprints (Zenodo)
+
+### Paper 3 — *Pinned Distance Dichotomy for All Two-Dimensional Lattices and Polynomial-Density Landau–Ramanujan Bounds*
+- **PDF:** [`paper3/paper3_Leon_Thanh_Le.pdf`](paper3/paper3_Leon_Thanh_Le.pdf) (38 pages)
+- **LaTeX Source:** [`paper3/source/`](paper3/source/) (self-contained `main.tex`)
+- **Lean 4.33.1 Cores:** [`lean4/paper3_cores/`](lean4/paper3_cores/) (4 standalone `.lean` files, `0 sorry`)
+- **Zenodo Record (v1):** https://zenodo.org/records/24666289
+- **Version DOI:** [`10.5281/zenodo.24666289`](https://doi.org/10.5281/zenodo.24666289) (Concept DOI: [`10.5281/zenodo.24666288`](https://doi.org/10.5281/zenodo.24666288))
+
+**Main results:**
+- **Complete two-dimensional lattice dichotomy** governed by the Gram dimension $g(\Lambda) \in \{1, 2, 3\}$:
+  - When $g(\Lambda) = 1$ (rational lattices, including **arbitrary class number** $h(\Delta_0) \ge 1$, non-maximal orders, non-principal ideal classes, and non-primitive forms), every $A \subseteq G_L(\Lambda)$ with $|A| \ge \alpha L^2$ and every $B \subset \mathbb{R}^2$ with $|B| = L^2$ admit a pin $b \in B$ with $|D(A, \{b\})| \ge c(\Lambda, \alpha)\, L^2 / \sqrt{\ln L}$ (optimal order; for $A = G_L(\Lambda)$, this holds for every $b \in \mathbb{R}^2$). The proof is completely class-number-free via cyclic quotients $\mathcal{O}_K / \mathfrak{p}_d \cong \mathbb{Z}/d$ and a Ratio Lemma.
+  - When $g(\Lambda) \in \{2, 3\}$ (non-rational lattices), every circle in $\mathbb{R}^2$ meets $\Lambda$ in at most $6 - g(\Lambda)$ points, giving $|D(A, \{b\})| \ge |A| / (6 - g(\Lambda)) \ge |A|/4$ for every finite $A \subset \Lambda$ and every $b \in \mathbb{R}^2$ (sharp with $1/4$ on rectangular lattices).
+- **Almost-all-pins polynomial-density bounds on $\mathbb{Z}^2$:** for all $\alpha, \varepsilon \in (0, 1]$ and $L \ge L_0(\alpha, \varepsilon)$, all but fewer than $\varepsilon L^2$ pins $b \in \mathbb{R}^2$ satisfy $|D^*(A, \{b\})| \ge c(\alpha, \varepsilon)\, L^2 / \sqrt{\ln L}$ with $c(\alpha, \varepsilon) = c_0 \alpha^{11} / (1 + (\ln\ln(4/\varepsilon))^2)$, sharpened to $c_0(\gamma) \alpha^{2+\gamma} / (1 + (\ln\ln(4/\varepsilon))^2)$ for every $\gamma > 0$ via the Halberstam–Richert Fundamental Lemma.
+- **Complementary structural results:** an elementary four-line proof for symmetric sets $A = B \subseteq G_L$, explicit single-pin circle-energy bounds via Gauss-reduced bases and Pick's theorem, a single-box density phase transition showing the $\varepsilon$-dependence is unavoidable on the same doubly-logarithmic scale $\ln\ln(1/\varepsilon)$, and a five-line disproof of the naive global $1/r_2$-weighting inequality on sparse integer sublattices.
+- **Lean 4.33.1 verification:** four companion cores ([`lean4/paper3_cores/`](lean4/paper3_cores/)) compiling with `0 sorry` and standard axioms only.
+
+---
 
 ### Paper 1 — *Optimal One-Sided Distinct Distances for Dense Subsets of Rank-Two Lattices*
 - **PDF:** [`paper1/paper1_Leon_Thanh_Le.pdf`](paper1/paper1_Leon_Thanh_Le.pdf) (46 pages, 1 figure)
@@ -49,7 +67,20 @@ This repository hosts the two companion preprints, reproducible LaTeX sources, a
 
 ## Lean 4.33.1 Verification
 
-All nine files in [`lean4/`](lean4/) compile independently as single files against Lean `v4.33.1` + Mathlib with zero `sorry` and only the standard axioms `[propext, Classical.choice, Quot.sound]` (see [`lean4/README_LEAN4.txt`](lean4/README_LEAN4.txt)):
+All thirteen Lean 4.33.1 files compile independently as single files against Lean `v4.33.1` + Mathlib with zero `sorry` and only the standard axioms `[propext, Classical.choice, Quot.sound]`.
+
+### Paper 3 Companion Cores ([`lean4/paper3_cores/`](lean4/paper3_cores/))
+
+| File | Description |
+|---|---|
+| `Core1_RationalCircumcenter.lean` | Cramer circumcenter coordinates; three non-collinear equidistant lattice points force a rational center; $|A| \le 2\,|D(A,\{b\})|$ for irrational $b$ |
+| `Core2_SymmetricPigeonhole.lean` | Four-quadrant translate box bound for $A + jv$; $(k+1)|A| > 4L^2$ forces $a_1 - a_2 = jv$ with $1 \le j \le k$ |
+| `Core3_MultiplicityCancellation.lean` | Exact $1/|F_m|$ cancellation over $\mathbb{Q}$; pointwise vector multiplicity $\le \lceil L/M \rceil^2$ for $A \subseteq [0,L)^2$ and $B \subseteq M\mathbb{Z}^2$ |
+| `Core4_GaussianDenominator.lean` | Gaussian norm multiplicativity; unit separation $N(\varepsilon u - u) \ge 2N(u) \ge 2$; Bézout determinant divisibility $n \mid \det(u_1,u_2)$ and $q/\gcd(q,2)$ specialization |
+
+### Paper 2 Companion Cores ([`lean4/`](lean4/))
+
+See [`lean4/README_LEAN4.txt`](lean4/README_LEAN4.txt):
 
 | File | Description |
 |---|---|
@@ -67,30 +98,42 @@ With `LEAN_PATH` pointing to a prebuilt Mathlib `.olean` installation for Lean 4
 
 ```bash
 lean lean4/<file.lean>
+lean lean4/paper3_cores/<file.lean>
 ```
 
 ---
 
 ## Reproducing the PDFs
 
-Each `source/` folder contains a pre-generated `main.bbl` matching the Zenodo archive:
+Each `source/` folder builds directly with `pdflatex` (`paper1/source/` and `paper2/source/` include pre-generated `main.bbl` files; `paper3/source/main.tex` is fully self-contained):
 
 ```bash
 cd paper1/source && pdflatex main.tex && pdflatex main.tex
 cd paper2/source && pdflatex main.tex && pdflatex main.tex
+cd paper3/source && pdflatex main.tex && pdflatex main.tex && pdflatex main.tex
 ```
 
 ---
 
 ## Disclosure
 
-Generative AI language models were used to assist with proof exploration, Lean 4 formalization, adversarial verification, exposition, and LaTeX preparation, alongside Python and SymPy scripts for checking exponent balances and bibliographic metadata. All nine Lean 4.33.1 files compile independently with zero `sorry` and depend only on the standard axioms. The author assumes full responsibility for all mathematical statements, proofs, and references.
+Generative AI language models were used to assist with proof exploration, Lean 4 formalization, adversarial verification, exposition, and LaTeX preparation, alongside Python and SymPy scripts for checking exponent balances and bibliographic metadata. All thirteen Lean 4.33.1 files compile independently with zero `sorry` and depend only on the standard axioms. The author assumes full responsibility for all mathematical statements, proofs, and references.
 
 ---
 
 ## Citation
 
 ```bibtex
+@misc{le2026dichotomy,
+  author       = {Le, Leon Thanh},
+  title        = {Pinned Distance Dichotomy for All Two-Dimensional Lattices and Polynomial-Density Landau--Ramanujan Bounds},
+  year         = {2026},
+  month        = nov,
+  publisher    = {Zenodo},
+  doi          = {10.5281/zenodo.24666289},
+  url          = {https://doi.org/10.5281/zenodo.24666289}
+}
+
 @misc{le2026onesided,
   author       = {Le, Leon Thanh},
   title        = {Optimal One-Sided Distinct Distances for Dense Subsets of Rank-Two Lattices},

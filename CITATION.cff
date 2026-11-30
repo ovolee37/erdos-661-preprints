@@ -1,15 +1,26 @@
 cff-version: 1.2.0
 message: "If you use these preprints or Lean 4 files, please cite the Zenodo records below."
 type: software
-title: "Distinct Distances for Dense Lattice Subsets, Bipartite Energy Transfer, and Verified Lean 4 Cores (Erdős Problem #661)"
+title: "Distinct Distances for Two-Dimensional Lattices, Bipartite Energy Transfer, and Verified Lean 4 Cores (Erdős Problem #661)"
 authors:
   - family-names: "Le"
     given-names: "Leon Thanh"
-date-released: "2026-11-29"
+date-released: "2026-11-30"
 license: "CC-BY-4.0"
 repository-code: "https://github.com/ovolee37/erdos-661-preprints"
-doi: "10.5281/zenodo.24649528"
+doi: "10.5281/zenodo.24666289"
 references:
+  - type: article
+    title: "Pinned Distance Dichotomy for All Two-Dimensional Lattices and Polynomial-Density Landau–Ramanujan Bounds"
+    authors:
+      - family-names: "Le"
+        given-names: "Leon Thanh"
+    year: 2026
+    month: 11
+    publisher:
+      name: "Zenodo"
+    doi: "10.5281/zenodo.24666289"
+    url: "https://doi.org/10.5281/zenodo.24666289"
   - type: article
     title: "Optimal One-Sided Distinct Distances for Dense Subsets of Rank-Two Lattices"
     authors:
